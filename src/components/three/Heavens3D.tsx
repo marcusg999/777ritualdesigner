@@ -45,13 +45,17 @@ function build(T: typeof THREE, canvasHolder: HTMLDivElement, reducedMotion: boo
   camera.position.set(0, 8.2, 10.5);
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.enablePan = false;
+  // No zoom: the mouse wheel and pinch keep scrolling the page, and the camera
+  // distance is set so the wheel always fits the frame (see fitDistance).
+  controls.enableZoom = false;
   controls.enableDamping = true;
-  controls.minDistance = 6;
-  controls.maxDistance = 22;
   controls.autoRotate = !reducedMotion;
-  controls.autoRotateSpeed = 0.35;
-  // Keep the wheel from being flipped under the view.
-  controls.maxPolarAngle = Math.PI * 0.62;
+  controls.autoRotateSpeed = 0.9; // one turn a minute or so
+  // Between nearly overhead and a little below the ecliptic.
+  controls.minPolarAngle = 0.12;
+  controls.maxPolarAngle = Math.PI * 0.6;
+  // A vertical swipe over the heavens scrolls the page; a sideways one turns them.
+  renderer.domElement.style.touchAction = 'pan-y';
 
   const disposables: Array<{ dispose: () => void }> = [];
   // Labels keep their size on screen as the camera steps back for a narrow frame.
@@ -178,47 +182,87 @@ function build(T: typeof THREE, canvasHolder: HTMLDivElement, reducedMotion: boo
     render();
   };
 
+  // The nearest distance at which the whole band (and its labels) fits the
+  // frame, for a camera at this angle above the ecliptic. The wheel is round,
+  // so the turn around it doesn't matter. Cached per angle; cleared on resize.
+  const fits = new Map<number, number>();
+  const probe = new T.PerspectiveCamera();
+  const rim: THREE.Vector3[] = [];
+  for (let a = 0; a < 360; a += 5) rim.push(new T.Vector3(...at(a, BAND_OUT + 0.35)), new T.Vector3(...at(a, BAND_OUT + 0.35, 0.6)));
+  const v = new T.Vector3();
+  const fitDistance = (polar: number) => {
+    const key = Math.round(polar * 200);
+    const cached = fits.get(key);
+    if (cached) return cached;
+    probe.fov = camera.fov;
+    probe.aspect = camera.aspect;
+    probe.near = 0.1;
+    probe.far = 200;
+    probe.updateProjectionMatrix();
+    const fitsAt = (d: number) => {
+      probe.position.set(0, d * Math.cos(polar), d * Math.sin(polar));
+      probe.lookAt(0, 0, 0);
+      probe.updateMatrixWorld();
+      return rim.every((p) => {
+        v.copy(p).project(probe);
+        return Math.abs(v.x) <= 0.97 && Math.abs(v.y) <= 0.95 && v.z < 1;
+      });
+    };
+    let lo = BAND_OUT + 1;
+    let hi = 80;
+    for (let i = 0; i < 22; i++) {
+      const mid = (lo + hi) / 2;
+      if (fitsAt(mid)) hi = mid;
+      else lo = mid;
+    }
+    fits.set(key, hi);
+    return hi;
+  };
+  const refit = () => {
+    const d = fitDistance(controls.getPolarAngle());
+    if (Math.abs(camera.position.length() - d) > 1e-4) camera.position.setLength(d);
+  };
+
   const resize = () => {
     const w = canvasHolder.clientWidth;
     const h = canvasHolder.clientHeight;
     if (!w || !h) return;
     renderer.setSize(w, h);
     camera.aspect = w / h;
-    // Step back until the whole wheel fits the frame, whatever its shape.
-    const vfov = (camera.fov * Math.PI) / 180;
-    const hfov = 2 * Math.atan(Math.tan(vfov / 2) * camera.aspect);
-    const r = BAND_OUT + 0.45;
-    const fit = Math.max(r / Math.sin(hfov / 2), (r * 0.82) / Math.sin(vfov / 2));
-    camera.position.setLength(fit);
-    controls.maxDistance = fit * 1.6;
-    const k = Math.min(1.9, Math.max(1, fit / 13.5));
-    for (const l of labels) l.sprite.scale.set(l.w * k, l.h * k, 1);
     camera.updateProjectionMatrix();
+    fits.clear();
+    refit();
+    // Labels keep their size on screen when the camera stands further back.
+    const k = Math.min(1.9, Math.max(1, fitDistance(Math.atan2(10.5, 8.2)) / 13.5));
+    for (const l of labels) l.sprite.scale.set(l.w * k, l.h * k, 1);
     render();
   };
   const render = () => renderer.render(scene, camera);
 
-  // Animate only while on screen and the tab is visible.
+  // One frame is scheduled at a time, and only while the heavens are on screen
+  // and the tab is visible. Auto-rotation keeps the loop going; otherwise it
+  // runs only while the view is being moved or is settling after a drag.
   let frame = 0;
   let visible = false;
-  const loop = () => {
-    frame = 0;
-    controls.update();
-    render();
-    if (visible && !document.hidden) frame = requestAnimationFrame(loop);
-  };
-  const start = () => {
+  const schedule = () => {
     if (!frame && visible && !document.hidden) frame = requestAnimationFrame(loop);
   };
+  function loop() {
+    frame = 0;
+    // update() fires 'change' when the view moved, which schedules the next frame.
+    controls.update();
+    refit();
+    render();
+    if (controls.autoRotate) schedule();
+  }
   const io = new IntersectionObserver(([e]) => {
     visible = e.isIntersecting;
-    start();
+    schedule();
   });
   io.observe(canvasHolder);
-  const onVisibility = () => start();
+  const onVisibility = () => schedule();
   document.addEventListener('visibilitychange', onVisibility);
-  // Without auto-rotation, redraw only when the view is moved.
-  controls.addEventListener('change', () => start());
+  controls.addEventListener('change', schedule);
   const ro = new ResizeObserver(resize);
   ro.observe(canvasHolder);
   resize();
