@@ -1,0 +1,1209 @@
+[
+  {
+    "entityId": "iacchus",
+    "colors": [],
+    "stones": [],
+    "herbs": [
+      "Myrtle",
+      "Ivy"
+    ],
+    "metals": [],
+    "scents": [],
+    "timing": "Any day",
+    "element": "Not traditionally assigned",
+    "sphere": "Tiphareth",
+    "tools": [
+      "Torches",
+      "The procession cry “Iakch’, o Iakche!”",
+      "Myrtle wreaths of the initiates"
+    ],
+    "sacredPlaces": [
+      "The Iaccheion in Athens",
+      "The Sacred Way to Eleusis"
+    ],
+    "festival": "The Greater Mysteries — the procession of 19 Boedromion (September–October)",
+    "lore": [
+      "His image was carried at the head of the procession from Athens to Eleusis, and the initiates' cry gave him his name."
+    ],
+    "traditionNote": "Myths, symbols, sacred animals and plants, cult sites and festivals are attested in ancient sources. Colors, metals, planet and weekday are later Hellenistic planetary associations where given; the sphere is the god's place on the Tree in Crowley's 777. No planet is traditionally this god's, so no planetary colors, metals or weekday are given."
+  },
+  {
+    "entityId": "uranus",
+    "colors": [],
+    "stones": [],
+    "herbs": [],
+    "metals": [],
+    "scents": [],
+    "timing": "Any day",
+    "element": "Not traditionally assigned",
+    "sphere": "Chokmah",
+    "tools": [
+      "The starry vault of heaven",
+      "The sickle that ended his reign"
+    ],
+    "sacredPlaces": [
+      "No temple — he had almost no cult; he is a figure of cosmogony"
+    ],
+    "lore": [
+      "Hesiod’s Theogony tells his marriage to Gaia, his overthrow by Kronos, and the birth of Aphrodite.",
+      "The planet found by William Herschel in 1781 was named for him."
+    ],
+    "traditionNote": "Myths, symbols, sacred animals and plants, cult sites and festivals are attested in ancient sources. Colors, metals, planet and weekday are later Hellenistic planetary associations where given; the sphere is the god's place on the Tree in Crowley's 777. No planet is traditionally this god's, so no planetary colors, metals or weekday are given."
+  },
+  {
+    "entityId": "rhea",
+    "colors": [],
+    "stones": [],
+    "herbs": [],
+    "metals": [],
+    "scents": [],
+    "timing": "Any day",
+    "element": "Not traditionally assigned",
+    "sphere": "Binah",
+    "tools": [
+      "The swaddled stone",
+      "The turreted crown (as Great Mother)",
+      "Drums and cymbals"
+    ],
+    "animals": [
+      "Lions"
+    ],
+    "sacredPlaces": [
+      "Mount Dikte and Mount Ida on Crete, where Zeus was hidden"
+    ],
+    "lore": [
+      "The Kouretes clashed their spears and shields so that Kronos would not hear the infant Zeus cry.",
+      "The Greeks came to identify her with Cybele, the Phrygian Great Mother."
+    ],
+    "traditionNote": "Myths, symbols, sacred animals and plants, cult sites and festivals are attested in ancient sources. Colors, metals, planet and weekday are later Hellenistic planetary associations where given; the sphere is the god's place on the Tree in Crowley's 777. No planet is traditionally this god's, so no planetary colors, metals or weekday are given."
+  },
+  {
+    "entityId": "hera",
+    "colors": [],
+    "stones": [],
+    "herbs": [
+      "Pomegranate",
+      "Lily",
+      "Willow (the lygos of Samos)"
+    ],
+    "metals": [],
+    "scents": [],
+    "timing": "Any day",
+    "element": "Not traditionally assigned",
+    "sphere": "Binah",
+    "tools": [
+      "Diadem and sceptre",
+      "Pomegranate",
+      "The cuckoo-topped sceptre"
+    ],
+    "animals": [
+      "Peacock",
+      "Cow",
+      "Cuckoo"
+    ],
+    "sacredPlaces": [
+      "The Heraion of Samos",
+      "The Heraion of Argos",
+      "The Temple of Hera at Olympia"
+    ],
+    "offerings": [
+      "Woven robes (peplos) for her statue",
+      "Flowers",
+      "Cakes and incense"
+    ],
+    "festival": "The Heraia — footraces for girls at Olympia",
+    "lore": [
+      "The eyes of her herdsman Argus were set into the peacock’s tail.",
+      "At Nauplia she bathed each year in the spring Kanathos and renewed her maidenhood."
+    ],
+    "traditionNote": "Myths, symbols, sacred animals and plants, cult sites and festivals are attested in ancient sources. Colors, metals, planet and weekday are later Hellenistic planetary associations where given; the sphere is the god's place on the Tree in Crowley's 777. No planet is traditionally this god's, so no planetary colors, metals or weekday are given."
+  },
+  {
+    "entityId": "cybele",
+    "colors": [],
+    "stones": [],
+    "herbs": [
+      "Pine"
+    ],
+    "metals": [],
+    "scents": [],
+    "timing": "Any day",
+    "element": "Not traditionally assigned",
+    "sphere": "Binah",
+    "tools": [
+      "The mural (turreted) crown",
+      "The tympanum drum",
+      "The pine tree of Attis"
+    ],
+    "animals": [
+      "Lions"
+    ],
+    "sacredPlaces": [
+      "Pessinus in Phrygia",
+      "Her temple on the Palatine in Rome"
+    ],
+    "festival": "The Megalesia (Ludi Megalenses), 4–10 April in Rome",
+    "lore": [
+      "Her black stone was brought from Pessinus to Rome during the war with Hannibal, on the Sibyl’s advice.",
+      "Her priests, the galli, served her to the sound of drums, cymbals and flutes."
+    ],
+    "traditionNote": "Myths, symbols, sacred animals and plants, cult sites and festivals are attested in ancient sources. Colors, metals, planet and weekday are later Hellenistic planetary associations where given; the sphere is the god's place on the Tree in Crowley's 777. No planet is traditionally this god's, so no planetary colors, metals or weekday are given."
+  },
+  {
+    "entityId": "hades",
+    "colors": [],
+    "stones": [],
+    "herbs": [
+      "Cypress",
+      "Narcissus",
+      "Mint (the nymph Minthe)"
+    ],
+    "metals": [],
+    "scents": [],
+    "timing": "Any day",
+    "element": "Not traditionally assigned",
+    "sphere": "Geburah",
+    "tools": [
+      "The helm of invisibility (kynee)",
+      "Two-pronged staff",
+      "The key of the underworld",
+      "Cornucopia (as Plouton)"
+    ],
+    "animals": [
+      "Cerberus",
+      "Black rams",
+      "Screech owl"
+    ],
+    "sacredPlaces": [
+      "The Necromanteion of Ephyra",
+      "His precinct at Elis, opened once a year"
+    ],
+    "offerings": [
+      "Black animals, their blood poured into a trench",
+      "Offerings made with averted face"
+    ],
+    "lore": [
+      "He drew the underworld by lot when Zeus took the sky and Poseidon the sea.",
+      "The Greeks avoided his name, and spoke of him as Plouton or “Zeus of the underworld”."
+    ],
+    "traditionNote": "Myths, symbols, sacred animals and plants, cult sites and festivals are attested in ancient sources. Colors, metals, planet and weekday are later Hellenistic planetary associations where given; the sphere is the god's place on the Tree in Crowley's 777. No planet is traditionally this god's, so no planetary colors, metals or weekday are given."
+  },
+  {
+    "entityId": "adonis",
+    "colors": [],
+    "stones": [],
+    "herbs": [
+      "Anemone",
+      "Lettuce",
+      "Myrrh — he was born from the myrrh tree"
+    ],
+    "metals": [],
+    "scents": [],
+    "timing": "Any day",
+    "element": "Not traditionally assigned",
+    "sphere": "Tiphareth",
+    "tools": [
+      "Gardens of Adonis — seeds sown in pots that sprout and wither in days",
+      "The boar’s tusk"
+    ],
+    "sacredPlaces": [
+      "Byblos and the river Adonis in Lebanon",
+      "Rooftops of Athens at the Adonia"
+    ],
+    "festival": "The Adonia — in Athens in midsummer, with women lamenting on the rooftops",
+    "lore": [
+      "Zeus settled the quarrel between Aphrodite and Persephone by giving him a third of the year with each and a third his own."
+    ],
+    "traditionNote": "Myths, symbols, sacred animals and plants, cult sites and festivals are attested in ancient sources. Colors, metals, planet and weekday are later Hellenistic planetary associations where given; the sphere is the god's place on the Tree in Crowley's 777. No planet is traditionally this god's, so no planetary colors, metals or weekday are given."
+  },
+  {
+    "entityId": "nike",
+    "colors": [],
+    "stones": [],
+    "herbs": [
+      "Palm",
+      "Laurel"
+    ],
+    "metals": [],
+    "scents": [],
+    "timing": "Any day",
+    "element": "Not traditionally assigned",
+    "sphere": "Netzach",
+    "tools": [
+      "Wings",
+      "Wreath of victory",
+      "Palm branch",
+      "Libation bowl"
+    ],
+    "sacredPlaces": [
+      "The Temple of Athena Nike on the Acropolis",
+      "The Winged Victory of Samothrace"
+    ],
+    "lore": [
+      "She sided with Zeus against the Titans, and so was always at his side.",
+      "The Romans honoured her as Victoria."
+    ],
+    "traditionNote": "Myths, symbols, sacred animals and plants, cult sites and festivals are attested in ancient sources. Colors, metals, planet and weekday are later Hellenistic planetary associations where given; the sphere is the god's place on the Tree in Crowley's 777. No planet is traditionally this god's, so no planetary colors, metals or weekday are given."
+  },
+  {
+    "entityId": "psyche",
+    "colors": [],
+    "stones": [],
+    "herbs": [],
+    "metals": [],
+    "scents": [],
+    "timing": "Any day",
+    "element": "Not traditionally assigned",
+    "sphere": "Malkuth",
+    "tools": [
+      "Butterfly wings",
+      "The lamp she lit to see Eros",
+      "The box of Persephone’s beauty"
+    ],
+    "animals": [
+      "Butterfly"
+    ],
+    "sacredPlaces": [
+      "Her story is literary, from Apuleius’ Metamorphoses (The Golden Ass)"
+    ],
+    "lore": [
+      "Her four tasks were to sort the seeds, gather the golden fleece, fill a flask from the Styx and bring back beauty from Persephone.",
+      "Her name means both “soul” and “butterfly”."
+    ],
+    "traditionNote": "Myths, symbols, sacred animals and plants, cult sites and festivals are attested in ancient sources. Colors, metals, planet and weekday are later Hellenistic planetary associations where given; the sphere is the god's place on the Tree in Crowley's 777. No planet is traditionally this god's, so no planetary colors, metals or weekday are given."
+  },
+  {
+    "entityId": "jupiter",
+    "colors": [
+      "blue",
+      "purple"
+    ],
+    "stones": [
+      "Sapphire",
+      "Amethyst"
+    ],
+    "herbs": [
+      "Oak"
+    ],
+    "metals": [
+      "Tin"
+    ],
+    "scents": [
+      "Cedar",
+      "Saffron"
+    ],
+    "timing": "Thursday, the day of Jupiter",
+    "element": "Air",
+    "sphere": "Jupiter",
+    "planet": "Jupiter",
+    "day": "Thursday",
+    "tools": [
+      "Thunderbolt",
+      "Sceptre",
+      "Eagle-topped staff"
+    ],
+    "animals": [
+      "Eagle"
+    ],
+    "sacredPlaces": [
+      "The Temple of Jupiter Optimus Maximus on the Capitoline Hill"
+    ],
+    "offerings": [
+      "White oxen",
+      "Wine",
+      "The triumphing general’s laurel, laid in his lap"
+    ],
+    "festival": "The Ides of every month were sacred to him; the Ludi Romani in September",
+    "lore": [
+      "Victorious generals ended their triumph at his temple, dressed as the god."
+    ],
+    "traditionNote": "Myths, symbols, temples and festivals are attested in Roman sources and the calendar; the Romans named the weekdays and planets for these gods. Colors, metals and stones are later Western planetary associations; the sphere is the god's place on the Tree in Crowley's 777."
+  },
+  {
+    "entityId": "janus",
+    "colors": [],
+    "stones": [],
+    "herbs": [],
+    "metals": [],
+    "scents": [],
+    "timing": "The first of the month, and the first of January above all",
+    "element": "Not traditionally assigned",
+    "sphere": "Chokmah",
+    "tools": [
+      "Two faces looking both ways",
+      "Key",
+      "Staff (of the doorkeeper)"
+    ],
+    "sacredPlaces": [
+      "The Ianus Geminus in the Forum, whose doors stood open in war and shut in peace"
+    ],
+    "offerings": [
+      "Janual cakes",
+      "Spelt and salt",
+      "Honey, dates and coins at New Year"
+    ],
+    "festival": "The Kalends of January, and the Agonalia on 9 January; the Kalends of every month",
+    "lore": [
+      "The doors of his shrine were shut only a handful of times in Roman history — under Augustus three times."
+    ],
+    "traditionNote": "Myths, symbols, temples and festivals are attested in Roman sources and the calendar; the Romans named the weekdays and planets for these gods. Colors, metals and stones are later Western planetary associations; the sphere is the god's place on the Tree in Crowley's 777. No planet is traditionally this god's, so no planetary colors, metals or weekday are given."
+  },
+  {
+    "entityId": "juno",
+    "colors": [
+      "silver",
+      "white"
+    ],
+    "stones": [
+      "Moonstone",
+      "Pearl"
+    ],
+    "herbs": [
+      "Lily",
+      "Fig"
+    ],
+    "metals": [
+      "Silver"
+    ],
+    "scents": [
+      "Jasmine",
+      "Camphor"
+    ],
+    "timing": "The Kalends — the first day of each month, when the new Moon was announced",
+    "element": "Water",
+    "sphere": "Binah",
+    "planet": "Moon",
+    "day": "Monday",
+    "tools": [
+      "Diadem",
+      "Sceptre",
+      "Goatskin cloak (as Juno Sospita)"
+    ],
+    "animals": [
+      "Peacock",
+      "Geese — her sacred geese warned Rome of the Gauls"
+    ],
+    "sacredPlaces": [
+      "Her temple on the Capitoline with Jupiter and Minerva",
+      "Juno Moneta on the Arx, where Rome minted its coins"
+    ],
+    "offerings": [
+      "Flowers",
+      "Incense",
+      "Cakes"
+    ],
+    "festival": "The Matronalia, 1 March; the Kalends of every month (the first crescent)",
+    "lore": [
+      "Our word “money” comes from Juno Moneta, whose temple housed the mint.",
+      "The month of June bears her name."
+    ],
+    "traditionNote": "Myths, symbols, temples and festivals are attested in Roman sources and the calendar; the Romans named the weekdays and planets for these gods. Colors, metals and stones are later Western planetary associations; the sphere is the god's place on the Tree in Crowley's 777."
+  },
+  {
+    "entityId": "mars",
+    "colors": [
+      "red",
+      "scarlet"
+    ],
+    "stones": [
+      "Garnet",
+      "Bloodstone"
+    ],
+    "herbs": [
+      "Nettle",
+      "Basil"
+    ],
+    "metals": [
+      "Iron"
+    ],
+    "scents": [
+      "Dragon’s blood",
+      "Tobacco"
+    ],
+    "timing": "Tuesday, the day of Mars",
+    "element": "Fire",
+    "sphere": "Geburah",
+    "planet": "Mars",
+    "day": "Tuesday",
+    "tools": [
+      "Spear",
+      "Shield (the ancile that fell from heaven)",
+      "Helmet"
+    ],
+    "animals": [
+      "Wolf",
+      "Woodpecker"
+    ],
+    "sacredPlaces": [
+      "The Campus Martius",
+      "The Temple of Mars Ultor in the Forum of Augustus"
+    ],
+    "offerings": [
+      "The suovetaurilia — a pig, a sheep and a bull",
+      "The October Horse"
+    ],
+    "festival": "The Feriae Marti, 1 March; the Equirria (27 February, 14 March); the Armilustrium, 19 October",
+    "lore": [
+      "His dancing priests, the Salii, carried the twelve sacred shields through Rome every March."
+    ],
+    "traditionNote": "Myths, symbols, temples and festivals are attested in Roman sources and the calendar; the Romans named the weekdays and planets for these gods. Colors, metals and stones are later Western planetary associations; the sphere is the god's place on the Tree in Crowley's 777."
+  },
+  {
+    "entityId": "venus",
+    "colors": [
+      "green",
+      "rose"
+    ],
+    "stones": [
+      "Emerald",
+      "Rose quartz (modern)"
+    ],
+    "herbs": [
+      "Myrtle",
+      "Rose"
+    ],
+    "metals": [
+      "Copper"
+    ],
+    "scents": [
+      "Rose",
+      "Sandalwood"
+    ],
+    "timing": "Friday, the day of Venus",
+    "element": "Water",
+    "sphere": "Netzach",
+    "planet": "Venus",
+    "day": "Friday",
+    "tools": [
+      "Mirror",
+      "Scallop shell",
+      "Girdle"
+    ],
+    "animals": [
+      "Dove",
+      "Sparrow",
+      "Swan"
+    ],
+    "sacredPlaces": [
+      "The Temple of Venus Genetrix in the Forum of Caesar",
+      "The Temple of Venus and Roma"
+    ],
+    "offerings": [
+      "Myrtle",
+      "Roses",
+      "Incense",
+      "Wine"
+    ],
+    "festival": "The Veneralia, 1 April; the Vinalia, 23 April and 19 August",
+    "lore": [
+      "At the Veneralia women washed her statue and bathed crowned with myrtle."
+    ],
+    "traditionNote": "Myths, symbols, temples and festivals are attested in Roman sources and the calendar; the Romans named the weekdays and planets for these gods. Colors, metals and stones are later Western planetary associations; the sphere is the god's place on the Tree in Crowley's 777."
+  },
+  {
+    "entityId": "mercury",
+    "colors": [
+      "orange",
+      "yellow"
+    ],
+    "stones": [
+      "Agate",
+      "Opal"
+    ],
+    "herbs": [
+      "Lavender",
+      "Fennel"
+    ],
+    "metals": [
+      "Quicksilver (as an amalgam)"
+    ],
+    "scents": [
+      "Storax",
+      "Mastic"
+    ],
+    "timing": "Wednesday, the day of Mercury",
+    "element": "Air",
+    "sphere": "Hod",
+    "planet": "Mercury",
+    "day": "Wednesday",
+    "tools": [
+      "Caduceus",
+      "Winged hat and sandals",
+      "Purse"
+    ],
+    "animals": [
+      "Rooster",
+      "Ram",
+      "Tortoise"
+    ],
+    "sacredPlaces": [
+      "His temple by the Circus Maximus, near the grain market"
+    ],
+    "offerings": [
+      "Milk",
+      "Honey",
+      "Incense",
+      "Coins"
+    ],
+    "festival": "The Mercuralia, 15 May — merchants sprinkled their goods and heads with water from his spring",
+    "lore": [
+      "The temple at the Circus Maximus was dedicated in 495 BCE, in a district of traders."
+    ],
+    "traditionNote": "Myths, symbols, temples and festivals are attested in Roman sources and the calendar; the Romans named the weekdays and planets for these gods. Colors, metals and stones are later Western planetary associations; the sphere is the god's place on the Tree in Crowley's 777."
+  },
+  {
+    "entityId": "diana",
+    "colors": [
+      "silver",
+      "white"
+    ],
+    "stones": [
+      "Moonstone",
+      "Pearl"
+    ],
+    "herbs": [
+      "Oak",
+      "Mugwort"
+    ],
+    "metals": [
+      "Silver"
+    ],
+    "scents": [
+      "Jasmine",
+      "Camphor"
+    ],
+    "timing": "Monday, the day of the Moon",
+    "element": "Water",
+    "sphere": "Yesod",
+    "planet": "Moon",
+    "day": "Monday",
+    "tools": [
+      "Bow and quiver",
+      "Crescent moon",
+      "Torch"
+    ],
+    "animals": [
+      "Deer",
+      "Hounds"
+    ],
+    "sacredPlaces": [
+      "The grove and lake at Nemi (her Mirror)",
+      "Her temple on the Aventine"
+    ],
+    "offerings": [
+      "Torches and lamps",
+      "Small votive figures",
+      "Written prayers tied with ribbon"
+    ],
+    "festival": "The Nemoralia, the full moon of August (13 August), when torches lit the lake at Nemi",
+    "lore": [
+      "Her priest at Nemi, the Rex Nemorensis, held office until he was killed by his successor — the story that opens Frazer’s The Golden Bough."
+    ],
+    "traditionNote": "Myths, symbols, temples and festivals are attested in Roman sources and the calendar; the Romans named the weekdays and planets for these gods. Colors, metals and stones are later Western planetary associations; the sphere is the god's place on the Tree in Crowley's 777."
+  },
+  {
+    "entityId": "ceres",
+    "colors": [],
+    "stones": [],
+    "herbs": [
+      "Wheat",
+      "Barley",
+      "Poppy"
+    ],
+    "metals": [],
+    "scents": [],
+    "timing": "Any day",
+    "element": "Earth",
+    "sphere": "Malkuth",
+    "tools": [
+      "Sheaf of wheat",
+      "Torch",
+      "Sickle",
+      "Cornucopia"
+    ],
+    "animals": [
+      "Pig — the porca praecidanea, offered before the harvest"
+    ],
+    "sacredPlaces": [
+      "Her temple on the Aventine, with Liber and Libera"
+    ],
+    "offerings": [
+      "Spelt and salt",
+      "First fruits",
+      "Milk and honey"
+    ],
+    "festival": "The Cerealia, 12–19 April",
+    "lore": [
+      "At the Cerealia, foxes with burning torches tied to their tails were let loose in the Circus Maximus."
+    ],
+    "traditionNote": "Myths, symbols, temples and festivals are attested in Roman sources and the calendar; the Romans named the weekdays and planets for these gods. Colors, metals and stones are later Western planetary associations; the sphere is the god's place on the Tree in Crowley's 777. No planet is traditionally this god's, so no planetary colors, metals or weekday are given."
+  },
+  {
+    "entityId": "ptah",
+    "colors": [],
+    "stones": [],
+    "herbs": [],
+    "metals": [],
+    "scents": [],
+    "timing": "Any day",
+    "element": "Not traditionally assigned",
+    "sphere": "Kether",
+    "tools": [
+      "The was-djed-ankh sceptre",
+      "Skullcap",
+      "Straight false beard"
+    ],
+    "animals": [
+      "The Apis bull, his living herald"
+    ],
+    "sacredPlaces": [
+      "His great temple at Memphis (Hut-ka-Ptah)"
+    ],
+    "offerings": [
+      "Bread and beer",
+      "Incense",
+      "Stelae carved with ears, so he would hear prayers"
+    ],
+    "lore": [
+      "The Memphite Theology, carved on the Shabaka Stone, tells how he made the world by word.",
+      "The Greek name Aigyptos, Egypt, comes from Hut-ka-Ptah, his temple."
+    ],
+    "traditionNote": "Iconography, sacred animals, cult centres and myths are attested in Egyptian sources. Colors, metals and weekdays are later Western planetary associations where given; the sphere is the god's place on the Tree in Crowley's 777, not an Egyptian idea. No planet is traditionally this god's, so no planetary colors, metals or weekday are given."
+  },
+  {
+    "entityId": "amun",
+    "colors": [
+      "blue",
+      "purple"
+    ],
+    "stones": [
+      "Sapphire",
+      "Amethyst"
+    ],
+    "herbs": [
+      "Sage",
+      "Hyssop"
+    ],
+    "metals": [
+      "Tin"
+    ],
+    "scents": [
+      "Cedar",
+      "Saffron"
+    ],
+    "timing": "Thursday, the day of Jupiter (as Zeus Ammon)",
+    "element": "Air",
+    "sphere": "Chesed",
+    "planet": "Jupiter",
+    "day": "Thursday",
+    "tools": [
+      "Crown of two tall plumes",
+      "The was sceptre",
+      "The ram-headed sphinx"
+    ],
+    "animals": [
+      "Ram",
+      "Goose"
+    ],
+    "sacredPlaces": [
+      "Karnak and Luxor at Thebes",
+      "The oracle at Siwa"
+    ],
+    "offerings": [
+      "Bread, beer and incense",
+      "Flowers",
+      "Water from the sacred lake"
+    ],
+    "festival": "The Opet Festival, when his image sailed from Karnak to Luxor; the Beautiful Feast of the Valley",
+    "lore": [
+      "The avenue of ram-headed sphinxes joins Karnak to Luxor."
+    ],
+    "traditionNote": "Iconography, sacred animals, cult centres and myths are attested in Egyptian sources. Colors, metals and weekdays are later Western planetary associations where given; the sphere is the god's place on the Tree in Crowley's 777, not an Egyptian idea."
+  },
+  {
+    "entityId": "nut",
+    "colors": [],
+    "stones": [],
+    "herbs": [],
+    "metals": [],
+    "scents": [],
+    "timing": "Any day",
+    "element": "Not traditionally assigned",
+    "sphere": "Chokmah",
+    "tools": [
+      "A body arched across the sky, covered with stars",
+      "The water pot (her name glyph)"
+    ],
+    "sacredPlaces": [
+      "The ceilings of tombs and coffin lids, where she spreads over the dead"
+    ],
+    "offerings": [
+      "Water",
+      "Incense under the night sky"
+    ],
+    "lore": [
+      "Thoth won five extra days from the Moon so she could bear her five children despite Ra’s curse.",
+      "She was painted inside coffin lids, embracing the dead."
+    ],
+    "traditionNote": "Iconography, sacred animals, cult centres and myths are attested in Egyptian sources. Colors, metals and weekdays are later Western planetary associations where given; the sphere is the god's place on the Tree in Crowley's 777, not an Egyptian idea. No planet is traditionally this god's, so no planetary colors, metals or weekday are given."
+  },
+  {
+    "entityId": "horus",
+    "colors": [
+      "red",
+      "scarlet"
+    ],
+    "stones": [
+      "Garnet",
+      "Bloodstone"
+    ],
+    "herbs": [
+      "Nettle",
+      "Basil"
+    ],
+    "metals": [
+      "Iron"
+    ],
+    "scents": [
+      "Dragon’s blood",
+      "Tobacco"
+    ],
+    "timing": "Tuesday, the day of Mars (777 places the warrior Horus in Geburah)",
+    "element": "Fire",
+    "sphere": "Geburah",
+    "planet": "Mars",
+    "day": "Tuesday",
+    "tools": [
+      "The wedjat Eye of Horus",
+      "The double crown",
+      "Falcon head"
+    ],
+    "animals": [
+      "Falcon"
+    ],
+    "sacredPlaces": [
+      "The Temple of Horus at Edfu",
+      "Hierakonpolis (Nekhen)"
+    ],
+    "offerings": [
+      "Amulets of the wedjat eye",
+      "Incense",
+      "Bread and beer"
+    ],
+    "festival": "The Beautiful Meeting at Edfu, when Hathor sailed from Dendera to join him",
+    "lore": [
+      "Set tore out his eye in their fight; Thoth (or Hathor) healed it, and it became the wedjat."
+    ],
+    "traditionNote": "Iconography, sacred animals, cult centres and myths are attested in Egyptian sources. Colors, metals and weekdays are later Western planetary associations where given; the sphere is the god's place on the Tree in Crowley's 777, not an Egyptian idea."
+  },
+  {
+    "entityId": "shu",
+    "colors": [],
+    "stones": [],
+    "herbs": [],
+    "metals": [],
+    "scents": [],
+    "timing": "Any day",
+    "element": "Air",
+    "sphere": "Yesod",
+    "tools": [
+      "An ostrich feather on his head",
+      "Arms raised to hold up the sky"
+    ],
+    "sacredPlaces": [
+      "Heliopolis, in the family of the Nine Gods",
+      "Leontopolis, with Tefnut as lions"
+    ],
+    "lore": [
+      "Atum sneezed (or spat) out Shu and Tefnut, the first pair."
+    ],
+    "traditionNote": "Iconography, sacred animals, cult centres and myths are attested in Egyptian sources. Colors, metals and weekdays are later Western planetary associations where given; the sphere is the god's place on the Tree in Crowley's 777, not an Egyptian idea. No planet is traditionally this god's, so no planetary colors, metals or weekday are given."
+  },
+  {
+    "entityId": "geb",
+    "colors": [],
+    "stones": [],
+    "herbs": [],
+    "metals": [],
+    "scents": [],
+    "timing": "Any day",
+    "element": "Earth",
+    "sphere": "Malkuth",
+    "tools": [
+      "Green skin, covered with plants",
+      "The goose on his head (his name glyph)"
+    ],
+    "animals": [
+      "Goose — he was the “Great Cackler” who laid the egg of the Sun"
+    ],
+    "sacredPlaces": [
+      "Heliopolis, in the family of the Nine Gods"
+    ],
+    "lore": [
+      "He judged between Horus and Set and gave the kingship of Egypt to Horus."
+    ],
+    "traditionNote": "Iconography, sacred animals, cult centres and myths are attested in Egyptian sources. Colors, metals and weekdays are later Western planetary associations where given; the sphere is the god's place on the Tree in Crowley's 777, not an Egyptian idea. No planet is traditionally this god's, so no planetary colors, metals or weekday are given."
+  },
+  {
+    "entityId": "parabrahman",
+    "colors": [],
+    "stones": [],
+    "herbs": [],
+    "metals": [],
+    "scents": [],
+    "timing": "Any day",
+    "element": "Not traditionally assigned",
+    "sphere": "Kether",
+    "tools": [
+      "Om (AUM)",
+      "Silence"
+    ],
+    "sacredPlaces": [
+      "Not worshipped in images or temples; approached in meditation"
+    ],
+    "lore": [
+      "The Chandogya Upanishad teaches “Tat tvam asi” — that thou art: the self is Brahman."
+    ],
+    "traditionNote": "Iconography, vahanas (mounts), festivals, weekdays and offerings follow common Hindu devotional practice, which varies by region and sampradaya. Planets follow the Vedic weekday lords; the sphere is the deity's place on the Tree in Crowley's 777. No planet is traditionally this god's, so no planetary colors, metals or weekday are given."
+  },
+  {
+    "entityId": "vishnu",
+    "colors": [
+      "yellow",
+      "blue"
+    ],
+    "stones": [
+      "Sapphire",
+      "Amethyst"
+    ],
+    "herbs": [
+      "Tulsi (holy basil)",
+      "Lotus"
+    ],
+    "metals": [
+      "Tin"
+    ],
+    "scents": [
+      "Cedar",
+      "Saffron"
+    ],
+    "timing": "Thursday, and the Ekadashi fast",
+    "element": "Air",
+    "sphere": "Tiphareth",
+    "planet": "Jupiter",
+    "day": "Thursday",
+    "tools": [
+      "Conch (Panchajanya)",
+      "Discus (Sudarshana chakra)",
+      "Mace (Kaumodaki)",
+      "Lotus"
+    ],
+    "animals": [
+      "Garuda, the eagle",
+      "Shesha, the serpent"
+    ],
+    "sacredPlaces": [
+      "Tirumala (Tirupati)",
+      "Srirangam",
+      "Badrinath"
+    ],
+    "offerings": [
+      "Tulsi leaves",
+      "Yellow flowers and sweets",
+      "Ghee lamps"
+    ],
+    "festival": "Ekadashi, the eleventh lunar day of each fortnight; Vaikuntha Ekadashi",
+    "lore": [
+      "The Dashavatara lists his ten descents; 777 names Kurma, Varaha, Hari and the Buddha among them."
+    ],
+    "traditionNote": "Iconography, vahanas (mounts), festivals, weekdays and offerings follow common Hindu devotional practice, which varies by region and sampradaya. Planets follow the Vedic weekday lords; the sphere is the deity's place on the Tree in Crowley's 777."
+  },
+  {
+    "entityId": "parvati",
+    "colors": [
+      "red",
+      "green"
+    ],
+    "stones": [
+      "Emerald",
+      "Rose quartz (modern)"
+    ],
+    "herbs": [
+      "Bel (bilva)",
+      "Hibiscus"
+    ],
+    "metals": [
+      "Copper"
+    ],
+    "scents": [
+      "Rose",
+      "Sandalwood"
+    ],
+    "timing": "Friday, and Tuesday for her fierce forms",
+    "element": "Water",
+    "sphere": "Binah",
+    "planet": "Venus",
+    "day": "Friday",
+    "tools": [
+      "Lotus",
+      "Mirror",
+      "Red sari and sindoor"
+    ],
+    "animals": [
+      "Lion (as Durga)",
+      "Tiger"
+    ],
+    "sacredPlaces": [
+      "Mount Kailash with Shiva",
+      "Tulja Bhavani at Tuljapur"
+    ],
+    "offerings": [
+      "Red flowers and sindoor",
+      "Green bangles",
+      "Sweets"
+    ],
+    "festival": "Navaratri; Hartalika Teej",
+    "lore": [
+      "She did tapas in the mountains until Shiva, tested and won over, took her as his wife."
+    ],
+    "traditionNote": "Iconography, vahanas (mounts), festivals, weekdays and offerings follow common Hindu devotional practice, which varies by region and sampradaya. Planets follow the Vedic weekday lords; the sphere is the deity's place on the Tree in Crowley's 777."
+  },
+  {
+    "entityId": "prana",
+    "colors": [],
+    "stones": [],
+    "herbs": [],
+    "metals": [],
+    "scents": [],
+    "timing": "Any day",
+    "element": "Air",
+    "sphere": "Binah",
+    "tools": [
+      "The breath",
+      "The five vayus (winds) of the body"
+    ],
+    "sacredPlaces": [
+      "Every body; practised in pranayama"
+    ],
+    "lore": [
+      "In the Prashna and Chandogya Upanishads the senses quarrel over who is greatest, and the body fails only when prana leaves."
+    ],
+    "traditionNote": "Iconography, vahanas (mounts), festivals, weekdays and offerings follow common Hindu devotional practice, which varies by region and sampradaya. Planets follow the Vedic weekday lords; the sphere is the deity's place on the Tree in Crowley's 777. No planet is traditionally this god's, so no planetary colors, metals or weekday are given."
+  },
+  {
+    "entityId": "indra",
+    "colors": [
+      "blue",
+      "purple"
+    ],
+    "stones": [
+      "Sapphire",
+      "Amethyst"
+    ],
+    "herbs": [
+      "Sage",
+      "Hyssop"
+    ],
+    "metals": [
+      "Tin"
+    ],
+    "scents": [
+      "Cedar",
+      "Saffron"
+    ],
+    "timing": "Thursday, the day of Brihaspati — guru of the devas and Indra’s counsellor",
+    "element": "Air",
+    "sphere": "Chesed",
+    "planet": "Jupiter",
+    "day": "Thursday",
+    "tools": [
+      "Vajra (thunderbolt)",
+      "Bow (the rainbow)"
+    ],
+    "animals": [
+      "Airavata, the white elephant",
+      "Uchchaihshravas, the white horse"
+    ],
+    "sacredPlaces": [
+      "Svarga and its city Amaravati",
+      "Kathmandu, at Indra Jatra"
+    ],
+    "offerings": [
+      "Soma in the Vedic rite",
+      "Ghee poured into the sacred fire"
+    ],
+    "festival": "Indra Jatra in Kathmandu (Bhadrapada); Bhogi Pongal in South India",
+    "lore": [
+      "About a quarter of the hymns of the Rigveda are addressed to him."
+    ],
+    "traditionNote": "Iconography, vahanas (mounts), festivals, weekdays and offerings follow common Hindu devotional practice, which varies by region and sampradaya. Planets follow the Vedic weekday lords; the sphere is the deity's place on the Tree in Crowley's 777."
+  },
+  {
+    "entityId": "brahma",
+    "colors": [],
+    "stones": [],
+    "herbs": [],
+    "metals": [],
+    "scents": [],
+    "timing": "Any day",
+    "element": "Not traditionally assigned",
+    "sphere": "Chesed",
+    "tools": [
+      "Four faces and four arms",
+      "The Vedas",
+      "Water pot (kamandalu)",
+      "Rosary (akshamala)",
+      "Lotus"
+    ],
+    "animals": [
+      "Hamsa, the swan or goose"
+    ],
+    "sacredPlaces": [
+      "The Brahma temple at Pushkar"
+    ],
+    "offerings": [
+      "Lotus flowers",
+      "Milk",
+      "Recitation of the Vedas"
+    ],
+    "festival": "Kartik Purnima at Pushkar",
+    "lore": [
+      "The Puranas say a curse (from Shiva, or from his wife Savitri) is why he is so rarely worshipped."
+    ],
+    "traditionNote": "Iconography, vahanas (mounts), festivals, weekdays and offerings follow common Hindu devotional practice, which varies by region and sampradaya. Planets follow the Vedic weekday lords; the sphere is the deity's place on the Tree in Crowley's 777. No planet is traditionally this god's, so no planetary colors, metals or weekday are given."
+  },
+  {
+    "entityId": "rama",
+    "colors": [
+      "blue",
+      "yellow"
+    ],
+    "stones": [
+      "Topaz",
+      "Citrine (modern)"
+    ],
+    "herbs": [
+      "Bay laurel",
+      "St John's wort"
+    ],
+    "metals": [
+      "Gold"
+    ],
+    "scents": [
+      "Frankincense"
+    ],
+    "timing": "Rama Navami; Sunday, for the Solar dynasty (Suryavansha) he was born into",
+    "element": "Fire",
+    "sphere": "Tiphareth",
+    "planet": "Sun",
+    "day": "Sunday",
+    "tools": [
+      "Bow (Kodanda)",
+      "Arrows",
+      "The name “Ram”"
+    ],
+    "sacredPlaces": [
+      "Ayodhya",
+      "Rameswaram",
+      "Chitrakoot"
+    ],
+    "offerings": [
+      "Chanting his name (Ram nam)",
+      "Tulsi",
+      "Sweets and fruit"
+    ],
+    "festival": "Rama Navami (Chaitra Shukla Navami); Diwali marks his return to Ayodhya",
+    "lore": [
+      "He is of the Solar dynasty, descended from Surya."
+    ],
+    "traditionNote": "Iconography, vahanas (mounts), festivals, weekdays and offerings follow common Hindu devotional practice, which varies by region and sampradaya. Planets follow the Vedic weekday lords; the sphere is the deity's place on the Tree in Crowley's 777."
+  },
+  {
+    "entityId": "krishna",
+    "colors": [
+      "blue",
+      "yellow"
+    ],
+    "stones": [],
+    "herbs": [
+      "Tulsi",
+      "Kadamba tree"
+    ],
+    "metals": [],
+    "scents": [],
+    "timing": "Any day",
+    "element": "Not traditionally assigned",
+    "sphere": "Tiphareth",
+    "tools": [
+      "Flute (bansuri)",
+      "Peacock feather",
+      "Sudarshana chakra"
+    ],
+    "animals": [
+      "Cows"
+    ],
+    "sacredPlaces": [
+      "Vrindavan and Mathura",
+      "Dwarka",
+      "Jagannath at Puri",
+      "Guruvayur"
+    ],
+    "offerings": [
+      "Butter and milk sweets",
+      "Tulsi",
+      "Flowers and kirtan"
+    ],
+    "festival": "Janmashtami (Bhadrapada Krishna Ashtami), at midnight",
+    "lore": [
+      "As a child he stole butter from the gopis’ pots; as an adult he lifted Mount Govardhan on one finger."
+    ],
+    "traditionNote": "Iconography, vahanas (mounts), festivals, weekdays and offerings follow common Hindu devotional practice, which varies by region and sampradaya. Planets follow the Vedic weekday lords; the sphere is the deity's place on the Tree in Crowley's 777. No planet is traditionally this god's, so no planetary colors, metals or weekday are given."
+  },
+  {
+    "entityId": "hanuman",
+    "colors": [
+      "orange (sindoor)",
+      "red"
+    ],
+    "stones": [
+      "Garnet",
+      "Bloodstone"
+    ],
+    "herbs": [
+      "Nettle",
+      "Basil"
+    ],
+    "metals": [
+      "Iron"
+    ],
+    "scents": [
+      "Dragon’s blood",
+      "Tobacco"
+    ],
+    "timing": "Tuesday and Saturday",
+    "element": "Fire",
+    "sphere": "Hod",
+    "planet": "Mars",
+    "day": "Tuesday",
+    "tools": [
+      "Gada (mace)",
+      "The mountain Dronagiri in his hand",
+      "Rama and Sita in his heart"
+    ],
+    "sacredPlaces": [
+      "Hampi (Kishkindha)",
+      "Sankat Mochan in Varanasi",
+      "Salasar Balaji"
+    ],
+    "offerings": [
+      "Sindoor mixed with oil",
+      "Laddoos",
+      "Reciting the Hanuman Chalisa"
+    ],
+    "festival": "Hanuman Jayanti (Chaitra Purnima in much of India)",
+    "lore": [
+      "He tore open his chest to show Rama and Sita in his heart."
+    ],
+    "traditionNote": "Iconography, vahanas (mounts), festivals, weekdays and offerings follow common Hindu devotional practice, which varies by region and sampradaya. Planets follow the Vedic weekday lords; the sphere is the deity's place on the Tree in Crowley's 777."
+  }
+]

@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useRef, useState, type KeyboardEvent } from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import {
   PATHS,
   PLANET_DAY,
@@ -11,6 +11,7 @@ import {
   entityNamed,
   intentsOfElement,
   intentsOfPlanet,
+  namedParts,
   pathsOf,
   sephirah,
   sephirahOfSphere,
@@ -28,6 +29,7 @@ type Labels = 'letters' | 'trumps';
 type Selection = { kind: 'sephirah'; id: SephirahId } | { kind: 'path'; number: number };
 
 const ritualHref = (query: string) => `/?q=${encodeURIComponent(query)}`;
+const libraryHref = (entityId: string) => `/library/?entity=${encodeURIComponent(entityId)}`;
 const R = 30;
 // Where along its path (0 at the upper end) a letter sits: off Daath, off the
 // crossbars' letters and clear of Yesod's name.
@@ -204,25 +206,29 @@ function Row({ label, children }: { label: string; children: React.ReactNode }) 
 
 const present = (v?: string | string[]) => (Array.isArray(v) ? v.length > 0 : !!v && v !== '—');
 
-/** Names, linked to their ritual where the app has a record for them. */
+/** Gods' names, each linked to its entry in the Library. */
 function Names({ names }: { names: string[] }) {
   return (
     <>
-      {names.map((n, i) => {
-        const e = entityNamed(n);
-        return (
-          <span key={n}>
-            {i > 0 && ', '}
-            {e ? (
-              <Link href={ritualHref(e.name)} className="text-gold hover:underline">
-                {n}
+      {names.map((n, i) => (
+        <span key={n}>
+          {i > 0 && ', '}
+          {namedParts(n).map((part, j) =>
+            part.entity ? (
+              <Link
+                key={j}
+                href={libraryHref(part.entity.id)}
+                className="text-gold hover:underline"
+                title={`${part.entity.name} in the Library`}
+              >
+                {part.text}
               </Link>
             ) : (
-              n
-            )}
-          </span>
-        );
-      })}
+              <span key={j}>{part.text}</span>
+            )
+          )}
+        </span>
+      ))}
     </>
   );
 }
@@ -304,7 +310,7 @@ function SephirahPanel({ s, onSelect }: { s: Sephirah; onSelect: (sel: Selection
         {s.archangel && (
           <Row label="Archangel">
             {archangel ? (
-              <Link href={ritualHref(archangel.name)} className="text-gold hover:underline">
+              <Link href={libraryHref(archangel.id)} className="text-gold hover:underline" title={`${archangel.name} in the Library`}>
                 {s.archangel}
               </Link>
             ) : (
@@ -469,6 +475,22 @@ function PathPanel({ p, onSelect }: { p: Path; onSelect: (sel: Selection) => voi
 
 export default function TreeOfLife() {
   const [selected, setSelected] = useState<Selection>({ kind: 'sephirah', id: 'tiphareth' });
+  // Open at a sephirah or path named in the address (?sephirah=binah, ?path=13), as the Library links do.
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search);
+    const id = q.get('sephirah');
+    const n = Number(q.get('path'));
+    const target: Selection | null = SEPHIROTH.some((s) => s.id === id)
+      ? { kind: 'sephirah', id: id as SephirahId }
+      : PATHS.some((p) => p.number === n)
+        ? { kind: 'path', number: n }
+        : null;
+    if (!target) return;
+    setSelected(target); // eslint-disable-line react-hooks/set-state-in-effect -- the address is only known in the browser
+    if (window.matchMedia('(max-width: 1023px)').matches) {
+      requestAnimationFrame(() => panel.current?.scrollIntoView({ block: 'start' }));
+    }
+  }, []);
   const [labels, setLabels] = useState<Labels>('letters');
   const panel = useRef<HTMLDivElement>(null);
   const select = (s: Selection) => {

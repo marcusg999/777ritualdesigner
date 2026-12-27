@@ -333,6 +333,59 @@ export function entityNamed(name: string): Entity | undefined {
   );
 }
 
+/**
+ * A name from 777's lists, split into the figures it names, each with the
+ * app's record where there is one: "Isis and Nephthys, unwed" → Isis, " and ",
+ * Nephthys, ", ", "unwed". Separators and unmatched words come back as text.
+ */
+export function namedParts(name: string): Array<{ text: string; entity?: Entity }> {
+  const whole = entityNamed(name);
+  if (whole && !/ and |, /.test(name)) return [{ text: name, entity: whole }];
+  return name
+    .split(/( and |, )/)
+    .filter(Boolean)
+    .map((text) => (text === ' and ' || text === ', ' ? { text } : { text, entity: entityNamed(text) }));
+}
+
+export type GodColumn = keyof Sephirah['gods'];
+export const GOD_COLUMNS: Record<GodColumn, string> = { greek: 'Greek', roman: 'Roman', egyptian: 'Egyptian', hindu: 'Hindu' };
+
+export interface TreePlace {
+  sephirah: Sephirah;
+  /** Which of 777's lists names it: "Greek gods", "Archangel"… */
+  role: string;
+  /** The name as 777 gives it, e.g. "Artemis of Ephesus". */
+  as: string;
+}
+
+let placesIndex: Map<string, TreePlace[]> | undefined;
+
+/** Every place on the Tree whose 777 lists name this figure. Worked out once, on first use. */
+export function treePlacesOf(entityId: string): TreePlace[] {
+  if (!placesIndex) {
+    const index = new Map<string, TreePlace[]>();
+    const add = (id: string, place: TreePlace) => {
+      const list = index.get(id) ?? [];
+      // One line per sephirah and list, even if a name mentions the figure twice.
+      if (!list.some((p) => p.sephirah.id === place.sephirah.id && p.role === place.role)) list.push(place);
+      index.set(id, list);
+    };
+    for (const s of SEPHIROTH) {
+      const angel = s.archangel && entityNamed(`Archangel ${s.archangel}`);
+      if (angel) add(angel.id, { sephirah: s, role: 'Archangel', as: s.archangel! });
+      for (const column of Object.keys(GOD_COLUMNS) as GodColumn[]) {
+        for (const name of s.gods[column]) {
+          for (const part of namedParts(name)) {
+            if (part.entity) add(part.entity.id, { sephirah: s, role: `${GOD_COLUMNS[column]} gods`, as: name });
+          }
+        }
+      }
+    }
+    placesIndex = index;
+  }
+  return placesIndex.get(entityId) ?? [];
+}
+
 export const PLANET_DAY: Record<string, string> = {
   Sun: 'Sunday', Moon: 'Monday', Mars: 'Tuesday', Mercury: 'Wednesday', Jupiter: 'Thursday', Venus: 'Friday', Saturn: 'Saturday',
 };

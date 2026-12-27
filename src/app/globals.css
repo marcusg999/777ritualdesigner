@@ -445,3 +445,9 @@ h1, h2, h3 {
   stroke: var(--gold);
   stroke-width: 3;
 }
+
+/* The Library card a link pointed to (?entity=…). */
+.library-target {
+  border-color: var(--gold) !important;
+  box-shadow: 0 0 0 1px var(--gold), 0 0 28px color-mix(in srgb, var(--gold) 25%, transparent);
+}
