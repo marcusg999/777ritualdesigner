@@ -6,6 +6,7 @@ import { getSigilByEntityId } from '@/lib/sigils';
 import intentsData from '@/data/intents.json';
 import entitiesData from '@/data/entities.json';
 import { normalizeText } from '@/lib/matcher';
+import ZodiacYears from '@/components/ZodiacYears';
 
 const intents = intentsData as Intent[];
 const entities = entitiesData as Entity[];
@@ -18,6 +19,7 @@ const traditions = [
   'Norse',
   'Celtic',
   'Sumerian',
+  'Babylonian',
   'Hindu',
   'Abrahamic',
   'Kabbalistic',
@@ -233,6 +235,8 @@ export default function LibraryPage() {
                     </ul>
                   </div>
                 )}
+
+                <ZodiacYears entityId={entity.id} />
 
                 {sigil && <p className="text-xs text-foreground/40 italic">{sigil.symbolName}</p>}
 

@@ -1,6 +1,7 @@
 'use client';
 
 import type { Correspondence, CorrespondenceBasis, EnrichmentData } from '@/lib/types';
+import ZodiacYears from './ZodiacYears';
 
 interface CorrespondenceCardProps {
   correspondences: Correspondence;
@@ -212,6 +213,7 @@ export default function CorrespondenceCard({ correspondences: c, basis, enrichme
               <TagList items={c.taboos} />
             </Section>
           )}
+          <ZodiacYears entityId={c.entityId} />
           {c.lore && c.lore.length > 0 && (
             <Section label="Lore">
               <ul className="space-y-1.5 list-none">

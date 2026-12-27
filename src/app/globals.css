@@ -438,3 +438,10 @@ h1, h2, h3 {
   outline-offset: 2px;
   border-radius: 4px;
 }
+
+/* The Tree of Life: a visible focus ring on its sephiroth and paths. */
+.tree-target:focus-visible > circle,
+.tree-target:focus-visible > g > circle {
+  stroke: var(--gold);
+  stroke-width: 3;
+}

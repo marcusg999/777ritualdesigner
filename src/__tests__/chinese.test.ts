@@ -1,4 +1,13 @@
-import { lunarNewYear, sexagenaryDay, yearAnimal, ZODIAC_ANIMALS } from '@/lib/chinese';
+import {
+  animalYears,
+  branchRelation,
+  chineseYearOf,
+  lunarNewYear,
+  sexagenaryDay,
+  solarMonthBranch,
+  yearAnimal,
+  ZODIAC_ANIMALS,
+} from '@/lib/chinese';
 import { parseTiming, suggestDates } from '@/lib/timing';
 import { monthAlmanac } from '@/lib/almanac';
 import { matchQuery } from '@/lib/matcher';
@@ -122,5 +131,47 @@ describe('the animal kingdom', () => {
     expect(search('Hawk').match.entities[0].id).toBe('animal-falcon');
     expect(search('Serpent').match.entities[0].id).toBe('animal-serpent');
     expect(search('Owl').result.correspondences.entityId).toBe('animal-owl');
+  });
+});
+
+describe('each animal’s years', () => {
+  const span = (y: { year: number; element: string; animal: string; start: Date; end: Date }) =>
+    `${y.year} ${y.element} ${y.animal} ${ymd(y.start)}–${ymd(y.end)}`;
+
+  it('reckons the year from Lunar New Year', () => {
+    expect(chineseYearOf(new Date(2026, 1, 16))).toBe(2025); // the day before
+    expect(chineseYearOf(new Date(2026, 1, 17))).toBe(2026);
+  });
+
+  it('gives the current year, and the last and next of the same animal', () => {
+    const horse = animalYears(6, new Date(2026, 11, 27));
+    expect(span(horse.current!)).toBe('2026 Fire Horse 2026-02-17–2027-02-05');
+    expect(span(horse.past)).toBe('2014 Wood Horse 2014-01-31–2015-02-18');
+    expect(horse.next.year).toBe(2038);
+  });
+
+  it('gives the last and next year of an animal whose year is not now', () => {
+    const goat = animalYears(7, new Date(2026, 11, 27));
+    expect(goat.current).toBeUndefined();
+    expect(span(goat.past)).toBe('2015 Wood Goat 2015-02-19–2016-02-07');
+    expect(span(goat.next)).toBe('2027 Fire Goat 2027-02-06–2028-01-25');
+    // Before 2026's New Year, the Snake's year is still current.
+    expect(animalYears(5, new Date(2026, 0, 10)).current!.year).toBe(2025);
+  });
+});
+
+describe('relations between animals', () => {
+  it('names trines, secret friends and clashes', () => {
+    expect(branchRelation(6, 2)).toBe('trine'); // Horse and Tiger
+    expect(branchRelation(6, 7)).toBe('friend'); // Horse and Goat
+    expect(branchRelation(6, 0)).toBe('clash'); // Horse and Rat
+    expect(branchRelation(6, 6)).toBe('same');
+    expect(branchRelation(6, 3)).toBe('none');
+  });
+
+  it('opens the Tiger’s month at Lichun and the Horse’s at Mangzhong', () => {
+    expect(ZODIAC_ANIMALS[solarMonthBranch(new Date('2026-02-10T12:00Z'))]).toBe('Tiger');
+    expect(ZODIAC_ANIMALS[solarMonthBranch(new Date('2026-06-20T12:00Z'))]).toBe('Horse');
+    expect(ZODIAC_ANIMALS[solarMonthBranch(new Date('2026-12-27T12:00Z'))]).toBe('Rat');
   });
 });

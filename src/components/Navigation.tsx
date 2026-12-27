@@ -7,6 +7,7 @@ import ThemeToggle from './ThemeToggle';
 const navLinks = [
   { href: '/', label: 'Generator' },
   { href: '/almanac', label: 'Almanac' },
+  { href: '/tree', label: 'Tree' },
   { href: '/library', label: 'Library' },
   { href: '/saved', label: 'Saved' },
 ];
@@ -34,7 +35,7 @@ export default function Navigation() {
           <span className="text-gold text-xl leading-none transition-transform group-hover:rotate-90 duration-500">
             ✦
           </span>
-          <span className="flex flex-col leading-none min-w-0">
+          <span className="hidden min-[480px]:flex flex-col leading-none min-w-0">
             <span className="font-display text-gold font-semibold tracking-[0.14em] text-[0.95rem] sm:text-base truncate">
               777 RITUAL
             </span>
@@ -44,7 +45,7 @@ export default function Navigation() {
           </span>
         </Link>
 
-        <div className="flex items-center gap-1 sm:gap-1.5">
+        <div className="flex items-center gap-0.5 sm:gap-1.5 shrink-0">
           {navLinks.map((link) => {
             const active = pathname === link.href;
             return (
@@ -52,7 +53,7 @@ export default function Navigation() {
                 key={link.href}
                 href={link.href}
                 aria-current={active ? 'page' : undefined}
-                className={`px-2.5 sm:px-3.5 py-1.5 rounded-md text-sm font-medium transition-colors ${
+                className={`px-1.5 sm:px-3.5 py-1.5 rounded-md text-sm font-medium transition-colors ${
                   active
                     ? 'text-gold'
                     : 'text-foreground/55 hover:text-foreground'
@@ -67,7 +68,7 @@ export default function Navigation() {
               </Link>
             );
           })}
-          <div className="ml-1.5">
+          <div className="ml-1 sm:ml-1.5">
             <ThemeToggle />
           </div>
         </div>

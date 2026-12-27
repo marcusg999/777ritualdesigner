@@ -1,6 +1,9 @@
 import {
   SIGN_RULER,
   alignment,
+  alignmentFor,
+  alignmentNow,
+  chineseAlignment,
   currentHour,
   cyclesNow,
   dignity,
@@ -133,5 +136,68 @@ describe('the most aligned date', () => {
   it('is not offered for fixed dates or other traditions’ calendars', () => {
     expect(mostAlignedDate(parseTiming(record('samhain')), new Date(2026, 11, 27))).toBeUndefined();
     expect(mostAlignedDate(parseTiming(record('ogun')), new Date(2026, 11, 27))).toBeUndefined();
+  });
+});
+
+describe('the Hindu calendar', () => {
+  const DELHI = { lat: 28.61, lon: 77.21 };
+  const from = new Date(2026, 11, 27, 10);
+  const best = (id: string) => mostAlignedDate(parseTiming(record(id)), from, { place: DELHI })!;
+  const labels = (a: { layers: Array<{ label: string; aligned: boolean | null }> }) =>
+    a.layers.filter((l) => l.aligned).map((l) => l.label);
+
+  it('finds the day the deity’s weekday, tithi and festival meet', () => {
+    expect(best('shiva').date.toDateString()).toBe('Mon Apr 05 2027');
+    expect(labels(best('shiva').alignment)).toEqual([
+      'Monday · Shiva’s day', 'Krishna Chaturdashi — Masik Shivaratri', 'Masik Shivaratri',
+    ]);
+    expect(best('lakshmi').date.toDateString()).toBe('Fri Jan 22 2027');
+    expect(labels(best('lakshmi').alignment)).toEqual(['Friday · Lakshmi’s day', 'Purnima, the full moon']);
+    expect(best('ganesha').festival?.name).toBe('Angaraki Sankashti Chaturthi');
+  });
+
+  it('puts a festival above a weekday and a tithi together', () => {
+    // Saraswati has no weekday of her own; Vasant Panchami is hers above all.
+    expect(best('saraswati').festival?.name).toBe('Vasant Panchami');
+  });
+
+  it('reads the cycles now', () => {
+    const now = alignmentNow(parseTiming(record('ganesha')), new Date(2026, 11, 27, 15), DELHI)!;
+    expect(now.for).toBe('Ganesha');
+    expect(now.layers.map((l) => l.cycle)).toEqual(['day', 'tithi']);
+  });
+});
+
+describe('the Chinese calendar', () => {
+  it('judges an animal’s own day by the Five Phases', () => {
+    // 2027-01-21 is 庚子: Metal feeds the Rat's Water.
+    const rat = chineseAlignment(0, new Date(2027, 0, 21, 21));
+    expect(rat.layers[0]).toMatchObject({ cycle: 'day', label: '庚子 · Metal feeds the Rat’s Water', aligned: true });
+    // A Water Horse day: Water masters the Horse's Fire.
+    const horse = chineseAlignment(6, new Date(2027, 0, 3, 21));
+    expect(horse.layers[0]).toMatchObject({ label: '壬午 · Water masters the Horse’s Fire', aligned: false });
+  });
+
+  it('reads the month and the year as own, trine, friend or clash', () => {
+    const rat = chineseAlignment(0, new Date(2026, 11, 27, 12));
+    expect(rat.layers.find((l) => l.cycle === 'month')).toMatchObject({ label: 'The Rat’s own month', aligned: true });
+    expect(rat.layers.find((l) => l.cycle === 'year')).toMatchObject({ label: 'The Horse’s year, its clash', aligned: false });
+    const horse = chineseAlignment(6, new Date(2026, 11, 27, 12));
+    expect(horse.layers.find((l) => l.cycle === 'year')!.aligned).toBeNull(); // its own year: a testing one
+  });
+
+  it('adds the double hour now', () => {
+    const now = alignmentNow(parseTiming(record('zodiac-rat')), new Date(2026, 11, 27, 15))!;
+    // 3–5 pm is the Monkey's hour, of the Rat's trine.
+    expect(now.layers[0]).toMatchObject({ cycle: 'hour', label: 'Hour of the Monkey', aligned: true });
+  });
+
+  it('picks the best of the animal’s own days', () => {
+    const plan = parseTiming(record('zodiac-goat'));
+    const from = new Date(2026, 11, 27, 10);
+    const best = mostAlignedDate(plan, from)!;
+    const days = qualifyingDays(plan, from, 180);
+    expect(days.map((d) => d.suggestion.date.getTime())).toContain(best.date.getTime());
+    for (const d of days) expect(net(alignmentFor(plan, d.suggestion.date)!)).toBeLessThanOrEqual(net(best.alignment));
   });
 });
