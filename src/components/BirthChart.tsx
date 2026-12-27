@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useMemo, useState, useSyncExternalStore, type FormEvent } from 'react';
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type FormEvent } from 'react';
 import { createPortal } from 'react-dom';
 import {
   BHAVAS,
@@ -22,6 +22,7 @@ import {
   type ChartGraha,
 } from '@/lib/birthchart';
 import { getBirthSnapshot, getServerBirth, setBirth, subscribeBirth } from '@/lib/birth';
+import { chartLink, chartQuery, readSharedChart, type SharedChart } from '@/lib/share';
 import { getLocationSnapshot, getServerLocation, subscribeLocation } from '@/lib/location';
 import { NAKSHATRAS, NATURES, RASHIS, grahaInfo, nakshatraAt, rashiOf, siderealLongitude, type Graha, type Rashi } from '@/lib/jyotish';
 import { ayanamsa, sunriseOn } from '@/lib/panchang';
@@ -1049,14 +1050,201 @@ function PrintChart({ chart, birth, style }: { chart: Chart; birth: BirthData; s
   );
 }
 
+// ─── Sharing ────────────────────────────────────────────────────────────────
+
+const INK = { '--gold': '#d4ae5a', '--foreground': '#f1e8d4', '--background': '#0b0918', '--hairline': '#3a3350' };
+
+/** A picture of the chart for sharing: the Rasi chart with the essentials beneath, 1080 × 1350. */
+async function chartImage(svg: SVGSVGElement, title: string, sub: string, facts: string[]): Promise<Blob> {
+  let markup = svg.outerHTML;
+  for (const [v, colour] of Object.entries(INK)) markup = markup.replaceAll(`var(${v})`, colour);
+  markup = markup.replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" font-family="Georgia, serif"');
+  const img = new Image();
+  img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(markup)}`;
+  await img.decode();
+
+  const W = 1080;
+  const H = 1350;
+  const canvas = document.createElement('canvas');
+  canvas.width = W;
+  canvas.height = H;
+  const ctx = canvas.getContext('2d')!;
+  const css = getComputedStyle(document.documentElement);
+  const display = css.getPropertyValue('--font-display').trim() || 'Georgia, serif';
+  const serif = css.getPropertyValue('--font-serif').trim() || 'Georgia, serif';
+  await document.fonts?.ready;
+
+  const sky = ctx.createLinearGradient(0, 0, 0, H);
+  sky.addColorStop(0, '#120e26');
+  sky.addColorStop(1, '#07060f');
+  ctx.fillStyle = sky;
+  ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = 'rgba(212, 174, 90, 0.55)';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(28, 28, W - 56, H - 56);
+
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#d4ae5a';
+  ctx.font = `600 58px ${display}`;
+  ctx.fillText(title, W / 2, 125);
+  ctx.fillStyle = 'rgba(241, 232, 212, 0.75)';
+  ctx.font = `30px ${serif}`;
+  ctx.fillText(sub, W / 2, 175, W - 120);
+  ctx.drawImage(img, 160, 210, 760, 760);
+
+  ctx.font = `32px ${serif}`;
+  ctx.fillStyle = '#f1e8d4';
+  facts.forEach((line, i) => ctx.fillText(line, W / 2, 1030 + i * 50, W - 120));
+  ctx.fillStyle = 'rgba(212, 174, 90, 0.8)';
+  ctx.font = `22px ${display}`;
+  ctx.fillText('777 RITUAL DESIGNER · SIDEREAL ZODIAC · LAHIRI', W / 2, H - 60);
+
+  return new Promise((resolve, reject) => canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('No image'))), 'image/png'));
+}
+
+function SharePanel({ chart, birth, initialName, style }: { chart: Chart; birth: BirthData; initialName?: string; style: Style }) {
+  const [name, setName] = useState(initialName ?? '');
+  const [status, setStatus] = useState('');
+  const [busy, setBusy] = useState(false);
+  const picture = useRef<HTMLDivElement>(null);
+  const link = chartLink(`${window.location.origin}${window.location.pathname}`, birth, name);
+  const canShare = typeof navigator.share === 'function';
+  const title = name.trim() ? `${name.trim()}’s birth chart` : 'Birth chart';
+
+  const shareLink = async () => {
+    try {
+      await navigator.share({ title, text: `${title} — the sidereal sky at birth, from 777 Ritual Designer`, url: link });
+    } catch (e) {
+      if ((e as Error).name !== 'AbortError') setStatus('Sharing didn’t open here — copy the link instead.');
+    }
+  };
+
+  const copyLink = async () => {
+    try {
+      await navigator.clipboard.writeText(link);
+      setStatus('Link copied. Paste it into a message or email.');
+    } catch {
+      setStatus('Copying isn’t allowed here — select the link below and copy it.');
+    }
+  };
+
+  const shareImage = async () => {
+    const svg = picture.current?.querySelector('svg');
+    if (!svg) return;
+    setBusy(true);
+    setStatus('');
+    try {
+      const moon = chart.moon;
+      const sun = chart.grahas.find((g) => g.graha === 'Sun')!;
+      const dasha = dashaAt(moon.lon, chart.moment, new Date());
+      const when = `${new Date(`${birth.date}T00:00:00`).toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' })}${birth.time ? `, ${birth.time}` : ''}`;
+      const facts = [
+        chart.lagna
+          ? `Lagna ${chart.lagna.rashi.name} ${dm(chart.lagna.degree)} · ${chart.lagna.nakshatra.name}`
+          : 'Birth time unknown — houses counted from the Moon',
+        `Moon ${moon.rashi.name} ${dm(moon.degree)} · birth star ${moon.nakshatra.name}, pada ${moon.pada}`,
+        `Sun ${sun.rashi.name} among the stars · ${sunSign(chart.moment)} in Western astrology`,
+        ...(dasha ? [`Dasha of ${grahaInfo(dasha.maha.lord).sanskrit}–${grahaInfo(dasha.antar.lord).sanskrit} until ${fmtDate(dasha.antar.end)}`] : []),
+      ];
+      const blob = await chartImage(svg, title, `${when} · ${birth.place ?? `${birth.lat.toFixed(2)}°, ${birth.lon.toFixed(2)}°`}`, facts);
+      const file = new File([blob], `${(name.trim() || 'birth').replace(/[^\w-]+/g, '-').toLowerCase()}-chart.png`, { type: 'image/png' });
+      if (navigator.canShare?.({ files: [file] })) {
+        try {
+          await navigator.share({ files: [file], title });
+        } catch (e) {
+          if ((e as Error).name !== 'AbortError') throw e;
+        }
+      } else {
+        const url = URL.createObjectURL(file);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = file.name;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 10_000);
+        setStatus('The image is saved to your downloads.');
+      }
+    } catch {
+      setStatus('The image couldn’t be made in this browser. Share the link, or print to PDF.');
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const button = 'px-3 py-1.5 rounded-md text-sm border hover:text-gold hover:border-gold transition-colors';
+  const border = { borderColor: 'var(--card-border)' };
+  return (
+    <div className="rounded-md p-4 space-y-3" style={{ border: '1px solid var(--card-border)', background: 'color-mix(in srgb, var(--gold) 5%, transparent)' }}>
+      <p className="section-label">Share this chart</p>
+      <label className="block space-y-1 max-w-sm">
+        <span className="eyebrow text-foreground/50">Whose chart (optional)</span>
+        <input
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          maxLength={60}
+          placeholder="A name to show on it"
+          className="w-full rounded-md px-3 py-2 text-sm bg-transparent border focus:outline-none focus:border-gold"
+          style={border}
+        />
+      </label>
+      <div className="flex flex-wrap gap-2">
+        {canShare && (
+          <button type="button" className={button} style={border} onClick={shareLink}>
+            Share link…
+          </button>
+        )}
+        <button type="button" className={button} style={border} onClick={copyLink}>
+          Copy link
+        </button>
+        <button type="button" className={button} style={border} onClick={shareImage} disabled={busy}>
+          {busy ? 'Drawing…' : canShare ? 'Share as image…' : 'Save as image'}
+        </button>
+      </div>
+      <input
+        readOnly
+        value={link}
+        onFocus={(e) => e.target.select()}
+        aria-label="Link to this chart"
+        className="w-full rounded-md px-3 py-1.5 text-xs bg-transparent border text-foreground/60"
+        style={border}
+      />
+      {status && <p className="text-sm text-foreground/75" role="status">{status}</p>}
+      <p className="text-xs text-foreground/50">
+        The link and the image carry the birth date, time and place, so whoever receives them will see those. Opening
+        the link shows the chart in 777 Ritual Designer without changing the chart they have saved.
+      </p>
+      {/* The chart drawn off-screen, for the picture. */}
+      <div ref={picture} aria-hidden style={{ position: 'absolute', left: -10000, top: 0, width: 800 }}>
+        <ChartDiagram chart={chart} style={style} d9={false} selected={0} onSelect={() => undefined} />
+      </div>
+    </div>
+  );
+}
+
 // ─── The section ────────────────────────────────────────────────────────────
 
 export default function BirthChart() {
-  const birth = useSyncExternalStore(subscribeBirth, getBirthSnapshot, getServerBirth);
+  const saved = useSyncExternalStore(subscribeBirth, getBirthSnapshot, getServerBirth);
+  // A chart someone sent in a link; shown instead of one's own until closed or saved. (This section is
+  // drawn only in the browser, so the address can be read at once.)
+  const [shared, setShared] = useState<SharedChart | null>(() => readSharedChart(window.location.search));
+  const birth = shared?.birth ?? saved;
   const [editing, setEditing] = useState(false);
   const [style, setStyle] = useState<Style>('north');
   const [printing, setPrinting] = useState(false);
+  const [sharing, setSharing] = useState(false);
   const chart = useMemo(() => (birth ? birthChart(birth) : null), [birth]);
+
+  const leaveShared = () => {
+    setShared(null);
+    setSharing(false);
+    window.history.replaceState(null, '', `${window.location.pathname}#birth-chart`);
+  };
+  const keepShared = () => {
+    if (!shared) return;
+    if (saved && !window.confirm('Replace your saved birth chart with this one?')) return;
+    setBirth(shared.birth);
+    leaveShared();
+  };
 
   // Printing shows only the printed chart: it is drawn outside the page, which is hidden while the print runs.
   useEffect(() => {
@@ -1078,7 +1266,9 @@ export default function BirthChart() {
         <div>
           <p className="eyebrow text-gold/70">Janma kundali</p>
           <h2 className="display-title text-3xl mt-1">
-            <span className="gilt">Your birth chart</span>
+            <span className="gilt">
+              {shared ? (shared.name ? `${shared.name}’s birth chart` : 'A shared birth chart') : 'Your birth chart'}
+            </span>
           </h2>
           <p className="text-foreground/60 mt-2 max-w-2xl">
             The sky of the moment you were born, in the sidereal zodiac: your rising sign, your birth star, the houses
@@ -1087,23 +1277,47 @@ export default function BirthChart() {
           </p>
         </div>
         {birth && !editing && (
-          <div className="flex gap-3 text-sm">
+          <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
             <button type="button" className="text-gold hover:underline" onClick={() => setPrinting(true)}>
               Print or save as PDF
             </button>
-            <button type="button" className="text-gold hover:underline" onClick={() => setEditing(true)}>
-              Change
+            <button type="button" aria-expanded={sharing} className="text-gold hover:underline" onClick={() => setSharing((v) => !v)}>
+              Share
             </button>
-            <button type="button" className="text-foreground/55 hover:text-foreground" onClick={() => setBirth(null)}>
-              Forget
-            </button>
+            {!shared && (
+              <>
+                <button type="button" className="text-gold hover:underline" onClick={() => setEditing(true)}>
+                  Change
+                </button>
+                <button type="button" className="text-foreground/55 hover:text-foreground" onClick={() => setBirth(null)}>
+                  Forget
+                </button>
+              </>
+            )}
           </div>
         )}
       </header>
+      {shared && (
+        <div className="rounded-md px-4 py-3 text-sm flex flex-wrap items-center gap-x-4 gap-y-2" style={{ border: '1px solid var(--card-border)' }}>
+          <span className="text-foreground/75">
+            This chart came in a link. It isn’t saved{saved ? ', and your own chart is unchanged' : ''}; the Generator
+            still times workings by {saved ? 'yours' : 'a saved chart, once you have one'}.
+          </span>
+          <button type="button" className="text-gold hover:underline" onClick={keepShared}>
+            {saved ? 'Make this my chart' : 'Save as my chart'}
+          </button>
+          <button type="button" className="text-foreground/60 hover:text-foreground" onClick={leaveShared}>
+            {saved ? 'Back to my chart' : 'Close'}
+          </button>
+        </div>
+      )}
+      {sharing && chart && birth && !editing && (
+        <SharePanel key={chartQuery(birth)} chart={chart} birth={birth} initialName={shared?.name} style={style} />
+      )}
       {!birth || editing ? (
         <BirthForm initial={birth} onDone={() => setEditing(false)} />
       ) : (
-        chart && <Reading chart={chart} birth={birth} style={style} setStyle={setStyle} />
+        chart && <Reading key={chartQuery(birth)} chart={chart} birth={birth} style={style} setStyle={setStyle} />
       )}
       {printing &&
         chart &&

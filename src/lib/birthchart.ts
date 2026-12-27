@@ -68,9 +68,17 @@ export function zonedTime(date: string, time: string, tz: string): Date {
   return new Date(t);
 }
 
+/** A real calendar day, YYYY-MM-DD (no 31st of April). */
+const realDate = (d: string) => {
+  const m = d.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!m) return false;
+  const t = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
+  return t.getUTCFullYear() === +m[1] && t.getUTCMonth() === +m[2] - 1 && t.getUTCDate() === +m[3];
+};
+
 export const isValidBirth = (b: BirthData) =>
-  /^\d{4}-\d{2}-\d{2}$/.test(b.date) &&
-  (b.time === null || /^\d{2}:\d{2}$/.test(b.time)) &&
+  realDate(b.date) &&
+  (b.time === null || /^([01]\d|2[0-3]):[0-5]\d$/.test(b.time)) &&
   Number.isFinite(b.lat) &&
   Number.isFinite(b.lon) &&
   Math.abs(b.lat) <= 66 && // the ascendant is ill-defined inside the polar circles
