@@ -87,6 +87,28 @@ export interface TimingPlan {
   observesVoidMoon: boolean;
   /** A Hindu deity, whose Panchang festivals join the suggestions. */
   hinduDeity?: string;
+  /**
+   * The planet whose cycles the working aligns with — its hour, day, the
+   * signs of the Moon and Sun, and its own condition. Western astrology, so
+   * absent for Lucumí, Hindu-festival and Chinese-zodiac workings.
+   */
+  planet?: Planet;
+  /** A modern planet the working names, aligned through its traditional sign ruler. */
+  planetVia?: string;
+}
+
+// The outer planets have no hours, days or signs of their own in the
+// traditional scheme; each works through the old ruler of the sign it was
+// given: Uranus–Aquarius (Saturn), Neptune–Pisces (Jupiter), Pluto–Scorpio (Mars).
+const MODERN_RULER: Record<string, Planet> = { Uranus: 'Saturn', Neptune: 'Jupiter', Pluto: 'Mars' };
+
+/** The classical planet a record's planet aligns through, if any. */
+export function cyclePlanet(planet?: string): { planet: Planet; via?: string } | undefined {
+  for (const p of (planet ?? '').split('/').map((x) => x.trim())) {
+    if ((DAY_RULER as string[]).includes(p)) return { planet: p as Planet };
+    if (MODERN_RULER[p]) return { planet: MODERN_RULER[p], via: p };
+  }
+  return undefined;
 }
 
 // ─── Parsing ────────────────────────────────────────────────────────────────
@@ -174,6 +196,8 @@ export function parseTiming(c: Correspondence): TimingPlan {
 
   const tod = lower.match(/\b(dawn|noon|midnight)\b/);
   const dayNote = text.match(/([^,]*'s day[^,—]*)/)?.[1].trim();
+  const hinduDeity = c.entityId && TRADITION.get(c.entityId) === 'Hindu' ? ENTITY_NAME.get(c.entityId) : undefined;
+  const aligned = c.eleke || hinduDeity || branches.length > 0 ? undefined : cyclePlanet(c.planet);
 
   return {
     weekdays,
@@ -188,7 +212,9 @@ export function parseTiming(c: Correspondence): TimingPlan {
     timeOfDay: tod ? (tod[1] as TimeOfDay) : undefined,
     dayNote,
     observesVoidMoon: !c.eleke && (!c.entityId || ASTROLOGICAL_TRADITIONS.has(TRADITION.get(c.entityId) ?? '')),
-    hinduDeity: c.entityId && TRADITION.get(c.entityId) === 'Hindu' ? ENTITY_NAME.get(c.entityId) : undefined,
+    hinduDeity,
+    planet: aligned?.planet,
+    planetVia: aligned?.via,
   };
 }
 
@@ -505,7 +531,7 @@ export interface DateSuggestion {
 }
 
 /** Void-of-course periods overlapping a local day, and whether one covers the working's time. */
-function voidsOn(plan: TimingPlan, day: Date): { voids: VoidOfCourse[]; voidAtWorking: boolean } {
+export function voidsOn(plan: TimingPlan, day: Date): { voids: VoidOfCourse[]; voidAtWorking: boolean } {
   if (!plan.observesVoidMoon) return { voids: [], voidAtWorking: false };
   const at = evaluationTime(day, plan.timeOfDay);
   const voids = voidOfCourse(day, addDays(day, 1));
@@ -513,7 +539,7 @@ function voidsOn(plan: TimingPlan, day: Date): { voids: VoidOfCourse[]; voidAtWo
 }
 
 /** When the moon is judged for a day: the working's time of day, else 9 pm. */
-function evaluationTime(day: Date, tod?: TimeOfDay): Date {
+export function evaluationTime(day: Date, tod?: TimeOfDay): Date {
   if (tod === 'dawn') return atHour(day, 6);
   if (tod === 'noon') return atHour(day, 12);
   if (tod === 'midnight') return atHour(day, 23, 59);
@@ -568,6 +594,110 @@ function withFestivals(base: DateSuggestion[], plan: TimingPlan, start: Date, pl
   return out.sort((a, b) => a.date.getTime() - b.date.getTime());
 }
 
+interface DayContext {
+  quarterByDay: Map<string, { name: string; time: Date }>;
+  bonusDays: Map<string, string>;
+  moonsForLunarDays: Date[];
+}
+
+function dayContext(plan: TimingPlan, start: Date, days: number): DayContext {
+  const quarters = moonQuarters(addDays(start, -1), addDays(start, days + 1));
+  return {
+    quarterByDay: new Map(quarters.map((q) => [dayKey(q.time), q])),
+    bonusDays: seasonalBonusDays(plan.seasonalBonus, start, days),
+    moonsForLunarDays: plan.lunarDays.length > 0 ? newMoons(addDays(start, -32), addDays(start, days + 1)) : [],
+  };
+}
+
+interface DayEvaluation {
+  suggestion: Omit<DateSuggestion, 'voids'>;
+  /** Every stated condition is met. */
+  qualifies: boolean;
+  /** The date itself is the occasion (a holy day, or a solstice standing in for the moon), so it can't move. */
+  fixedOccasion: boolean;
+}
+
+/** How a day answers the working's stated conditions. */
+function evaluateDay(plan: TimingPlan, day: Date, ctx: DayContext): DayEvaluation {
+  const moon = moonInfo(evaluationTime(day, plan.timeOfDay));
+  const reasons: string[] = [];
+  let score = 0;
+
+  const wd = plan.weekdays.indexOf(day.getDay());
+  if (wd === 0) {
+    score += 3;
+    reasons.push(
+      plan.dayNote
+        ? `${WEEKDAYS[day.getDay()]} — ${plan.dayNote}`
+        : `${WEEKDAYS[day.getDay()]}, ruled by ${DAY_RULER[day.getDay()]}`
+    );
+  } else if (wd > 0) {
+    score += 2;
+    reasons.push(`${WEEKDAYS[day.getDay()]}, ruled by ${DAY_RULER[day.getDay()]}`);
+  }
+
+  const monthDayHit = plan.monthDays.includes(day.getDate());
+  if (monthDayHit) {
+    score += 3;
+    reasons.push(`The ${ordinal(day.getDate())} of the month`);
+  }
+  const lunar = plan.lunarDays.length > 0 ? lunarDay(day, ctx.moonsForLunarDays) : undefined;
+  const lunarDayHit = lunar !== undefined && plan.lunarDays.includes(lunar);
+  if (lunarDayHit) {
+    score += 3;
+    reasons.push(`The ${ordinal(lunar)} day of the lunar month`);
+  }
+
+  const cycle = plan.branches.length > 0 ? sexagenaryDay(day) : undefined;
+  const branchHit = !!cycle && plan.branches.includes(cycle.branch);
+  if (branchHit) {
+    score += 3;
+    reasons.push(`Day of the ${cycle.animal} · ${cycle.name}`);
+  }
+
+  const moonHit = plan.moon.some((p) => moonMatches(moon.angle, p));
+  if (moonHit) {
+    score += 2;
+    reasons.push(moon.phaseName);
+  }
+
+  // "full moon or solstice": the seasonal event stands in for the moon.
+  const bonus = ctx.bonusDays.get(dayKey(day));
+  if (bonus) {
+    score += 2;
+    reasons.push(bonus);
+  }
+
+  const sign = sunSign(atHour(day, 12));
+  const dayOk =
+    (plan.weekdays.length === 0 && plan.monthDays.length === 0 && plan.lunarDays.length === 0 && plan.branches.length === 0) ||
+    wd >= 0 ||
+    monthDayHit ||
+    lunarDayHit ||
+    branchHit;
+  const moonOk = plan.moon.length === 0 || moonHit || !!bonus;
+  // The zodiac season is extra colour, never a reason on its own.
+  if (score > 0 && plan.signs.includes(sign)) reasons.push(`Sun in ${sign}`);
+
+  return {
+    suggestion: { date: day, score, reasons, moon, exactPhase: ctx.quarterByDay.get(dayKey(day)), sign },
+    qualifies: dayOk && moonOk,
+    fixedOccasion: monthDayHit || lunarDayHit || !!bonus,
+  };
+}
+
+/** Every day in the window that meets the working's stated conditions (their voids not yet worked out). */
+export function qualifyingDays(plan: TimingPlan, from: Date, days: number): DayEvaluation[] {
+  const start = localDay(from);
+  const ctx = dayContext(plan, start, days);
+  const out: DayEvaluation[] = [];
+  for (let i = 0; i < days; i++) {
+    const ev = evaluateDay(plan, addDays(start, i), ctx);
+    if (ev.qualifies) out.push(ev);
+  }
+  return out;
+}
+
 function suggestFromTiming(
   plan: TimingPlan,
   from: Date,
@@ -577,85 +707,21 @@ function suggestFromTiming(
 
   if (plan.fixedEvents.length > 0) return suggestFixed(plan, start, count);
 
-  const quarters = moonQuarters(addDays(start, -1), addDays(start, days + 1));
-  const quarterByDay = new Map(quarters.map((q) => [dayKey(q.time), q]));
-  const bonusDays = seasonalBonusDays(plan.seasonalBonus, start, days);
-  const moonsForLunarDays = plan.lunarDays.length > 0 ? newMoons(addDays(start, -32), addDays(start, days + 1)) : [];
-
+  const ctx = dayContext(plan, start, days);
   const full: DateSuggestion[] = [];
   // Near-misses get their void periods worked out only if they're chosen.
   const partial: Array<Omit<DateSuggestion, 'voids'> & { voids?: VoidOfCourse[] }> = [];
   for (let i = 0; i < days && full.length < count; i++) {
     const day = addDays(start, i);
-    const moon = moonInfo(evaluationTime(day, plan.timeOfDay));
-    const reasons: string[] = [];
-    let score = 0;
-
-    const wd = plan.weekdays.indexOf(day.getDay());
-    if (wd === 0) {
-      score += 3;
-      reasons.push(
-        plan.dayNote
-          ? `${WEEKDAYS[day.getDay()]} — ${plan.dayNote}`
-          : `${WEEKDAYS[day.getDay()]}, ruled by ${DAY_RULER[day.getDay()]}`
-      );
-    } else if (wd > 0) {
-      score += 2;
-      reasons.push(`${WEEKDAYS[day.getDay()]}, ruled by ${DAY_RULER[day.getDay()]}`);
-    }
-
-    const monthDayHit = plan.monthDays.includes(day.getDate());
-    if (monthDayHit) {
-      score += 3;
-      reasons.push(`The ${ordinal(day.getDate())} of the month`);
-    }
-    const lunar = plan.lunarDays.length > 0 ? lunarDay(day, moonsForLunarDays) : undefined;
-    const lunarDayHit = lunar !== undefined && plan.lunarDays.includes(lunar);
-    if (lunarDayHit) {
-      score += 3;
-      reasons.push(`The ${ordinal(lunar)} day of the lunar month`);
-    }
-
-    const cycle = plan.branches.length > 0 ? sexagenaryDay(day) : undefined;
-    const branchHit = !!cycle && plan.branches.includes(cycle.branch);
-    if (branchHit) {
-      score += 3;
-      reasons.push(`Day of the ${cycle.animal} · ${cycle.name}`);
-    }
-
-    const moonHit = plan.moon.some((p) => moonMatches(moon.angle, p));
-    if (moonHit) {
-      score += 2;
-      reasons.push(moon.phaseName);
-    }
-
-    // "full moon or solstice": the seasonal event stands in for the moon.
-    const bonus = bonusDays.get(dayKey(day));
-    if (bonus) {
-      score += 2;
-      reasons.push(bonus);
-    }
-
-    const sign = sunSign(atHour(day, 12));
-    const dayOk =
-      (plan.weekdays.length === 0 && plan.monthDays.length === 0 && plan.lunarDays.length === 0 && plan.branches.length === 0) ||
-      wd >= 0 ||
-      monthDayHit ||
-      lunarDayHit ||
-      branchHit;
-    const moonOk = plan.moon.length === 0 || moonHit || !!bonus;
-    // The zodiac season is extra colour, never a reason on its own.
-    if (score > 0 && plan.signs.includes(sign)) reasons.push(`Sun in ${sign}`);
-
-    const suggestion = { date: day, score, reasons, moon, exactPhase: quarterByDay.get(dayKey(day)), sign };
-    const nearMiss = score > 0 && i < 60;
-    if (dayOk && moonOk) {
+    const { suggestion, qualifies, fixedOccasion } = evaluateDay(plan, day, ctx);
+    const nearMiss = suggestion.score > 0 && i < 60;
+    if (qualifies) {
       // Tradition holds that nothing begun while the moon is void of course
       // comes to fruition, so a day whose working time falls in a void is
       // only a near-miss — unless the date itself is the occasion (a holy day,
       // or the solstice standing in for the moon), which can't move.
       const voids = voidsOn(plan, day);
-      if (!voids.voidAtWorking || monthDayHit || lunarDayHit || bonus) full.push({ ...suggestion, ...voids });
+      if (!voids.voidAtWorking || fixedOccasion) full.push({ ...suggestion, ...voids });
       else if (nearMiss) partial.push({ ...suggestion, ...voids, partial: true });
     } else if (nearMiss) {
       partial.push({ ...suggestion, partial: true });

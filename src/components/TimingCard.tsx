@@ -3,6 +3,7 @@
 import { useMemo, useState, useSyncExternalStore } from 'react';
 import type { Correspondence } from '@/lib/types';
 import {
+  evaluationTime,
   moonInfo,
   parseTiming,
   planetaryHours,
@@ -13,6 +14,7 @@ import {
   type PlanetaryHour,
 } from '@/lib/timing';
 import { getLocationSnapshot, getServerLocation, subscribeLocation } from '@/lib/location';
+import { alignment, cyclesNow, mostAlignedDate, type Alignment } from '@/lib/cycles';
 import { formatTime, HoursFor, LocationControls, MoonGlyph, timeOn, voidOnDay } from './Sky';
 
 interface TimingCardProps {
@@ -34,16 +36,55 @@ function formatDay(d: Date, now: Date): string {
   });
 }
 
+const HARMONY_STYLE = {
+  color: 'var(--gold)',
+  borderColor: 'color-mix(in srgb, var(--gold) 45%, transparent)',
+  background: 'color-mix(in srgb, var(--gold) 10%, transparent)',
+};
+const AGAINST_STYLE = {
+  color: 'var(--caution-title)',
+  borderColor: 'var(--caution-border)',
+  background: 'var(--caution-bg)',
+};
+
+/** Each cycle as a chip: ✓ in harmony with the working's planet, ✗ against it, plain when neither. */
+function CycleChips({ a }: { a: Alignment }) {
+  return (
+    <div className="space-y-1.5">
+      <div className="flex flex-wrap gap-1.5">
+        {a.layers.map((l) => (
+          <span
+            key={l.cycle}
+            className="tag"
+            style={l.aligned === true ? HARMONY_STYLE : l.aligned === false ? AGAINST_STYLE : { opacity: 0.7 }}
+          >
+            {l.aligned === true ? '✓ ' : l.aligned === false ? '✗ ' : ''}
+            {l.label}
+          </span>
+        ))}
+      </div>
+      <p className="text-xs text-foreground/50">
+        {a.inHarmony} {a.inHarmony === 1 ? 'cycle' : 'cycles'} in harmony with {a.planet}
+        {a.against > 0 && ` · ${a.against} against`}
+      </p>
+    </div>
+  );
+}
+
 function Suggestion({
   s,
   now,
   hours,
   planets,
+  cycles,
+  highlight,
 }: {
   s: DateSuggestion;
   now: Date;
   hours: PlanetaryHour[] | null | undefined;
   planets: Planet[];
+  cycles?: Alignment;
+  highlight?: string;
 }) {
   return (
     <li className="py-4 flex gap-4" style={{ borderTop: '1px solid var(--hairline)' }}>
@@ -54,6 +95,7 @@ function Suggestion({
         </p>
       </div>
       <div className="flex-1 min-w-0 space-y-2">
+        {highlight && <p className="eyebrow text-gold">{highlight}</p>}
         <p className="text-sm text-foreground/90 font-semibold">{formatDay(s.date, now)}</p>
         {s.reasons.length > 0 && (
           <div className="flex flex-wrap gap-1.5">
@@ -94,6 +136,7 @@ function Suggestion({
         {s.partial && (
           <p className="text-xs text-foreground/50 italic">Closest available — not every condition is met.</p>
         )}
+        {cycles && <CycleChips a={cycles} />}
         {planets.length > 0 && hours && <HoursFor hours={hours} planets={planets} voids={s.voids} />}
         {planets.length > 0 && hours === null && (
           <p className="text-xs text-foreground/50 italic">
@@ -115,10 +158,22 @@ export default function TimingCard({ correspondences: c }: TimingCardProps) {
   const suggestions = useMemo(() => suggestDates(plan, now, { place }), [plan, now, place]);
   const tonight = useMemo(() => moonInfo(new Date(now.getFullYear(), now.getMonth(), now.getDate(), 21)), [now]);
 
+  // The cycles — hour, day, the Moon's sign and phase, the Sun's sign and the
+  // planet's own condition — judged at each day's working time.
+  const cyclesFor = (date: Date) =>
+    plan.planet ? alignment(plan.planet, evaluationTime(date, plan.timeOfDay), plan.moon) : undefined;
+  const best = useMemo(() => mostAlignedDate(plan, now), [plan, now]);
+  const skyNow = useMemo(() => (plan.planet ? cyclesNow(plan.planet, now, location) : undefined), [plan.planet, now, location]);
+  // The most aligned date leads the list, unless it is already one of the next dates.
+  const listed = useMemo(
+    () => (best && !suggestions.some((s) => s.date.getTime() === best.date.getTime()) ? [best, ...suggestions] : suggestions),
+    [best, suggestions]
+  );
+
   const hoursByDay = useMemo(() => {
     if (!location || plan.hourPlanets.length === 0) return undefined;
-    return suggestions.map((s) => planetaryHours(s.date, location.lat, location.lon));
-  }, [location, plan.hourPlanets, suggestions]);
+    return listed.map((s) => planetaryHours(s.date, location.lat, location.lon));
+  }, [location, plan.hourPlanets, listed]);
 
   const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
 
@@ -142,10 +197,28 @@ export default function TimingCard({ correspondences: c }: TimingCardProps) {
         <p className="text-sm text-foreground/55 italic flex-1 min-w-[12rem]">&ldquo;{c.timing}&rdquo;</p>
       </div>
 
-      {suggestions.length > 0 ? (
+      {skyNow && (
+        <div className="space-y-2">
+          <p className="section-label">
+            The cycles now, for {skyNow.planet}
+            {plan.planetVia && ` (through ${plan.planetVia})`}
+          </p>
+          <CycleChips a={skyNow} />
+        </div>
+      )}
+
+      {listed.length > 0 ? (
         <ol className="list-none">
-          {suggestions.map((s, i) => (
-            <Suggestion key={s.date.getTime()} s={s} now={now} hours={hoursByDay?.[i]} planets={plan.hourPlanets} />
+          {listed.map((s, i) => (
+            <Suggestion
+              key={s.date.getTime()}
+              s={s}
+              now={now}
+              hours={hoursByDay?.[i]}
+              planets={plan.hourPlanets}
+              cycles={best && s.date.getTime() === best.date.getTime() ? best.alignment : cyclesFor(s.date)}
+              highlight={best && s.date.getTime() === best.date.getTime() ? 'Most aligned in the next six months' : undefined}
+            />
           ))}
         </ol>
       ) : (
@@ -173,6 +246,8 @@ export default function TimingCard({ correspondences: c }: TimingCardProps) {
         at {plan.timeOfDay ?? '9 pm'} on each day.
         {plan.hinduDeity &&
           ` ${plan.hinduDeity}’s festivals follow the Panchang, as in the Almanac: each is kept on the day its tithi (lunar day) holds at its appointed hour, reckoned from ${location ? 'sunrise at your location' : 'a 6 am sunrise until you share a location'}, so dates can differ by a day from those published for India.`}
+        {plan.planet &&
+          ` Each cycle has a ruling planet — the hour and the day in the Chaldean order, the Moon's and the Sun's signs by their traditional rulers — and a working stands in harmony when they are ruled by its planet${plan.planetVia ? ` (${plan.planetVia} works through ${plan.planet}, the old ruler of its sign)` : ''}, and when that planet is strong in its own sign or exaltation and moving direct. The most aligned date is the day in the next six months, of those meeting the working's own conditions, where most cycles agree.`}
         {plan.observesVoidMoon &&
           ' Days when the moon is void of course at that time are passed over, since a working begun then is held not to come to fruition — except fixed holy days, which can’t move.'}
       </p>
