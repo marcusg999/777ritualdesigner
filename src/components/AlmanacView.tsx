@@ -12,6 +12,7 @@ import {
 import { WEEKDAYS, localDay, ordinal, planetaryHours, sunSign } from '@/lib/timing';
 import { getLocationSnapshot, getServerLocation, subscribeLocation, type SavedLocation } from '@/lib/location';
 import { tithiName } from '@/lib/panchang';
+import { SIGN_RULER } from '@/lib/cycles';
 import type { Correspondence, Entity } from '@/lib/types';
 import ifaData from '@/data/correspondences_ifa_yoruba.json';
 import entitiesData from '@/data/entities.json';
@@ -167,7 +168,9 @@ function DayDetail({ day, today, location }: { day: AlmanacDay; today: Date; loc
             <p className="text-sm text-foreground/80">
               {day.moon.phaseName} · {Math.round(day.moon.illumination * 100)}% lit
             </p>
-            <p className="text-sm text-foreground/80">in {day.moonSign}</p>
+            <p className="text-sm text-foreground/80">
+              in {day.moonSign} · ruled by {SIGN_RULER[day.moonSign]}
+            </p>
             {day.voids.map((v) => (
               <p key={v.start.getTime()} className="text-sm text-foreground/60">
                 Void of course {voidOnDay(v, day.date)}
@@ -180,7 +183,9 @@ function DayDetail({ day, today, location }: { day: AlmanacDay; today: Date; loc
           <p className="text-sm text-foreground/80">
             {weekday}, ruled by {day.ruler}
           </p>
-          <p className="text-sm text-foreground/80">Sun in {sunSign(noon)}</p>
+          <p className="text-sm text-foreground/80">
+            Sun in {sunSign(noon)} · ruled by {SIGN_RULER[sunSign(noon)]}
+          </p>
           <p className="text-sm text-foreground/80">
             {day.retrograde.length > 0 ? `Retrograde: ${day.retrograde.join(', ')}` : 'No planet retrograde'}
           </p>
