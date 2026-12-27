@@ -1,5 +1,17 @@
 import { ASTRO_GLYPH, TRUMPS, trumpOfPath } from '@/lib/tarot';
-import { PATHS, SEPHIROTH, entitiesOn, entityNamed, intentsOfElement, intentsOfPlanet, pathsOf, sephirahOfSphere } from '@/lib/tree';
+import {
+  PATHS,
+  SEPHIROTH,
+  entitiesOn,
+  entityNamed,
+  intentsOfElement,
+  intentsOfPlanet,
+  namedParts,
+  pathsOf,
+  sephirahOfSphere,
+  treePlacesOf,
+} from '@/lib/tree';
+import treeCorrespondences from '@/data/correspondences_tree.json';
 
 describe('the Tree', () => {
   it('has ten counted sephiroth, the hidden Daath, and twenty-two paths of the Hebrew letters', () => {
@@ -35,7 +47,8 @@ describe('the Tree', () => {
     expect(entityNamed('Artemis of Ephesus')?.name).toBe('Artemis');
     expect(entityNamed('Zeus as the air')?.name).toBe('Zeus');
     expect(entityNamed('Hathor')?.name).toBe('Hathor');
-    expect(entityNamed('Nike')).toBeUndefined();
+    expect(entityNamed('Nike')?.name).toBe('Nike');
+    expect(entityNamed('Hecate')?.name).toBe('Hekate');
   });
 
   it('finds the workings of a planet and of an element', () => {
@@ -67,5 +80,50 @@ describe('the tarot trumps on the paths', () => {
       if (p.kind === 'mother') expect(ASTRO_GLYPH[p.attribution]).toBeUndefined();
       else expect(ASTRO_GLYPH[p.attribution]).toMatch(/\uFE0E$/);
     }
+  });
+});
+
+describe('the gods on the Tree, in the Library', () => {
+  it('has a Library entry for every god 777 names on the Tree', () => {
+    const missing: string[] = [];
+    for (const s of SEPHIROTH) {
+      for (const names of Object.values(s.gods)) {
+        for (const name of names) {
+          // Words that qualify a god (", unwed") are not gods themselves.
+          const gods = namedParts(name).filter((p) => p.text !== ' and ' && p.text !== ', ' && p.text !== 'unwed');
+          for (const p of gods) if (!p.entity) missing.push(`${s.name}: ${p.text}`);
+        }
+      }
+    }
+    expect(missing).toEqual([]);
+  });
+
+  it('links each god named together in one entry', () => {
+    const parts = namedParts('Isis and Nephthys, unwed');
+    expect(parts.map((p) => [p.text, p.entity?.id])).toEqual([
+      ['Isis', 'isis'], [' and ', undefined], ['Nephthys', 'nephthys'], [', ', undefined], ['unwed', undefined],
+    ]);
+    // A god in a role is still that god.
+    expect(entityNamed('Vishnu as Kurma')?.id).toBe('vishnu');
+    expect(entityNamed('Diana as the Moon')?.id).toBe('diana');
+    expect(entityNamed('Asar un-Nefer')?.id).toBe('osiris');
+    expect(entityNamed('Amoun')?.id).toBe('amun');
+    expect(entityNamed('Nuit')?.id).toBe('nut');
+    expect(entityNamed('Bhavani')?.id).toBe('parvati');
+  });
+
+  it('says where on the Tree each god stands, for the Library', () => {
+    const where = (id: string) => treePlacesOf(id).map((p) => `${p.sephirah.name} ${p.role}`);
+    expect(where('hera')).toEqual(['Binah Greek gods']);
+    expect(where('jupiter')).toEqual(['Kether Roman gods', 'Chesed Roman gods']);
+    expect(where('nephthys')).toEqual(['Binah Egyptian gods', 'Geburah Egyptian gods', 'Malkuth Egyptian gods']);
+    expect(where('vishnu')).toEqual(['Chokmah Hindu gods', 'Geburah Hindu gods', 'Tiphareth Hindu gods', 'Yesod Hindu gods']);
+    expect(where('metatron').length + where('archangel-metatron').length).toBeGreaterThan(0);
+    expect(where('ogun')).toEqual([]);
+  });
+
+  it('gives every new god a correspondence record', () => {
+    const ids = new Set((treeCorrespondences as Array<{ entityId: string }>).map((c) => c.entityId));
+    for (const id of ['hera', 'juno', 'ptah', 'krishna', 'hanuman', 'parabrahman']) expect(ids.has(id)).toBe(true);
   });
 });

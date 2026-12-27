@@ -1,12 +1,14 @@
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useEffect, useState, useMemo } from 'react';
+import Link from 'next/link';
 import type { Intent, Entity } from '@/lib/types';
 import { getSigilByEntityId } from '@/lib/sigils';
 import intentsData from '@/data/intents.json';
 import entitiesData from '@/data/entities.json';
 import { normalizeText } from '@/lib/matcher';
 import ZodiacYears from '@/components/ZodiacYears';
+import { sephirah, sephirahOfSphere, treePlacesOf } from '@/lib/tree';
 
 const intents = intentsData as Intent[];
 const entities = entitiesData as Entity[];
@@ -15,6 +17,7 @@ const entities = entitiesData as Entity[];
 const traditions = [
   'All',
   'Greek',
+  'Roman',
   'Egyptian',
   'Norse',
   'Celtic',
@@ -32,10 +35,59 @@ const traditions = [
   'Animal Kingdom',
 ];
 
+/** Where an entity stands on the Tree of Life: the places 777 names it, or else its sphere's sephirah. */
+function TreeLinks({ entity }: { entity: Entity }) {
+  const places = treePlacesOf(entity.id);
+  const bySphere = sephirahOfSphere(entity.sphere);
+  if (places.length === 0 && !bySphere) return null;
+  return (
+    <div className="pt-1">
+      <p className="section-label mb-1">On the Tree of Life</p>
+      <ul className="space-y-0.5">
+        {places.length > 0
+          ? places.map((p) => (
+              <li key={`${p.sephirah.id}-${p.role}`} className="text-sm text-foreground/60 flex gap-1.5">
+                <span className="text-gold/50 shrink-0">·</span>
+                <span>
+                  <Link href={`/tree/?sephirah=${p.sephirah.id}`} className="text-gold hover:underline">
+                    {p.sephirah.name}
+                  </Link>{' '}
+                  <span className="text-foreground/45">
+                    — {p.role} in 777{p.as !== entity.name ? `, as “${p.as}”` : ''}
+                  </span>
+                </span>
+              </li>
+            ))
+          : bySphere && (
+              <li className="text-sm text-foreground/60 flex gap-1.5">
+                <span className="text-gold/50 shrink-0">·</span>
+                <span>
+                  <Link href={`/tree/?sephirah=${bySphere}`} className="text-gold hover:underline">
+                    {sephirah(bySphere).name}
+                  </Link>{' '}
+                  <span className="text-foreground/45">— through its sphere, {entity.sphere}</span>
+                </span>
+              </li>
+            )}
+      </ul>
+    </div>
+  );
+}
+
 export default function LibraryPage() {
   const [search, setSearch] = useState('');
   const [tradition, setTradition] = useState('All');
   const [tab, setTab] = useState<'entities' | 'intents'>('entities');
+
+  // Arriving from a link to one entry (?entity=hera, as the Tree's names do): bring its card into view and mark it.
+  useEffect(() => {
+    const id = new URLSearchParams(window.location.search).get('entity');
+    const card = id ? document.getElementById(`entity-${id}`) : null;
+    if (!card) return;
+    card.scrollIntoView({ block: 'center' });
+    card.classList.add('library-target');
+    card.focus({ preventScroll: true });
+  }, []);
 
   const filteredEntities = useMemo(() => {
     return entities.filter((e) => {
@@ -136,7 +188,12 @@ export default function LibraryPage() {
           {filteredEntities.map((entity) => {
             const sigil = getSigilByEntityId(entity.id);
             return (
-              <article key={entity.id} className="card card-hover space-y-2.5">
+              <article
+                key={entity.id}
+                id={`entity-${entity.id}`}
+                tabIndex={-1}
+                className="card card-hover space-y-2.5 scroll-mt-24 outline-none"
+              >
                 <div className="flex flex-wrap gap-1.5">
                   {entity.tradition === 'HipHop' && (
                     <span
@@ -238,6 +295,8 @@ export default function LibraryPage() {
 
                 <ZodiacYears entityId={entity.id} />
 
+                <TreeLinks entity={entity} />
+
                 {sigil && <p className="text-xs text-foreground/40 italic">{sigil.symbolName}</p>}
 
                 <div className="flex flex-wrap gap-1.5 pt-1">
@@ -245,6 +304,10 @@ export default function LibraryPage() {
                     <span key={tag} className="tag">{tag}</span>
                   ))}
                 </div>
+
+                <Link href={`/?q=${encodeURIComponent(entity.name)}`} className="inline-block text-sm text-gold hover:underline">
+                  Design a ritual with {entity.name} →
+                </Link>
               </article>
             );
           })}

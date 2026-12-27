@@ -21,7 +21,8 @@
     "id": "hekate", "name": "Hekate", "tradition": "Greek", "type": "deity",
     "description": "Goddess of magic, witchcraft, the moon, crossroads, and the underworld. Keeper of keys and guardian of thresholds.",
     "tags": ["magic", "witchcraft", "moon", "crossroads", "underworld", "protection", "keys", "liminal"],
-    "sphere": "Moon"
+    "sphere": "Moon",
+    "aliases": ["Hecate"]
   },
   {
     "id": "persephone", "name": "Persephone", "tradition": "Greek", "type": "deity",
@@ -93,7 +94,8 @@
     "id": "osiris", "name": "Osiris", "tradition": "Egyptian", "type": "deity",
     "description": "Egyptian god of the afterlife, resurrection, and agriculture. His story of death and rebirth embodies transformative cycles.",
     "tags": ["afterlife", "resurrection", "death", "rebirth", "agriculture", "judgment", "transformation"],
-    "sphere": "Saturn"
+    "sphere": "Saturn",
+    "aliases": ["Asar", "Ausar", "Asar un-Nefer"]
   },
   {
     "id": "thoth", "name": "Thoth", "tradition": "Egyptian", "type": "deity",
@@ -1443,5 +1445,252 @@
     "tags": ["protection", "wind", "demon", "banishing", "childbirth", "apotropaic", "fierceness"],
     "sphere": "Saturn",
     "reasonsToInvoke": ["Fierce protection", "Banishing harm", "Protection in childbirth"]
+  },
+  {
+    "id": "iacchus", "name": "Iacchus", "tradition": "Greek", "type": "deity",
+    "description": "The torch-bearing god of the Eleusinian Mysteries, whose name the initiates shouted as they walked the Sacred Way from Athens to Eleusis; often identified with Dionysus, and called the son of Demeter or of Persephone.",
+    "tags": ["mysteries", "initiation", "ecstasy", "rebirth", "procession", "torches", "eleusis", "joy"],
+    "sphere": "Tiphareth",
+    "aliases": ["Iakchos"],
+    "reasonsToInvoke": ["Initiation and passage into mystery", "Joyful devotion", "Rebirth after descent"]
+  },
+  {
+    "id": "uranus", "name": "Uranus", "tradition": "Greek", "type": "deity",
+    "description": "The starry Sky, firstborn of Gaia and her husband, who covered the Earth each night and fathered the Titans, the Cyclopes and the Hundred-Handed; his son Kronos castrated him with a sickle, and Aphrodite rose from the foam where his flesh fell into the sea.",
+    "tags": ["sky", "stars", "heavens", "origins", "creation", "primordial", "father", "cosmos"],
+    "sphere": "Chokmah",
+    "aliases": ["Ouranos"],
+    "reasonsToInvoke": ["Vast perspective", "Contact with origins and first causes", "Sudden insight from above"]
+  },
+  {
+    "id": "rhea", "name": "Rhea", "tradition": "Greek", "type": "deity",
+    "description": "Titaness and mother of the Olympians — Hestia, Demeter, Hera, Hades, Poseidon and Zeus — who saved her youngest by giving Kronos a stone wrapped in swaddling clothes to swallow in his place.",
+    "tags": ["mother", "motherhood", "protection of children", "cunning", "mountains", "titans", "birth", "endurance"],
+    "sphere": "Binah",
+    "reasonsToInvoke": ["Protecting children", "A mother’s cunning against tyranny", "Endurance through loss"]
+  },
+  {
+    "id": "hera", "name": "Hera", "tradition": "Greek", "type": "deity",
+    "description": "Queen of the gods and wife of Zeus, goddess of marriage, of women and of childbirth, honoured above all at Argos and on Samos.",
+    "tags": ["marriage", "commitment", "queenship", "women", "childbirth", "loyalty", "sovereignty", "family"],
+    "sphere": "Binah",
+    "reasonsToInvoke": ["Marriage and committed partnership", "Dignity and rightful status", "Protection of women and childbirth"]
+  },
+  {
+    "id": "cybele", "name": "Cybele", "tradition": "Greek", "type": "deity",
+    "description": "The Great Mother of the mountains, a Phrygian goddess taken up by the Greeks as the Mother of the Gods and brought to Rome in 204 BCE as Magna Mater; she rides a chariot drawn by lions and wears a crown of city walls.",
+    "tags": ["mother", "mountains", "wild nature", "protection of cities", "ecstasy", "fertility", "sovereignty", "earth"],
+    "sphere": "Binah",
+    "aliases": ["Kybele", "Magna Mater", "Great Mother"],
+    "reasonsToInvoke": ["Protection of a home or city", "Ecstatic devotion", "The power of the wild earth"]
+  },
+  {
+    "id": "hades", "name": "Hades", "tradition": "Greek", "type": "deity",
+    "description": "Lord of the dead and of the wealth beneath the earth, eldest son of Kronos, who drew the underworld as his lot and took Persephone as his queen; called Plouton, the Rich One, for the grain and metals the earth holds.",
+    "tags": ["underworld", "death", "wealth", "hidden things", "endings", "justice", "boundaries", "invisibility"],
+    "sphere": "Geburah",
+    "aliases": ["Pluton", "Plouton"],
+    "reasonsToInvoke": ["Honouring the dead", "Wealth hidden in the ground", "Accepting endings"]
+  },
+  {
+    "id": "adonis", "name": "Adonis", "tradition": "Greek", "type": "deity",
+    "description": "The beautiful youth loved by Aphrodite and Persephone, killed by a boar while hunting; women mourned him each summer at the Adonia, and the anemone sprang from his blood.",
+    "tags": ["beauty", "youth", "death and rebirth", "mourning", "love", "cycles", "vegetation", "grief"],
+    "sphere": "Tiphareth",
+    "reasonsToInvoke": ["Grieving a loss", "Beauty and desire", "The cycle of death and return"]
+  },
+  {
+    "id": "nike", "name": "Nike", "tradition": "Greek", "type": "deity",
+    "description": "Winged goddess of victory, daughter of Pallas and Styx, who flies over battle and contest to crown the winner; she stands in the hand of Athena Parthenos and of Olympian Zeus.",
+    "tags": ["victory", "success", "triumph", "speed", "competition", "achievement", "glory", "winning"],
+    "sphere": "Netzach",
+    "aliases": ["Victoria"],
+    "reasonsToInvoke": ["Victory in a contest", "Success in a venture", "Celebrating an achievement"]
+  },
+  {
+    "id": "psyche", "name": "Psyche", "tradition": "Greek", "type": "deity",
+    "description": "The Soul: a mortal princess so beautiful that Venus grew jealous, whom Eros loved in darkness; when she looked on him he fled, and she won him back through Venus’s impossible tasks, ending made immortal. The tale is told by Apuleius.",
+    "tags": ["soul", "love", "trials", "transformation", "trust", "perseverance", "beauty", "immortality"],
+    "sphere": "Malkuth",
+    "reasonsToInvoke": ["Love that must be earned through trial", "The soul’s growth", "Perseverance"]
+  },
+  {
+    "id": "jupiter", "name": "Jupiter", "tradition": "Roman", "type": "deity",
+    "description": "Best and Greatest, sky father and king of the Roman gods, lord of thunder, oaths and the state, whose temple on the Capitoline was the heart of Rome.",
+    "tags": ["sovereignty", "leadership", "justice", "oaths", "abundance", "thunder", "authority", "protection"],
+    "sphere": "Jupiter",
+    "aliases": ["Iuppiter", "Jove", "Jupiter Optimus Maximus"],
+    "reasonsToInvoke": ["Leadership and authority", "Keeping faith and oaths", "Abundance and good fortune"]
+  },
+  {
+    "id": "janus", "name": "Janus", "tradition": "Roman", "type": "deity",
+    "description": "Two-faced god of beginnings, doorways and passages, who looks back and forward at once; he was named first in every prayer, and gave his name to January.",
+    "tags": ["beginnings", "transitions", "doorways", "time", "choices", "new year", "gateways", "endings"],
+    "sphere": "Chokmah",
+    "reasonsToInvoke": ["A new beginning", "Crossing a threshold", "Seeing past and future at a turning point"]
+  },
+  {
+    "id": "juno", "name": "Juno", "tradition": "Roman", "type": "deity",
+    "description": "Queen of the gods, protector of women, of marriage and of childbirth as Juno Lucina, and of the state as Juno Regina and Moneta; every woman was said to have her own juno, as every man his genius.",
+    "tags": ["marriage", "women", "childbirth", "queenship", "protection", "money", "loyalty", "family"],
+    "sphere": "Binah",
+    "aliases": ["Iuno", "Juno Regina", "Juno Lucina", "Juno Moneta"],
+    "reasonsToInvoke": ["Marriage and partnership", "Safe childbirth", "Protection of women"]
+  },
+  {
+    "id": "mars", "name": "Mars", "tradition": "Roman", "type": "deity",
+    "description": "God of war and guardian of the fields, father of Romulus and Remus and so of the Roman people; his season opened in March, the month named for him.",
+    "tags": ["war", "courage", "strength", "protection", "agriculture", "discipline", "action", "defense"],
+    "sphere": "Geburah",
+    "aliases": ["Mavors", "Marspiter"],
+    "reasonsToInvoke": ["Courage and decisive action", "Defending what is yours", "Physical strength and discipline"]
+  },
+  {
+    "id": "venus", "name": "Venus", "tradition": "Roman", "type": "deity",
+    "description": "Goddess of love, beauty, desire and good fortune, mother of Aeneas and so of the Romans — Julius Caesar claimed descent from her and built her temple as Venus Genetrix.",
+    "tags": ["love", "beauty", "desire", "attraction", "fertility", "harmony", "pleasure", "good fortune"],
+    "sphere": "Netzach",
+    "aliases": ["Venus Genetrix", "Venus Victrix"],
+    "reasonsToInvoke": ["Love and attraction", "Beauty and grace", "Harmony in relationships"]
+  },
+  {
+    "id": "mercury", "name": "Mercury", "tradition": "Roman", "type": "deity",
+    "description": "Messenger of the gods and god of merchants, trade, travel, eloquence and luck, who guides souls to the underworld; his name shares a root with merx, merchandise.",
+    "tags": ["communication", "trade", "commerce", "travel", "eloquence", "luck", "messages", "trickster"],
+    "sphere": "Hod",
+    "aliases": ["Mercurius"],
+    "reasonsToInvoke": ["Business and trade", "Clear communication", "Safe travel"]
+  },
+  {
+    "id": "diana", "name": "Diana", "tradition": "Roman", "type": "deity",
+    "description": "Goddess of the hunt, the wild woods, the Moon and childbirth, protector of women and of the lower classes; her grove at Nemi was one of the oldest sanctuaries in Italy.",
+    "tags": ["moon", "hunting", "wilderness", "independence", "protection", "women", "childbirth", "nature"],
+    "sphere": "Yesod",
+    "aliases": ["Diana Nemorensis", "Diana of the Wood"],
+    "reasonsToInvoke": ["Independence and self-reliance", "Protection in the wild", "Moon workings"]
+  },
+  {
+    "id": "ceres", "name": "Ceres", "tradition": "Roman", "type": "deity",
+    "description": "Goddess of grain, of farming and of the fertile earth, mother of Proserpina and protector of the plebeians; the Romans’ word for grain, and ours, cereal, comes from her name.",
+    "tags": ["harvest", "grain", "agriculture", "fertility", "motherhood", "abundance", "nourishment", "earth"],
+    "sphere": "Malkuth",
+    "aliases": ["Ceres Mater"],
+    "reasonsToInvoke": ["A good harvest", "Nourishment and abundance", "A mother’s grief and return"]
+  },
+  {
+    "id": "ptah", "name": "Ptah", "tradition": "Egyptian", "type": "deity",
+    "description": "Creator god of Memphis, who brought the world into being by thinking it in his heart and speaking it with his tongue; patron of craftsmen and builders, shown wrapped like a mummy and holding a sceptre of power, life and stability.",
+    "tags": ["creation", "craft", "making", "speech", "design", "building", "origins", "skill"],
+    "sphere": "Kether",
+    "reasonsToInvoke": ["Bringing an idea into being", "Craft, building and design", "Creative speech"]
+  },
+  {
+    "id": "amun", "name": "Amun", "tradition": "Egyptian", "type": "deity",
+    "description": "The Hidden One, god of Thebes, who joined with the Sun as Amun-Ra and became king of the gods in the New Kingdom; the Greeks knew him as Zeus Ammon, whose oracle at Siwa Alexander visited.",
+    "tags": ["hidden power", "kingship", "breath", "creation", "sovereignty", "mystery", "oracle", "fertility"],
+    "sphere": "Chesed",
+    "aliases": ["Amoun", "Amon", "Amen", "Amun-Ra"],
+    "reasonsToInvoke": ["Hidden strength and support", "Leadership", "Guidance from an oracle"]
+  },
+  {
+    "id": "nut", "name": "Nut", "tradition": "Egyptian", "type": "deity",
+    "description": "Goddess of the sky, who arches over the earth on her fingers and toes, swallows the Sun each evening and gives birth to it at dawn; mother of Osiris, Isis, Set and Nephthys. As Nuit she is the starry goddess of Crowley’s Book of the Law.",
+    "tags": ["sky", "stars", "night", "rebirth", "protection", "mother", "infinite", "cosmos"],
+    "sphere": "Chokmah",
+    "aliases": ["Nuit", "Nuet"],
+    "reasonsToInvoke": ["Protection under the night sky", "Rebirth and renewal", "Sense of the infinite"]
+  },
+  {
+    "id": "horus", "name": "Horus", "tradition": "Egyptian", "type": "deity",
+    "description": "The falcon god of kingship and the sky, son of Isis and Osiris, who avenged his father by defeating Set; every living pharaoh was Horus on earth, and his restored eye became the sign of wholeness.",
+    "tags": ["kingship", "victory", "protection", "vengeance", "sky", "vision", "justice", "strength"],
+    "sphere": "Geburah",
+    "aliases": ["Heru", "Hor", "Ra-Hoor-Khuit", "Harpocrates"],
+    "reasonsToInvoke": ["Victory over an opponent", "Protection and healing (the Eye of Horus)", "Rightful authority"]
+  },
+  {
+    "id": "shu", "name": "Shu", "tradition": "Egyptian", "type": "deity",
+    "description": "God of the air and of light, first child of Atum with his twin Tefnut, who stands between earth and sky holding up Nut above Geb.",
+    "tags": ["air", "breath", "space", "light", "separation", "calm", "support", "life"],
+    "sphere": "Yesod",
+    "reasonsToInvoke": ["Breath and calm", "Space between things", "Holding up a heavy load"]
+  },
+  {
+    "id": "geb", "name": "Geb", "tradition": "Egyptian", "type": "deity",
+    "description": "God of the earth, lying beneath the arched body of Nut, his sister and wife; father of Osiris, Isis, Set and Nephthys. Earthquakes were his laughter, and crops grew from his body.",
+    "tags": ["earth", "fertility", "vegetation", "grounding", "inheritance", "kingship", "father", "stability"],
+    "sphere": "Malkuth",
+    "reasonsToInvoke": ["Grounding and stability", "Fertile land and crops", "Inheritance and rightful succession"]
+  },
+  {
+    "id": "parabrahman", "name": "Parabrahman", "tradition": "Hindu", "type": "archetype",
+    "category": "The Absolute",
+    "description": "The Supreme Brahman of the Upanishads and Vedanta: the one reality beyond every name and quality, described only by negation — “neti, neti”, not this, not this.",
+    "tags": ["absolute", "oneness", "transcendence", "liberation", "consciousness", "source", "unity", "meditation"],
+    "sphere": "Kether",
+    "aliases": ["Parabrahm", "Brahman"],
+    "reasonsToInvoke": ["Meditation on the One", "Liberation (moksha)", "Rest beyond all forms"]
+  },
+  {
+    "id": "vishnu", "name": "Vishnu", "tradition": "Hindu", "type": "deity",
+    "description": "The Preserver, who sustains the world and comes down in avatars when dharma fails — among them Kurma the tortoise, Varaha the boar, Rama, Krishna and, in many lists, the Buddha; he sleeps on the serpent Shesha on the cosmic ocean.",
+    "tags": ["preservation", "protection", "dharma", "order", "compassion", "restoration", "stability", "devotion"],
+    "sphere": "Tiphareth",
+    "aliases": ["Hari", "Narayana"],
+    "reasonsToInvoke": ["Protection and preservation", "Restoring order and dharma", "Help in a time of crisis"]
+  },
+  {
+    "id": "parvati", "name": "Parvati", "tradition": "Hindu", "type": "deity",
+    "description": "The Mother Goddess, daughter of the Himalaya and wife of Shiva, whom she won by austerities; mother of Ganesha and Kartikeya. As Bhavani, the Giver of Life, she is worshipped at Tuljapur, and her fierce forms are Durga and Kali.",
+    "tags": ["mother", "devotion", "marriage", "strength", "fertility", "perseverance", "love", "shakti"],
+    "sphere": "Binah",
+    "aliases": ["Bhavani", "Uma", "Gauri"],
+    "reasonsToInvoke": ["Marriage and devoted love", "Strength through perseverance", "Mothering and family"]
+  },
+  {
+    "id": "prana", "name": "Prana", "tradition": "Hindu", "type": "archetype",
+    "category": "Life force",
+    "description": "The breath of life: the vital force that moves through the body and the cosmos, praised in the Upanishads as the chief of the senses, and worked with in pranayama.",
+    "tags": ["breath", "vitality", "energy", "life force", "healing", "yoga", "meditation", "renewal"],
+    "sphere": "Binah",
+    "reasonsToInvoke": ["Vitality and healing", "Calm through the breath", "Meditation and yoga"]
+  },
+  {
+    "id": "indra", "name": "Indra", "tradition": "Hindu", "type": "deity",
+    "description": "King of the devas and god of thunder and rain, the most-hymned god of the Rigveda, who killed the serpent Vritra with his thunderbolt and freed the waters; he rules the heaven Svarga.",
+    "tags": ["rain", "thunder", "kingship", "victory", "abundance", "courage", "storms", "protection"],
+    "sphere": "Chesed",
+    "reasonsToInvoke": ["Rain and abundance", "Victory over obstruction", "Leadership"]
+  },
+  {
+    "id": "brahma", "name": "Brahma", "tradition": "Hindu", "type": "deity",
+    "description": "The Creator, born on a lotus from Vishnu’s navel, who made the worlds and the Vedas; four-faced, with his consort Saraswati. He has very few temples — the best known at Pushkar.",
+    "tags": ["creation", "knowledge", "vedas", "beginnings", "planning", "wisdom", "origins", "speech"],
+    "sphere": "Chesed",
+    "reasonsToInvoke": ["Starting something new", "Planning and design", "Knowledge and learning"]
+  },
+  {
+    "id": "rama", "name": "Rama", "tradition": "Hindu", "type": "deity",
+    "description": "The seventh avatar of Vishnu, prince of Ayodhya and hero of the Ramayana, the model of the righteous king, who won back Sita from Ravana with Hanuman’s help.",
+    "tags": ["righteousness", "duty", "honour", "kingship", "loyalty", "victory", "devotion", "courage"],
+    "sphere": "Tiphareth",
+    "aliases": ["Ram", "Ramachandra"],
+    "reasonsToInvoke": ["Doing the right thing at a cost", "Victory of good over evil", "Loyalty and honour"]
+  },
+  {
+    "id": "krishna", "name": "Krishna", "tradition": "Hindu", "type": "deity",
+    "description": "The eighth avatar of Vishnu: the cowherd child of Vrindavan, the flute-playing lover of Radha, and Arjuna’s charioteer who teaches the Bhagavad Gita on the field of Kurukshetra.",
+    "tags": ["love", "devotion", "joy", "wisdom", "music", "play", "protection", "duty"],
+    "sphere": "Tiphareth",
+    "aliases": ["Govinda", "Gopala", "Vasudeva"],
+    "reasonsToInvoke": ["Devotion and divine love", "Clarity about one’s duty", "Joy and playfulness"]
+  },
+  {
+    "id": "hanuman", "name": "Hanuman", "tradition": "Hindu", "type": "deity",
+    "description": "The monkey god, son of the wind god Vayu and the devoted servant of Rama, who leapt the ocean to Lanka and carried a mountain of healing herbs to save Lakshmana; strength, devotion and learning in one.",
+    "tags": ["devotion", "strength", "courage", "service", "protection", "healing", "loyalty", "wisdom"],
+    "sphere": "Hod",
+    "aliases": ["Anjaneya", "Bajrang Bali", "Maruti"],
+    "reasonsToInvoke": ["Courage and strength", "Protection from fear and harm", "Devoted service"]
   }
 ]

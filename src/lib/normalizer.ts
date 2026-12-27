@@ -14,6 +14,7 @@ import hiphopCorrespondencesData from '@/data/correspondences_hiphop.json';
 import modernCorrespondencesData from '@/data/correspondences_modern.json';
 import animalCorrespondencesData from '@/data/correspondences_animals.json';
 import babylonianCorrespondencesData from '@/data/correspondences_babylonian.json';
+import treeCorrespondencesData from '@/data/correspondences_tree.json';
 import { getOfferingsByEntityId } from './offerings';
 
 const correspondences: Correspondence[] = [
@@ -24,6 +25,7 @@ const correspondences: Correspondence[] = [
   ...(modernCorrespondencesData as Correspondence[]),
   ...(animalCorrespondencesData as Correspondence[]),
   ...(babylonianCorrespondencesData as Correspondence[]),
+  ...(treeCorrespondencesData as Correspondence[]),
 ];
 
 const IFA_TRADITION = 'Ifá/Yorùbá';
