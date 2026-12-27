@@ -17,6 +17,7 @@ import { suggestArchetypes } from '@/lib/archetypes';
 
 // Loaded on demand: the astronomy code is only needed once a ritual is shown.
 const TimingCard = dynamic(() => import('@/components/TimingCard'), { ssr: false });
+const NatalCard = dynamic(() => import('@/components/NatalCard'), { ssr: false });
 
 function Toggle({
   on,
@@ -297,8 +298,15 @@ function Generator({ initialQuery = '' }: { initialQuery?: string }) {
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <CorrespondenceCard correspondences={result.correspondences} basis={result.basis} enrichment={enrichment} />
-            <RitualOutline steps={result.ritualOutline} disclaimer={result.disclaimer} enrichment={enrichment} />
+            <RitualOutline
+              steps={result.ritualOutline}
+              disclaimer={result.disclaimer}
+              enrichment={enrichment}
+              correspondences={result.correspondences}
+            />
           </div>
+
+          <NatalCard correspondences={result.correspondences} />
 
           <TimingCard correspondences={result.correspondences} />
 

@@ -91,6 +91,8 @@ export interface RitualStep {
   phase: string;
   action: string;
   notes?: string;
+  /** Added from the practitioner's own birth chart. */
+  personal?: boolean;
 }
 
 export interface CorrespondenceResult {
