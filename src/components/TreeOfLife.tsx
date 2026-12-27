@@ -419,12 +419,15 @@ export default function TreeOfLife() {
     );
 
   return (
-    <div className="grid lg:grid-cols-[minmax(0,26rem)_1fr] gap-6 items-start">
-      <div className="card p-4 sm:p-6 lg:sticky lg:top-20">
-        <TreeDiagram selected={selected} onSelect={select} />
-        <p className="text-xs text-foreground/45 text-center mt-2">Choose a sephirah or a path</p>
+    <div className="grid lg:grid-cols-[minmax(0,26rem)_1fr] gap-6">
+      {/* Sticky on a plain wrapper: .card sets position: relative, which would turn top-20 into a plain offset. */}
+      <div className="lg:sticky lg:top-20 self-start">
+        <div className="card p-4 sm:p-6">
+          <TreeDiagram selected={selected} onSelect={select} />
+          <p className="text-xs text-foreground/45 text-center mt-2">Choose a sephirah or a path</p>
+        </div>
       </div>
-      <div ref={panel} className="card p-5 sm:p-8 scroll-mt-20" aria-live="polite">
+      <div ref={panel} className="card p-5 sm:p-8 scroll-mt-20 self-start" aria-live="polite">
         {content}
       </div>
     </div>
