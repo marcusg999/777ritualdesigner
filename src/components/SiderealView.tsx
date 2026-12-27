@@ -24,6 +24,7 @@ import {
 import { ayanamsa } from '@/lib/panchang';
 import { intentsOfPlanet } from '@/lib/tree';
 import { formatTime } from './Sky';
+import BirthChart from './BirthChart';
 import intentsData from '@/data/intents.json';
 import type { Intent } from '@/lib/types';
 
@@ -492,6 +493,12 @@ export default function SiderealView() {
       requestAnimationFrame(() => panel.current?.scrollIntoView({ block: 'start' }));
     }
   }, []);
+  // The birth chart is drawn only once the sky is read, so go to it then if the address asks.
+  useEffect(() => {
+    if (now && window.location.hash === '#birth-chart') {
+      requestAnimationFrame(() => document.getElementById('birth-chart')?.scrollIntoView({ block: 'start' }));
+    }
+  }, [now]);
 
   const positions = useMemo(() => (now ? grahaPositions(now) : []), [now]);
   const ayan = useMemo(() => (now ? ayanamsa(now) : 24.2), [now]);
@@ -564,6 +571,7 @@ export default function SiderealView() {
           {content}
         </div>
       </div>
+      <BirthChart />
     </div>
   );
 }

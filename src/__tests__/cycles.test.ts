@@ -1,3 +1,4 @@
+import { nakshatraAt } from '@/lib/jyotish';
 import {
   SIGN_RULER,
   alignment,
@@ -229,5 +230,26 @@ describe('the heavens', () => {
       expect(p.lon).toBeLessThan(360);
       expect(p.degree).toBeCloseTo(p.lon % 30, 6);
     }
+  });
+});
+
+describe('the practitioner’s own tara', () => {
+  it('judges a date by the Moon’s nakshatra counted from the birth nakshatra', () => {
+    const plan = parseTiming(record('love'));
+    const at = new Date(2027, 2, 12, 21);
+    const without = alignment(plan.planet!, at, plan.moon, vedicTerms(plan));
+    expect(without.layers.some((l) => l.cycle === 'tara')).toBe(false);
+    // Born under the nakshatra the Moon is in that night: Janma tara, which is mixed.
+    const n = nakshatraAt(at).index;
+    const janma = alignment(plan.planet!, at, plan.moon, vedicTerms(plan, null, n));
+    expect(janma.layers.find((l) => l.cycle === 'tara')).toMatchObject({ aligned: null });
+    expect(janma.layers.find((l) => l.cycle === 'tara')!.label).toMatch(/^Janma tara/);
+    // Born the nakshatra before: the Moon is in the second, Sampat (wealth), which favours it.
+    const sampat = alignment(plan.planet!, at, plan.moon, vedicTerms(plan, null, (n + 26) % 27));
+    expect(sampat.layers.find((l) => l.cycle === 'tara')).toMatchObject({ aligned: true });
+    // Born two before: the third, Vipat (danger), which counts against it.
+    const vipat = alignment(plan.planet!, at, plan.moon, vedicTerms(plan, null, (n + 25) % 27));
+    expect(vipat.layers.find((l) => l.cycle === 'tara')).toMatchObject({ aligned: false });
+    expect(net(sampat) - net(vipat)).toBe(2);
   });
 });
