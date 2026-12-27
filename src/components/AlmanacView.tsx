@@ -167,6 +167,14 @@ function DayDetail({ day, today, location }: { day: AlmanacDay; today: Date; loc
         {sameDay(day.date, today) && <span className="eyebrow text-foreground/40">Today</span>}
       </div>
 
+      <div className="space-y-2">
+        <p className="section-label">The heavens at 9 pm</p>
+        <Heavens3D
+          positions={sky}
+          caption="The twelve signs around the Earth, and each planet on its sphere in the old order — Moon, Mercury, Venus, Sun, Mars, Jupiter, Saturn — at its true place in the zodiac. Drag to turn the heavens."
+        />
+      </div>
+
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div className="flex items-center gap-3">
           <Moon3D angle={day.moon.angle} size={64} fallback={<MoonGlyph angle={day.moon.angle} size={40} />} />
@@ -231,14 +239,6 @@ function DayDetail({ day, today, location }: { day: AlmanacDay; today: Date; loc
           </div>
         </div>
       )}
-
-      <div className="space-y-2">
-        <p className="section-label">The heavens at 9 pm</p>
-        <Heavens3D
-          positions={sky}
-          caption="The twelve signs around the Earth, and each planet on its sphere in the old order — Moon, Mercury, Venus, Sun, Mars, Jupiter, Saturn — at its true place in the zodiac. Drag to turn the heavens."
-        />
-      </div>
 
       <div className="space-y-2">
         <p className="section-label">Planetary hours</p>
