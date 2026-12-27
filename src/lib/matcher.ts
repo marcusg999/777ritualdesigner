@@ -82,6 +82,13 @@ function tokenSimilarity(query: string, tags: string[]): number {
  * near 1. Single-word names also tolerate small spelling variations per token
  * ("Oggun", "Yemoja").
  */
+// Words that look like a name but mean something else, so must not fuzzily
+// match it: the Buddha is not Budha (Mercury), and shanti (peace) is not Shani.
+const FALSE_FRIENDS: Record<string, string[]> = {
+  budha: ['buddha', 'buddhist', 'buddhism'],
+  shani: ['shanti', 'shakti'],
+};
+
 function nameScore(q: string, entity: Entity): { score: number; matched?: string } {
   let best = 0;
   let matched: string | undefined;
@@ -95,10 +102,11 @@ function nameScore(q: string, entity: Entity): { score: number; matched?: string
     if (q === name) s = 1;
     else if (padded.includes(` ${name} `)) s = 0.97;
     else {
-      s = stringSimilarity(q, name);
+      const unlike = FALSE_FRIENDS[name] ?? [];
+      s = unlike.includes(q) ? 0 : stringSimilarity(q, name);
       if (!name.includes(' ') && name.length >= 4) {
         for (const t of tokens) {
-          if (t.length >= 4) s = Math.max(s, stringSimilarity(t, name) * 0.95);
+          if (t.length >= 4 && !unlike.includes(t)) s = Math.max(s, stringSimilarity(t, name) * 0.95);
         }
       }
     }

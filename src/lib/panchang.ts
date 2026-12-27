@@ -61,8 +61,12 @@ export const LUNAR_MONTHS = [
   'Ashvin', 'Kartika', 'Margashirsha', 'Pausha', 'Magha', 'Phalguna',
 ];
 
-/** Lahiri (Chitrapaksha) ayanamsa in degrees: 23°51′25.5″ at J2000, precessing 50.29″ a year. */
-function ayanamsa(t: Date): number {
+/**
+ * Lahiri (Chitrapaksha) ayanamsa in degrees: 23°51′25.5″ at J2000, precessing
+ * 50.29″ a year — how far the equinox has slipped back from the fixed stars,
+ * and so how far the tropical zodiac now runs ahead of the sidereal.
+ */
+export function ayanamsa(t: Date): number {
   const years = (t.getTime() - Date.UTC(2000, 0, 1, 12)) / (365.25 * DAY);
   return 23.857092 + (50.2878 / 3600) * years;
 }
@@ -127,6 +131,12 @@ function hinduDay(date: Date, place?: Place | null): HinduDay {
   }
   const at = (h: number, d = day) => new Date(d.getFullYear(), d.getMonth(), d.getDate(), h).getTime();
   return { date: day, rise: at(6), set: at(18), nextRise: at(6, addDays(day, 1)) };
+}
+
+/** Sunrise, sunset and the next sunrise for the day at the place (6 am and 6 pm without one). */
+export function sunTimes(date: Date, place?: Place | null): { rise: Date; set: Date; nextRise: Date } {
+  const d = hinduDay(date, place);
+  return { rise: new Date(d.rise), set: new Date(d.set), nextRise: new Date(d.nextRise) };
 }
 
 /** Sunrise for the day at the place (6 am without one) — when a day's tithi is read. */

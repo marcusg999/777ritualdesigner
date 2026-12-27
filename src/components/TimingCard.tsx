@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useMemo, useState, useSyncExternalStore } from 'react';
 import type { Correspondence } from '@/lib/types';
 import {
@@ -16,6 +17,7 @@ import { getLocationSnapshot, getServerLocation, subscribeLocation } from '@/lib
 import { alignmentFor, alignmentNow, mostAlignedDate, type Alignment } from '@/lib/cycles';
 import { formatTime, HoursFor, LocationControls, MoonGlyph, timeOn, voidOnDay } from './Sky';
 import Moon3D from './three/Moon3D';
+import { NATURES, nextMoonInAny, panchangOn, suitedNakshatras, type Panchang } from '@/lib/jyotish';
 
 interface TimingCardProps {
   correspondences: Correspondence;
@@ -71,6 +73,26 @@ function CycleChips({ a }: { a: Alignment }) {
   );
 }
 
+/** The day in the Panchang: the Moon's mansion, the yoga, and the hours to avoid and to seek. */
+function VedicDay({ p, day, own }: { p: Panchang; day: Date; own: string[] }) {
+  const n = p.nakshatra.nakshatra;
+  return (
+    <p className="text-xs text-foreground/60 leading-relaxed">
+      <span className="text-foreground/75">Panchang</span> · Moon in{' '}
+      <Link href={`/sidereal/?nakshatra=${n.id}`} className="text-gold hover:underline">
+        {n.name}
+      </Link>{' '}
+      ({NATURES[n.nature].name.toLowerCase()}
+      {own.includes(n.id) ? `; mansion of ${n.deity.split(',')[0]}, as the work asks` : ''}) until {timeOn(p.nakshatra.ends, day)} · {p.yoga.name} yoga
+      {p.yoga.inauspicious ? ' (unfavourable)' : ''} ·{' '}
+      <span style={{ color: 'var(--caution-title)' }}>
+        Rahu Kalam {formatTime(p.rahuKalam.start)}–{formatTime(p.rahuKalam.end)}
+      </span>{' '}
+      · Abhijit muhurta {formatTime(p.abhijit.start)}–{formatTime(p.abhijit.end)}
+    </p>
+  );
+}
+
 function Suggestion({
   s,
   now,
@@ -78,6 +100,8 @@ function Suggestion({
   planets,
   cycles,
   highlight,
+  panchang,
+  own = [],
 }: {
   s: DateSuggestion;
   now: Date;
@@ -85,6 +109,8 @@ function Suggestion({
   planets: Planet[];
   cycles?: Alignment;
   highlight?: string;
+  panchang?: Panchang;
+  own?: string[];
 }) {
   return (
     <li className="py-4 flex gap-4" style={{ borderTop: '1px solid var(--hairline)' }}>
@@ -137,6 +163,7 @@ function Suggestion({
           <p className="text-xs text-foreground/50 italic">Closest available — not every condition is met.</p>
         )}
         {cycles && <CycleChips a={cycles} />}
+        {panchang && <VedicDay p={panchang} day={s.date} own={own} />}
         {planets.length > 0 && hours && <HoursFor hours={hours} planets={planets} voids={s.voids} />}
         {planets.length > 0 && hours === null && (
           <p className="text-xs text-foreground/50 italic">
@@ -153,8 +180,8 @@ export default function TimingCard({ correspondences: c }: TimingCardProps) {
   const location = useSyncExternalStore(subscribeLocation, getLocationSnapshot, getServerLocation);
 
   const plan = useMemo(() => parseTiming(c), [c]);
-  // A location sets the sunrise from which Hindu festival days are reckoned.
-  const place = plan.hinduDeity ? location : null;
+  // A location sets the sunrise from which Hindu festival days, Rahu Kalam and the Panchang are reckoned.
+  const place = location;
   const suggestions = useMemo(() => suggestDates(plan, now, { place }), [plan, now, place]);
   const tonight = useMemo(() => moonInfo(new Date(now.getFullYear(), now.getMonth(), now.getDate(), 21)), [now]);
 
@@ -171,6 +198,12 @@ export default function TimingCard({ correspondences: c }: TimingCardProps) {
     () => (best && !suggestions.some((s) => s.date.getTime() === best.date.getTime()) ? [best, ...suggestions] : suggestions),
     [best, suggestions]
   );
+
+  // The day of each suggestion in the Panchang.
+  const panchangs = useMemo(() => listed.map((s) => panchangOn(s.date, location)), [listed, location]);
+  // The mansions of the Moon that suit this kind of work, and the next time she enters one.
+  const suited = useMemo(() => suitedNakshatras(plan.natures, plan.ownNakshatras), [plan]);
+  const nextSuited = useMemo(() => nextMoonInAny(suited, now), [suited, now]);
 
   const hoursByDay = useMemo(() => {
     if (!location || plan.hourPlanets.length === 0) return undefined;
@@ -209,6 +242,38 @@ export default function TimingCard({ correspondences: c }: TimingCardProps) {
         </div>
       )}
 
+      {suited.length > 0 && (
+        <div className="space-y-1">
+          <p className="section-label">The Moon’s mansions for this work</p>
+          <p className="text-sm text-foreground/70 leading-relaxed">
+            In Jyotish this is {plan.natures.map((n) => NATURES[n].name.toLowerCase()).join(' and ')} work —{' '}
+            {plan.natures.map((n) => NATURES[n].suits).join('; ')}. Begin it with the Moon in{' '}
+            {suited.map((n, i) => (
+              <span key={n.id}>
+                {i > 0 && (i === suited.length - 1 ? ' or ' : ', ')}
+                <Link href={`/sidereal/?nakshatra=${n.id}`} className="text-gold hover:underline">
+                  {n.name}
+                </Link>
+                {plan.ownNakshatras.includes(n.id) && (
+                  <span className="text-foreground/50">
+                    {' '}
+                    ({plan.hinduDeity ? `${plan.hinduDeity}’s` : `mansion of ${n.deity.split(',')[0]}`})
+                  </span>
+                )}
+              </span>
+            ))}
+            .
+          </p>
+          {nextSuited && (
+            <p className="text-xs text-foreground/55">
+              Next: the Moon in {nextSuited.nakshatra.name}{' '}
+              {nextSuited.start <= now ? 'now' : `from ${formatDay(nextSuited.start, now)}, ${formatTime(nextSuited.start)}`}, until{' '}
+              {formatDay(nextSuited.end, now)}, {formatTime(nextSuited.end)}.
+            </p>
+          )}
+        </div>
+      )}
+
       {listed.length > 0 ? (
         <ol className="list-none">
           {listed.map((s, i) => (
@@ -220,6 +285,8 @@ export default function TimingCard({ correspondences: c }: TimingCardProps) {
               planets={plan.hourPlanets}
               cycles={best && s.date.getTime() === best.date.getTime() ? best.alignment : cyclesFor(s)}
               highlight={best && s.date.getTime() === best.date.getTime() ? 'Most aligned in the next six months' : undefined}
+              panchang={panchangs[i]}
+              own={plan.ownNakshatras}
             />
           ))}
         </ol>
@@ -229,12 +296,10 @@ export default function TimingCard({ correspondences: c }: TimingCardProps) {
 
       {plan.timeOfDay && <p className="text-sm text-foreground/60">{TIME_OF_DAY_NOTE[plan.timeOfDay]}</p>}
 
-      {(plan.hourPlanets.length > 0 || plan.hinduDeity) && (
-        <LocationControls
-          location={location}
-          purpose={plan.hinduDeity ? (plan.hourPlanets.length > 0 ? 'both' : 'festivals') : 'hours'}
-        />
-      )}
+      <LocationControls
+        location={location}
+        purpose={plan.hinduDeity ? (plan.hourPlanets.length > 0 ? 'both' : 'festivals') : plan.hourPlanets.length > 0 ? 'hours' : 'panchang'}
+      />
 
       {c.eleke && (
         <p className="text-xs text-foreground/50 italic leading-relaxed">
@@ -254,6 +319,7 @@ export default function TimingCard({ correspondences: c }: TimingCardProps) {
           ' The most aligned date is the animal’s day in the next six months that the Five Phases favour most: its heavenly stem the same element as the animal or feeding it, in a solar-term month and a year of the animal, its trine or its secret friend rather than its clash.'}
         {plan.planet &&
           ` Each cycle has a ruling planet — the hour and the day in the Chaldean order, the Moon's and the Sun's signs by their traditional rulers — and a working stands in harmony when they are ruled by its planet${plan.planetVia ? ` (${plan.planetVia} works through ${plan.planet}, the old ruler of its sign)` : ''}, and when that planet is strong in its own sign or exaltation and moving direct. The most aligned date is the day in the next six months, of those meeting the working's own conditions, where most cycles agree.`}
+        {` The Moon’s nakshatra is read in the sidereal zodiac (Lahiri ayanamsa), as Jyotish does: a mansion whose deity is the power this work calls on, or whose nature suits it, stands in harmony; a fierce or sharp mansion stands against gentle work, as the muhurta texts teach. Rahu Kalam — one eighth of each day, reckoned from ${location ? 'your' : 'a 6 am'} sunrise — is held unfit for beginning anything.`}
         {plan.observesVoidMoon &&
           ' Days when the moon is void of course at that time are passed over, since a working begun then is held not to come to fruition — except fixed holy days, which can’t move.'}
       </p>

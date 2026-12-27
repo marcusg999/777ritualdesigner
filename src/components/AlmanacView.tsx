@@ -20,6 +20,7 @@ import { formatTime, LocationControls, MoonGlyph, timeOn, voidOnDay } from './Sk
 import Moon3D from './three/Moon3D';
 import Heavens3D from './three/Heavens3D';
 import { skyPositions } from '@/lib/cycles';
+import { NATURES, grahaInfo, panchangOn, type Panchang, type Window } from '@/lib/jyotish';
 
 type Category = 'moon' | 'sky' | 'holy';
 
@@ -144,6 +145,98 @@ function EventRow({ event, day }: { event: AlmanacEvent; day: Date }) {
   );
 }
 
+const span = (w: Window, day: Date) => `${timeOn(w.start, day)} – ${timeOn(w.end, day)}`;
+
+/** The day's five limbs, read at sunrise, with the hours to seek and to avoid. */
+function PanchangPanel({ p, day }: { p: Panchang; day: Date }) {
+  const n = p.nakshatra.nakshatra;
+  const lord = grahaInfo(p.vara.lord);
+  const row = (label: string, body: React.ReactNode) => (
+    <div className="flex gap-3 py-1.5" style={{ borderTop: '1px solid var(--hairline)' }}>
+      <dt className="w-24 shrink-0 eyebrow text-foreground/45 pt-0.5">{label}</dt>
+      <dd className="text-sm text-foreground/80 min-w-0">{body}</dd>
+    </div>
+  );
+  return (
+    <div className="space-y-2">
+      <p className="section-label">Panchang · the five limbs at sunrise</p>
+      <dl className="grid sm:grid-cols-2 gap-x-6">
+        <div>
+          {row(
+            'Vara',
+            <>
+              {p.vara.name} · ruled by{' '}
+              <Link href={`/library/?entity=${lord.entityId}`} className="text-gold hover:underline">
+                {lord.sanskrit}
+              </Link>
+            </>
+          )}
+          {row('Tithi', <>{tithiName(p.tithi.number)} <span className="text-foreground/50">until {timeOn(p.tithi.ends, day)}</span></>)}
+          {row(
+            'Nakshatra',
+            <>
+              <Link href={`/sidereal/?nakshatra=${n.id}`} className="text-gold hover:underline">
+                {n.name}
+              </Link>
+              , pada {p.nakshatra.pada} <span className="text-foreground/50">until {timeOn(p.nakshatra.ends, day)}</span>
+              <span className="block text-xs text-foreground/55">
+                {NATURES[n.nature].name} — for {NATURES[n.nature].suits}. Its deity: {n.deity}.
+              </span>
+            </>
+          )}
+          {row(
+            'Yoga',
+            <>
+              {p.yoga.name} <span className="text-foreground/50">({p.yoga.meaning})</span>
+              {p.yoga.inauspicious && <span style={{ color: 'var(--caution-title)' }}> · unfavourable</span>}{' '}
+              <span className="text-foreground/50">until {timeOn(p.yoga.ends, day)}</span>
+            </>
+          )}
+          {row(
+            'Karana',
+            <>
+              {p.karana.name}
+              {p.karana.inauspicious && <span style={{ color: 'var(--caution-title)' }}> (Bhadra) · avoid new work</span>}{' '}
+              <span className="text-foreground/50">until {timeOn(p.karana.ends, day)}</span>
+            </>
+          )}
+        </div>
+        <div>
+          {row(
+            'Sidereal',
+            <>
+              Moon in{' '}
+              <Link href={`/sidereal/?rashi=${p.moonRashi.id}`} className="text-gold hover:underline">
+                {p.moonRashi.name}
+              </Link>{' '}
+              · Sun in{' '}
+              <Link href={`/sidereal/?rashi=${p.sunRashi.id}`} className="text-gold hover:underline">
+                {p.sunRashi.name}
+              </Link>
+            </>
+          )}
+          {row('Sun', <>rises {formatTime(p.sunrise)} · sets {formatTime(p.sunset)}</>)}
+          {row(
+            'Auspicious',
+            <>
+              Brahma muhurta {span(p.brahmaMuhurta, day)}
+              <span className="block">Abhijit muhurta {span(p.abhijit, day)}</span>
+            </>
+          )}
+          {row(
+            'Avoid',
+            <span style={{ color: 'var(--caution-title)' }}>
+              Rahu Kalam {span(p.rahuKalam, day)}
+              <span className="block">Yamaganda {span(p.yamaganda, day)}</span>
+              <span className="block">Gulika {span(p.gulika, day)}</span>
+            </span>
+          )}
+        </div>
+      </dl>
+    </div>
+  );
+}
+
 function DayDetail({ day, today, location }: { day: AlmanacDay; today: Date; location: SavedLocation | null }) {
   const hours = useMemo(
     () => (location ? planetaryHours(day.date, location.lat, location.lon) : undefined),
@@ -158,6 +251,7 @@ function DayDetail({ day, today, location }: { day: AlmanacDay; today: Date; loc
     [day.date]
   );
   const sky = useMemo(() => skyPositions(evening), [evening]);
+  const panchang = useMemo(() => panchangOn(day.date, location), [day.date, location]);
 
   return (
     <div className="card space-y-5">
@@ -218,6 +312,8 @@ function DayDetail({ day, today, location }: { day: AlmanacDay; today: Date; loc
           </p>
         </div>
       </div>
+
+      <PanchangPanel p={panchang} day={day.date} />
 
       {day.events.length > 0 ? (
         <ul className="list-none">
@@ -385,6 +481,14 @@ export default function AlmanacView() {
             ? 'at your location, as a local panchang does, so dates can differ by a day from those published for India.'
             : 'taken as 6 am until you share a location (under Planetary hours); dates can differ by a day from those published for India.'}{' '}
           Regional calendars (and the purnimanta months of North India) name some months differently.
+        </p>
+        <p>
+          The Panchang gives the five limbs of the day as they stand at sunrise: the weekday (vara) and its graha;
+          the tithi; the Moon’s nakshatra, one of twenty-seven mansions of 13°20′ in the sidereal zodiac, each with
+          its deity and its nature; the yoga, from the sum of the Sun’s and Moon’s longitudes; and the karana, half a
+          tithi. Rahu Kalam, Yamaganda and Gulika are eighths of the daylight held unfit for beginning new work;
+          Brahma muhurta before dawn and Abhijit at midday are held auspicious. Positions are sidereal, with the
+          Lahiri ayanamsa — see the Sidereal tab.
         </p>
       </div>
     </div>

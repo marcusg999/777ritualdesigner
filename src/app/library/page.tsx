@@ -9,6 +9,7 @@ import entitiesData from '@/data/entities.json';
 import { normalizeText } from '@/lib/matcher';
 import ZodiacYears from '@/components/ZodiacYears';
 import { sephirah, sephirahOfSphere, treePlacesOf } from '@/lib/tree';
+import { skyPlacesOf } from '@/lib/jyotish';
 
 const intents = intentsData as Intent[];
 const entities = entitiesData as Entity[];
@@ -71,6 +72,28 @@ function TreeLinks({ entity }: { entity: Entity }) {
               </li>
             )}
       </ul>
+    </div>
+  );
+}
+
+/** A graha's signs and nakshatras, or a god's own nakshatra, in the Sidereal tab. */
+function SkyLinks({ entity }: { entity: Entity }) {
+  const places = skyPlacesOf(entity.id, entity.name);
+  if (places.length === 0) return null;
+  return (
+    <div className="pt-1">
+      <p className="section-label mb-1">In the sidereal sky</p>
+      <p className="text-sm text-foreground/60 leading-relaxed">
+        {places.map((p, i) => (
+          <span key={p.href}>
+            {i > 0 && <span className="text-foreground/30"> · </span>}
+            <Link href={p.href} className="text-gold hover:underline">
+              {p.label}
+            </Link>{' '}
+            <span className="text-foreground/45">{p.role}</span>
+          </span>
+        ))}
+      </p>
     </div>
   );
 }
@@ -297,6 +320,8 @@ export default function LibraryPage() {
                 <ZodiacYears entityId={entity.id} />
 
                 <TreeLinks entity={entity} />
+
+                <SkyLinks entity={entity} />
 
                 {sigil && <p className="text-xs text-foreground/40 italic">{sigil.symbolName}</p>}
 

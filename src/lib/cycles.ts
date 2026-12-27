@@ -22,6 +22,17 @@ import {
 } from './chinese';
 import { hinduFestivals, sunriseOn, tithiAt, tithiName, type HinduFestival, type Place } from './panchang';
 import {
+  GRAHA_OF_DEITY,
+  NATURES,
+  dayWindows,
+  grahaDignity,
+  nakshatraAt,
+  rashiOf,
+  siderealLongitude,
+  within,
+  type NakshatraNature,
+} from './jyotish';
+import {
   DAY_RULER,
   SIGNS,
   WEEKDAYS,
@@ -128,7 +139,7 @@ export function isRetrograde(planet: Planet, at: Date): boolean {
 
 export type Cycle =
   | 'hour' | 'day' | 'moon' | 'phase' | 'sun' | 'planet' | 'motion'
-  | 'tithi' | 'festival' | 'month' | 'year';
+  | 'tithi' | 'festival' | 'month' | 'year' | 'nakshatra' | 'rahu' | 'graha';
 
 export interface CycleLayer {
   cycle: Cycle;
@@ -170,7 +181,7 @@ function signLayer(cycle: 'moon' | 'sun', body: 'Moon' | 'Sun', planet: Planet, 
  * How the cycles stand for a working of `planet` at a moment: the day, the
  * Moon's sign and phase, the Sun's sign, and the planet's own sign and motion.
  */
-export function alignment(planet: Planet, at: Date, moonPrefs: MoonPreference[] = []): Alignment {
+export function alignment(planet: Planet, at: Date, moonPrefs: MoonPreference[] = [], vedic?: VedicTerms): Alignment {
   const layers: CycleLayer[] = [];
   const dayRuler = DAY_RULER[at.getDay()];
   layers.push({ cycle: 'day', label: `${WEEKDAYS[at.getDay()]} · ${dayRuler}`, aligned: dayRuler === planet ? true : null });
@@ -202,7 +213,64 @@ export function alignment(planet: Planet, at: Date, moonPrefs: MoonPreference[] 
     if (isRetrograde(planet, at)) layers.push({ cycle: 'motion', label: `${planet} retrograde`, aligned: false });
   }
 
+  layers.push(...vedicLayers(at, vedic));
   return tally(planet, layers, planet);
+}
+
+// ─── Jyotish: the Moon's mansion and Rahu Kalam ─────────────────────────────
+
+/** What the Vedic layers judge a working by: the natures of nakshatra that suit it, and its own mansions. */
+export interface VedicTerms {
+  natures: NakshatraNature[];
+  own: string[];
+  place?: Place | null;
+  /** A Hindu god or graha the working is for, whose own the mansions are. */
+  deity?: string;
+}
+
+export const vedicTerms = (plan: TimingPlan, place?: Place | null): VedicTerms => ({
+  natures: plan.natures,
+  own: plan.ownNakshatras,
+  place,
+  deity: plan.hinduDeity,
+});
+
+const HARSH: NakshatraNature[] = ['fierce', 'sharp'];
+
+/**
+ * The Moon's nakshatra for a working: in harmony when its presiding deity is
+ * the power the work calls on, or its nature suits the work (soft for love,
+ * sharp for banishing…); against it when a fierce or sharp mansion would
+ * begin a gentle work, as the muhurta texts warn.
+ */
+export function nakshatraLayer(at: Date, v: VedicTerms): CycleLayer {
+  const n = nakshatraAt(at);
+  const nature = NATURES[n.nature].name.toLowerCase();
+  if (v.own.includes(n.id)) {
+    const label = !v.deity
+      ? `mansion of ${n.deity.split(',')[0]}`
+      : GRAHA_OF_DEITY[v.deity] === n.lord
+        ? `ruled by ${v.deity}`
+        : `${v.deity}’s own nakshatra`;
+    return { cycle: 'nakshatra', label: `Moon in ${n.name}, ${label}`, aligned: true };
+  }
+  if (v.natures.includes(n.nature)) {
+    return { cycle: 'nakshatra', label: `Moon in ${n.name} · ${nature}, as the work asks`, aligned: true };
+  }
+  const against = HARSH.includes(n.nature) && !v.natures.some((x) => HARSH.includes(x));
+  return { cycle: 'nakshatra', label: `Moon in ${n.name} · ${nature}`, aligned: against ? false : null };
+}
+
+/** Rahu Kalam, if the moment falls in it: an eighth of the day held unfit for beginning anything. */
+function rahuLayer(at: Date, place?: Place | null): CycleLayer | undefined {
+  const w = dayWindows(localDay(at), place);
+  return within(at, w.rahuKalam) ? { cycle: 'rahu', label: 'Rahu Kalam — begin outside it', aligned: false } : undefined;
+}
+
+function vedicLayers(at: Date, v?: VedicTerms): CycleLayer[] {
+  if (!v) return [];
+  const rahu = rahuLayer(at, v.place);
+  return rahu ? [nakshatraLayer(at, v), rahu] : [nakshatraLayer(at, v)];
 }
 
 function tally(forWhom: string, layers: CycleLayer[], planet?: Planet): Alignment {
@@ -240,7 +308,8 @@ export function hinduAlignment(
   weekdays: number[],
   day: Date,
   place?: Place | null,
-  festival?: HinduFestival
+  festival?: HinduFestival,
+  vedic?: VedicTerms
 ): Alignment {
   const layers: CycleLayer[] = [];
   if (weekdays.length > 0) {
@@ -265,6 +334,20 @@ export function hinduAlignment(
     aligned: sacred ? true : null,
   });
   if (festival) layers.push({ cycle: 'festival', label: festival.name, aligned: true });
+  // The Moon's mansion at sunrise, which names the day in the Panchang.
+  if (vedic) layers.push(nakshatraLayer(sunriseOn(day, place), vedic));
+  // A graha's own strength: its sign in the sidereal zodiac.
+  const graha = GRAHA_OF_DEITY[deity];
+  if (graha && graha !== 'Rahu' && graha !== 'Ketu') {
+    const noon = new Date(day.getFullYear(), day.getMonth(), day.getDate(), 12);
+    const rashi = rashiOf(siderealLongitude(graha, noon));
+    const d = grahaDignity(graha, rashi);
+    layers.push({
+      cycle: 'graha',
+      label: `${deity} in ${rashi.name}${d ? ` — ${d}` : ''}`,
+      aligned: d === 'exalted' || d === 'own sign' ? true : d === 'debilitated' ? false : null,
+    });
+  }
   return tally(deity, layers);
 }
 
@@ -349,9 +432,9 @@ export function alignmentFor(
   place?: Place | null,
   festival?: HinduFestival
 ): Alignment | undefined {
-  if (plan.hinduDeity) return hinduAlignment(plan.hinduDeity, plan.weekdays, date, place, festival);
+  if (plan.hinduDeity) return hinduAlignment(plan.hinduDeity, plan.weekdays, date, place, festival, vedicTerms(plan, place));
   if (plan.branches.length > 0) return chineseAlignment(plan.branches[0], evaluationTime(date, plan.timeOfDay));
-  if (plan.planet) return alignment(plan.planet, evaluationTime(date, plan.timeOfDay), plan.moon);
+  if (plan.planet) return alignment(plan.planet, evaluationTime(date, plan.timeOfDay), plan.moon, vedicTerms(plan, place));
   return undefined;
 }
 
@@ -360,10 +443,10 @@ export function alignmentNow(plan: TimingPlan, now: Date, place?: Place | null):
   if (plan.hinduDeity) {
     const today = localDay(now);
     const [festival] = hinduFestivals(today, addDays(today, 1), place, plan.hinduDeity);
-    return hinduAlignment(plan.hinduDeity, plan.weekdays, today, place, festival);
+    return hinduAlignment(plan.hinduDeity, plan.weekdays, today, place, festival, vedicTerms(plan, place));
   }
   if (plan.branches.length > 0) return chineseAlignment(plan.branches[0], now, true);
-  if (plan.planet) return cyclesNow(plan.planet, now, place);
+  if (plan.planet) return cyclesNow(plan.planet, now, place, vedicTerms(plan, place));
   return undefined;
 }
 
@@ -379,8 +462,8 @@ export function currentHour(now: Date, lat: number, lon: number): PlanetaryHour 
 }
 
 /** The cycles as they stand now, with the planetary hour when a place is known. */
-export function cyclesNow(planet: Planet, now: Date, place?: { lat: number; lon: number } | null): Alignment {
-  const a = alignment(planet, now);
+export function cyclesNow(planet: Planet, now: Date, place?: { lat: number; lon: number } | null, vedic?: VedicTerms): Alignment {
+  const a = alignment(planet, now, [], vedic);
   const hour = place ? currentHour(now, place.lat, place.lon) : undefined;
   if (!hour) return a;
   const layer: CycleLayer = { cycle: 'hour', label: `Hour of ${hour.planet}`, aligned: hour.planet === planet ? true : null };
@@ -416,7 +499,10 @@ export function mostAlignedDate(
   if (!plan.planet) return undefined;
   const planet = plan.planet;
   const ranked = qualifyingDays(plan, from, days)
-    .map((ev) => ({ ...ev, alignment: alignment(planet, evaluationTime(ev.suggestion.date, plan.timeOfDay), plan.moon) }))
+    .map((ev) => ({
+      ...ev,
+      alignment: alignment(planet, evaluationTime(ev.suggestion.date, plan.timeOfDay), plan.moon, vedicTerms(plan, place)),
+    }))
     .sort(
       (a, b) => net(b.alignment) - net(a.alignment) || a.suggestion.date.getTime() - b.suggestion.date.getTime()
     );
@@ -437,9 +523,11 @@ function mostAlignedHindu(plan: TimingPlan, from: Date, days: number, place?: Pl
   for (let i = 0; i < days; i++) {
     const day = addDays(start, i);
     const festival = festivals.get(key(day));
-    const a = hinduAlignment(plan.hinduDeity!, plan.weekdays, day, place, festival);
-    // A festival is the deity's great day, so it outranks a weekday and a tithi together.
-    const score = net(a) + (festival ? 2 : 0);
+    const a = hinduAlignment(plan.hinduDeity!, plan.weekdays, day, place, festival, vedicTerms(plan, place));
+    // A festival is the deity's great day, so it outranks a weekday and a tithi together; and the
+    // deity's own monthly tithi outranks a mansion that merely suits the kind of work.
+    const sacredTithi = a.layers.some((l) => l.cycle === 'tithi' && l.aligned);
+    const score = net(a) + (festival ? 2 : 0) + (sacredTithi ? 1 : 0);
     if (score > bestScore) {
       bestScore = score;
       best = {

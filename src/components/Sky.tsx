@@ -76,20 +76,22 @@ export function HoursFor({ hours, planets, voids = [] }: { hours: PlanetaryHour[
 }
 
 // What the location is for: planetary hours, Hindu festival days, or both.
-type LocationPurpose = 'hours' | 'festivals' | 'both';
+type LocationPurpose = 'hours' | 'festivals' | 'both' | 'panchang';
 
 const LOCATION_SAVED: Record<LocationPurpose, string> = {
   hours: 'Hours calculated for',
   festivals: 'Festival days reckoned for',
   both: 'Hours and festival days calculated for',
+  panchang: 'Rahu Kalam and the Panchang reckoned for',
 };
 
 const LOCATION_WHY: Record<LocationPurpose, string> = {
   hours:
-    'Planetary hours are unequal divisions of each day and night, so they depend on your local sunrise and sunset.',
+    'Planetary hours are unequal divisions of each day and night, so they depend on your local sunrise and sunset. So do Rahu Kalam and the Panchang’s other divisions of the day.',
   festivals:
-    'A Hindu festival is kept on the day its lunar day holds at its appointed hour, reckoned from local sunrise, so the day can depend on where you are.',
-  both: 'Planetary hours and Hindu festival days both follow your local sunrise and sunset, so they depend on where you are.',
+    'A Hindu festival is kept on the day its lunar day holds at its appointed hour, reckoned from local sunrise, so the day can depend on where you are. Rahu Kalam and the Panchang’s other divisions of the day follow local sunrise too.',
+  both: 'Planetary hours and Hindu festival days both follow your local sunrise and sunset, as do Rahu Kalam and the Panchang’s other divisions of the day.',
+  panchang: 'Rahu Kalam and the Panchang’s other divisions of the day follow your local sunrise and sunset, so they depend on where you are.',
 };
 
 export function LocationControls({

@@ -16,6 +16,7 @@ import animalCorrespondencesData from '@/data/correspondences_animals.json';
 import babylonianCorrespondencesData from '@/data/correspondences_babylonian.json';
 import treeCorrespondencesData from '@/data/correspondences_tree.json';
 import pathCorrespondencesData from '@/data/correspondences_paths.json';
+import navagrahaCorrespondencesData from '@/data/correspondences_navagraha.json';
 import { getOfferingsByEntityId } from './offerings';
 
 const correspondences: Correspondence[] = [
@@ -28,6 +29,7 @@ const correspondences: Correspondence[] = [
   ...(babylonianCorrespondencesData as Correspondence[]),
   ...(treeCorrespondencesData as Correspondence[]),
   ...(pathCorrespondencesData as Correspondence[]),
+  ...(navagrahaCorrespondencesData as Correspondence[]),
 ];
 
 const IFA_TRADITION = 'Ifá/Yorùbá';

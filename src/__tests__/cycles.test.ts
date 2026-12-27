@@ -7,6 +7,7 @@ import {
   skyPositions,
   currentHour,
   cyclesNow,
+  vedicTerms,
   dignity,
   isRetrograde,
   mostAlignedDate,
@@ -122,16 +123,26 @@ describe('the most aligned date', () => {
       );
       expect(candidates.map((c) => c.suggestion.date.getTime())).toContain(best.date.getTime());
       for (const c of candidates) {
-        const a = alignment(plan.planet!, evaluationTime(c.suggestion.date, plan.timeOfDay), plan.moon);
+        const a = alignment(plan.planet!, evaluationTime(c.suggestion.date, plan.timeOfDay), plan.moon, vedicTerms(plan));
         expect(net(a)).toBeLessThanOrEqual(net(best.alignment));
       }
     }
   });
 
-  it('finds the Friday when the Moon is in Taurus for love', () => {
+  it('finds the Friday when Venus is strong and the Moon in a mansion of love', () => {
     const best = mostAlignedDate(parseTiming(record('love')), new Date(2026, 11, 27, 10))!;
-    expect(best.date.toDateString()).toBe('Fri Mar 12 2027');
-    expect([best.alignment.inHarmony, best.alignment.against]).toEqual([4, 0]);
+    expect(best.date.toDateString()).toBe('Fri May 14 2027');
+    expect(best.alignment.layers.filter((l) => l.aligned).map((l) => l.label)).toEqual([
+      'Friday · Venus', 'Waxing Gibbous, as the working asks', 'Sun in Taurus · Venus', 'Venus in Taurus — its own sign',
+      'Moon in Purva Phalguni, mansion of Bhaga',
+    ]);
+    expect(best.alignment.against).toBe(0);
+  });
+
+  it('times a banishing by a sharp mansion of the Moon', () => {
+    const best = mostAlignedDate(parseTiming(record('banishing')), new Date(2026, 11, 27, 10))!;
+    expect(best.alignment.layers.find((l) => l.cycle === 'nakshatra')).toMatchObject({ aligned: true });
+    expect(best.alignment.layers.find((l) => l.cycle === 'nakshatra')!.label).toMatch(/sharp|fierce/);
   });
 
   it('is not offered for fixed dates or other traditions’ calendars', () => {
@@ -148,10 +159,9 @@ describe('the Hindu calendar', () => {
     a.layers.filter((l) => l.aligned).map((l) => l.label);
 
   it('finds the day the deity’s weekday, tithi and festival meet', () => {
-    expect(best('shiva').date.toDateString()).toBe('Mon Apr 05 2027');
-    expect(labels(best('shiva').alignment)).toEqual([
-      'Monday · Shiva’s day', 'Krishna Chaturdashi — Masik Shivaratri', 'Masik Shivaratri',
-    ]);
+    // Maha Shivaratri, with the Moon in a mansion that suits the work, outranks a Monday's Masik Shivaratri.
+    expect(best('shiva').date.toDateString()).toBe('Sat Mar 06 2027');
+    expect(labels(best('shiva').alignment)).toContain('Maha Shivaratri');
     expect(best('lakshmi').date.toDateString()).toBe('Fri Jan 22 2027');
     expect(labels(best('lakshmi').alignment)).toEqual(['Friday · Lakshmi’s day', 'Purnima, the full moon']);
     expect(best('ganesha').festival?.name).toBe('Angaraki Sankashti Chaturthi');
@@ -165,7 +175,7 @@ describe('the Hindu calendar', () => {
   it('reads the cycles now', () => {
     const now = alignmentNow(parseTiming(record('ganesha')), new Date(2026, 11, 27, 15), DELHI)!;
     expect(now.for).toBe('Ganesha');
-    expect(now.layers.map((l) => l.cycle)).toEqual(['day', 'tithi']);
+    expect(now.layers.map((l) => l.cycle)).toEqual(['day', 'tithi', 'nakshatra']);
   });
 });
 
