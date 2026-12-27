@@ -20,7 +20,10 @@ import { formatTime, LocationControls, MoonGlyph, timeOn, voidOnDay } from './Sk
 import Moon3D from './three/Moon3D';
 import Heavens3D from './three/Heavens3D';
 import { skyPositions } from '@/lib/cycles';
-import { NATURES, grahaInfo, panchangOn, type Panchang, type Window } from '@/lib/jyotish';
+import { NAKSHATRAS, NATURES, grahaInfo, panchangOn, type Panchang, type Window } from '@/lib/jyotish';
+import { birthChart, dashaAt, taraOf, type BirthChart } from '@/lib/birthchart';
+import { getBirthSnapshot, getServerBirth, subscribeBirth } from '@/lib/birth';
+import { gochara, personalDays, shaniTransit, type PersonalDay } from '@/lib/natalDays';
 
 type Category = 'moon' | 'sky' | 'holy';
 
@@ -74,15 +77,42 @@ function cellEvents(day: AlmanacDay): AlmanacEvent[] {
   return [...day.events].sort((a, b) => rank[a.kind] - rank[b.kind]);
 }
 
-function DayCell({ day, selected, isToday, onSelect }: { day: AlmanacDay; selected: boolean; isToday: boolean; onSelect: () => void }) {
+const YOU_COLOR = 'var(--gold)';
+
+/** A ring, for the practitioner's own days. */
+function YouDot() {
+  return <span className="inline-block w-1.5 h-1.5 rounded-full shrink-0" style={{ border: `1px solid ${YOU_COLOR}` }} />;
+}
+
+const VERDICT = {
+  good: { mark: '✦', color: 'var(--gold)', label: 'good for you to begin' },
+  poor: { mark: '✕', color: 'var(--caution-title)', label: 'poor for you to begin' },
+  mixed: { mark: '', color: '', label: 'mixed for you' },
+};
+
+function DayCell({
+  day,
+  selected,
+  isToday,
+  onSelect,
+  you,
+}: {
+  day: AlmanacDay;
+  selected: boolean;
+  isToday: boolean;
+  onSelect: () => void;
+  you?: PersonalDay;
+}) {
   const events = cellEvents(day);
   const categories = [...new Set(events.map((e) => CATEGORY[e.kind]))];
+  const mine = you?.events ?? [];
+  const verdict = you ? VERDICT[you.verdict] : undefined;
   return (
     <button
       type="button"
       onClick={onSelect}
       aria-pressed={selected}
-      aria-label={`${day.date.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' })}: ${day.moon.phaseName}, moon in ${day.moonSign}${events.length ? `, ${events.map((e) => e.title).join(', ')}` : ''}`}
+      aria-label={`${day.date.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' })}: ${day.moon.phaseName}, moon in ${day.moonSign}${verdict ? `, ${verdict.label}` : ''}${[...mine, ...events].length ? `, ${[...mine, ...events].map((e) => e.title).join(', ')}` : ''}`}
       className="text-left rounded-md p-1.5 sm:p-2 min-h-[4.25rem] sm:min-h-[6.5rem] flex flex-col gap-1 transition-colors"
       style={{
         border: `1px solid ${selected ? 'var(--gold)' : 'var(--card-border)'}`,
@@ -95,23 +125,37 @@ function DayCell({ day, selected, isToday, onSelect }: { day: AlmanacDay; select
           style={{ fontVariantNumeric: 'tabular-nums' }}
         >
           {day.date.getDate()}
+          {verdict?.mark && (
+            <span aria-hidden="true" className="text-[0.6rem] ml-0.5 align-top font-normal" style={{ color: verdict.color }}>
+              {verdict.mark}
+            </span>
+          )}
         </span>
         <MoonGlyph angle={day.moon.angle} size={14} />
       </div>
       {/* Phones: one dot per category. Wider screens: the events themselves. */}
       <div className="flex gap-1 sm:hidden">
+        {mine.length > 0 && <YouDot />}
         {categories.map((c) => (
           <Dot key={c} category={c} />
         ))}
       </div>
       <ul className="hidden sm:block space-y-0.5 list-none">
-        {events.slice(0, 3).map((e, i) => (
+        {mine.map((e) => (
+          <li key={e.kind} className="flex items-center gap-1 min-w-0">
+            <YouDot />
+            <span className="text-[0.68rem] leading-tight text-gold/90 truncate">{e.title}</span>
+          </li>
+        ))}
+        {events.slice(0, Math.max(0, 3 - mine.length)).map((e, i) => (
           <li key={i} className="flex items-center gap-1 min-w-0">
             <Dot category={CATEGORY[e.kind]} />
             <span className="text-[0.68rem] leading-tight text-foreground/70 truncate">{e.title}</span>
           </li>
         ))}
-        {events.length > 3 && <li className="text-[0.62rem] text-foreground/40 pl-2.5">+{events.length - 3} more</li>}
+        {events.length > 3 - mine.length && events.length > 0 && (
+          <li className="text-[0.62rem] text-foreground/40 pl-2.5">+{events.length - Math.max(0, 3 - mine.length)} more</li>
+        )}
       </ul>
     </button>
   );
@@ -237,7 +281,112 @@ function PanchangPanel({ p, day }: { p: Panchang; day: Date }) {
   );
 }
 
-function DayDetail({ day, today, location }: { day: AlmanacDay; today: Date; location: SavedLocation | null }) {
+const ORD = (n: number) => `${n}${n === 1 ? 'st' : n === 2 ? 'nd' : n === 3 ? 'rd' : 'th'}`;
+
+/** The day read from the practitioner's own birth chart. */
+function ForYou({ chart, you, p, day }: { chart: BirthChart | null; you?: PersonalDay; p: Panchang; day: Date }) {
+  const noon = useMemo(() => new Date(day.getFullYear(), day.getMonth(), day.getDate(), 12), [day]);
+  const transits = useMemo(() => (chart ? gochara(chart, noon) : []), [chart, noon]);
+  if (!chart || !you) {
+    return (
+      <p className="text-sm text-foreground/60">
+        <span className="text-gold">✦</span>{' '}
+        <Link href="/sidereal/#birth-chart" className="text-gold hover:underline">
+          Add your birth chart
+        </Link>{' '}
+        and the Almanac will mark the days good and poor for you, your birth-star days and birthdays, and where the
+        grahas pass in your chart.
+      </p>
+    );
+  }
+  const { tara, chandra } = you;
+  const moonText =
+    chandra.house === 8
+      ? '8th from your birth Moon (Chandrashtama), shunned for any beginning'
+      : `${ORD(chandra.house)} from your birth Moon, ${chandra.good ? 'strong' : 'weak'} by Chandra Bala`;
+  const opening =
+    you.verdict === 'good'
+      ? 'A good day for you to begin'
+      : you.verdict === 'poor'
+        ? 'Not a day for you to begin new work'
+        : 'A mixed day for you';
+  // The nakshatra may change before the next sunrise, and with it the tara.
+  const nextSunrise = new Date(p.sunrise.getTime() + 86_400_000);
+  const nextTara =
+    p.nakshatra.ends < nextSunrise
+      ? taraOf(chart.moon.nakshatra.index, (p.nakshatra.nakshatra.index + 1) % 27)
+      : undefined;
+  const dasha = dashaAt(chart.moon.lon, chart.moment, noon);
+  const shani = shaniTransit(transits);
+  return (
+    <div className="space-y-3 rounded-md p-4" style={{ border: '1px solid var(--card-border)', background: 'color-mix(in srgb, var(--gold) 5%, transparent)' }}>
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <p className="section-label">For you</p>
+        <Link href="/sidereal/#birth-chart" className="eyebrow text-foreground/45 hover:text-gold">
+          Your birth chart →
+        </Link>
+      </div>
+      <p className="text-sm text-foreground/80 leading-relaxed">
+        <span style={{ color: you.verdict === 'good' ? 'var(--gold)' : you.verdict === 'poor' ? 'var(--caution-title)' : undefined }}>
+          {opening}
+        </span>
+        : at sunrise the Moon is in your {tara.name} tara ({tara.meaning}) and {moonText}.
+        {nextTara && nextTara.name !== tara.name && (
+          <>
+            {' '}
+            From {timeOn(p.nakshatra.ends, day)} it enters {NAKSHATRAS[(p.nakshatra.nakshatra.index + 1) % 27].name}, your{' '}
+            {nextTara.name} tara ({nextTara.meaning.split(' — ')[0]})
+            {you.verdict === 'good' && nextTara.good === false ? ', so begin before then' : ''}
+            {you.verdict !== 'good' && nextTara.good === true && chandra.good ? ', which favours what is begun after it' : ''}.
+          </>
+        )}
+      </p>
+      {you.events.map((e) => (
+        <p key={e.kind} className="text-sm text-foreground/80 leading-relaxed">
+          <span className="text-gold">{e.title}.</span> {e.detail}
+        </p>
+      ))}
+      {dasha && (
+        <p className="text-sm text-foreground/70">
+          Your period: <span className="text-gold">{grahaInfo(dasha.maha.lord).sanskrit}</span>, sub-period of{' '}
+          <span className="text-gold">{grahaInfo(dasha.antar.lord).sanskrit}</span>, until{' '}
+          {dasha.antar.end.toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' })}.
+        </p>
+      )}
+      <div className="space-y-1.5">
+        <p className="eyebrow text-foreground/50">The grahas from your Moon (gochara)</p>
+        <div className="flex flex-wrap gap-1.5">
+          {transits.map((t) => (
+            <span
+              key={t.graha}
+              className="tag"
+              title={t.good ? 'A favourable house for its transit' : 'Not among its favourable houses'}
+              style={t.good ? { color: 'var(--gold)', borderColor: 'color-mix(in srgb, var(--gold) 45%, transparent)' } : { opacity: 0.7 }}
+            >
+              {grahaInfo(t.graha).glyph} {grahaInfo(t.graha).sanskrit} {ORD(t.house)}
+              {t.good ? ' ✓' : ''}
+            </span>
+          ))}
+        </div>
+        {shani && <p className="text-xs text-foreground/60">{shani}.</p>}
+      </div>
+    </div>
+  );
+}
+
+function DayDetail({
+  day,
+  today,
+  location,
+  chart,
+  you,
+}: {
+  day: AlmanacDay;
+  today: Date;
+  location: SavedLocation | null;
+  chart: BirthChart | null;
+  you?: PersonalDay;
+}) {
   const hours = useMemo(
     () => (location ? planetaryHours(day.date, location.lat, location.lon) : undefined),
     [day.date, location]
@@ -313,6 +462,8 @@ function DayDetail({ day, today, location }: { day: AlmanacDay; today: Date; loc
         </div>
       </div>
 
+      <ForYou chart={chart} you={you} p={panchang} day={day.date} />
+
       <PanchangPanel p={panchang} day={day.date} />
 
       {day.events.length > 0 ? (
@@ -382,7 +533,14 @@ export default function AlmanacView() {
   const location = useSyncExternalStore(subscribeLocation, getLocationSnapshot, getServerLocation);
 
   const days = useMemo(() => monthAlmanac(cursor.year, cursor.month, location), [cursor, location]);
-  const selectedDay = days.find((d) => sameDay(d.date, selected)) ?? days[0];
+  const birth = useSyncExternalStore(subscribeBirth, getBirthSnapshot, getServerBirth);
+  const chart = useMemo(() => (birth ? birthChart(birth) : null), [birth]);
+  const yours = useMemo(
+    () => (chart ? personalDays(chart, days.map((d) => d.date), location) : null),
+    [chart, days, location]
+  );
+  const selectedIndex = Math.max(0, days.findIndex((d) => sameDay(d.date, selected)));
+  const selectedDay = days[selectedIndex];
   const leading = days[0].date.getDay();
 
   const go = (delta: number) => {
@@ -415,6 +573,12 @@ export default function AlmanacView() {
               <Dot category={c} /> {CATEGORY_LABEL[c]}
             </span>
           ))}
+          {chart && (
+            <span className="flex items-center gap-1.5 text-xs text-foreground/60">
+              <YouDot /> Your days · <span style={{ color: VERDICT.good.color }}>{VERDICT.good.mark}</span> good,{' '}
+              <span style={{ color: VERDICT.poor.color }}>{VERDICT.poor.mark}</span> poor for you
+            </span>
+          )}
           <button type="button" onClick={goToday} className="btn-ghost px-3 py-1.5 text-sm">
             Today
           </button>
@@ -434,19 +598,20 @@ export default function AlmanacView() {
           {Array.from({ length: leading }, (_, i) => (
             <div key={`blank-${i}`} aria-hidden="true" />
           ))}
-          {days.map((day) => (
+          {days.map((day, i) => (
             <DayCell
               key={day.date.getTime()}
               day={day}
               selected={sameDay(day.date, selectedDay.date)}
               isToday={sameDay(day.date, today)}
               onSelect={() => setSelected(day.date)}
+              you={yours?.[i]}
             />
           ))}
         </div>
       </div>
 
-      <DayDetail day={selectedDay} today={today} location={location} />
+      <DayDetail day={selectedDay} today={today} location={location} chart={chart} you={yours?.[selectedIndex]} />
 
       <div className="text-xs text-foreground/45 space-y-1.5 leading-relaxed">
         <p>
@@ -482,6 +647,18 @@ export default function AlmanacView() {
             : 'taken as 6 am until you share a location (under Planetary hours); dates can differ by a day from those published for India.'}{' '}
           Regional calendars (and the purnimanta months of North India) name some months differently.
         </p>
+        {chart && (
+          <p>
+            Your days are read from the birth chart saved on the Sidereal tab. A day is good for you to begin when,
+            at sunrise, the Moon’s nakshatra is a favourable tara counted from your birth star (Sampat, Kshema,
+            Sadhana, Mitra or Parama Mitra) and its sign is strong by Chandra Bala (the 1st, 3rd, 6th, 7th, 10th or
+            11th from your birth Moon); poor when the tara is Vipat, Pratyari or Naidhana, or the Moon is 8th from
+            yours. Your birth-star days come each month; your Vedic birthday is the one in the solar month of your
+            birth (if the Moon reaches your birth star twice that month, traditions differ on which to keep). The
+            gochara marks each graha’s sign counted from your birth Moon as favourable or not, after the
+            Phaladeepika, without the refinement of vedha (obstruction).
+          </p>
+        )}
         <p>
           The Panchang gives the five limbs of the day as they stand at sunrise: the weekday (vara) and its graha;
           the tithi; the Moon’s nakshatra, one of twenty-seven mansions of 13°20′ in the sidereal zodiac, each with
