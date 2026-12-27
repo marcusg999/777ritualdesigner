@@ -29,12 +29,21 @@ interface Built {
   dispose: () => void;
 }
 
-function build(T: typeof THREE, canvasHolder: HTMLDivElement, reducedMotion: boolean, OrbitControls: typeof import('three/examples/jsm/controls/OrbitControls.js').OrbitControls): Built | null {
+interface BuildOptions {
+  reducedMotion: boolean;
+  OrbitControls: typeof import('three/examples/jsm/controls/OrbitControls.js').OrbitControls;
+  /** The browser took the 3D context away (a GPU reset, or too many contexts). */
+  onLost: () => void;
+  /** …and gave it back. */
+  onRestored: () => void;
+}
+
+function build(T: typeof THREE, canvasHolder: HTMLDivElement, { reducedMotion, OrbitControls, onLost, onRestored }: BuildOptions): Built | null {
   let renderer: THREE.WebGLRenderer;
   try {
     renderer = new T.WebGLRenderer({ antialias: true, alpha: true });
   } catch {
-    return null;
+    return null; // WebGL is off, unsupported, or blocked for this site
   }
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.domElement.setAttribute('aria-hidden', 'true');
@@ -245,7 +254,7 @@ function build(T: typeof THREE, canvasHolder: HTMLDivElement, reducedMotion: boo
   let frame = 0;
   let visible = false;
   const schedule = () => {
-    if (!frame && visible && !document.hidden) frame = requestAnimationFrame(loop);
+    if (!frame && !lost && visible && !document.hidden) frame = requestAnimationFrame(loop);
   };
   function loop() {
     frame = 0;
@@ -263,6 +272,25 @@ function build(T: typeof THREE, canvasHolder: HTMLDivElement, reducedMotion: boo
   const onVisibility = () => schedule();
   document.addEventListener('visibilitychange', onVisibility);
   controls.addEventListener('change', schedule);
+
+  // If the browser takes the context away, stop drawing and say so; three.js
+  // rebuilds its state if the context comes back.
+  let lost = false;
+  const onContextLost = (e: Event) => {
+    e.preventDefault(); // ask for it back
+    lost = true;
+    cancelAnimationFrame(frame);
+    frame = 0;
+    onLost();
+  };
+  const onContextRestored = () => {
+    lost = false;
+    render();
+    schedule();
+    onRestored();
+  };
+  renderer.domElement.addEventListener('webglcontextlost', onContextLost);
+  renderer.domElement.addEventListener('webglcontextrestored', onContextRestored);
   const ro = new ResizeObserver(resize);
   ro.observe(canvasHolder);
   resize();
@@ -277,7 +305,12 @@ function build(T: typeof THREE, canvasHolder: HTMLDivElement, reducedMotion: boo
       controls.dispose();
       for (const t of labelTextures.values()) t.dispose();
       for (const d of disposables) d.dispose();
+      renderer.domElement.removeEventListener('webglcontextlost', onContextLost);
+      renderer.domElement.removeEventListener('webglcontextrestored', onContextRestored);
       renderer.dispose();
+      // Hand the context back now rather than at garbage collection: browsers
+      // allow only a few at once, and drop the oldest when there are too many.
+      renderer.forceContextLoss();
       renderer.domElement.remove();
     },
   };
@@ -292,7 +325,8 @@ export default function Heavens3D({ positions, caption }: { positions: SkyPositi
   const holder = useRef<HTMLDivElement>(null);
   const built = useRef<Built | null>(null);
   const latest = useRef(positions);
-  const [state, setState] = useState<'loading' | 'ready' | 'none'>('loading');
+  // none: WebGL couldn't start at all; lost: it started, then the browser took it away.
+  const [state, setState] = useState<'loading' | 'ready' | 'none' | 'lost'>('loading');
 
   useEffect(() => {
     latest.current = positions;
@@ -304,7 +338,12 @@ export default function Heavens3D({ positions, caption }: { positions: SkyPositi
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     Promise.all([import('three'), import('three/examples/jsm/controls/OrbitControls.js')]).then(([T, { OrbitControls }]) => {
       if (disposed || !holder.current) return;
-      const b = build(T, holder.current, reducedMotion, OrbitControls);
+      const b = build(T, holder.current, {
+        reducedMotion,
+        OrbitControls,
+        onLost: () => setState('lost'),
+        onRestored: () => setState('ready'),
+      });
       if (!b) {
         setState('none'); // no WebGL: the list below still says where everything stands
         return;
@@ -324,13 +363,22 @@ export default function Heavens3D({ positions, caption }: { positions: SkyPositi
     <figure className="space-y-3">
       <div
         ref={holder}
-        hidden={state === 'none'}
+        hidden={state === 'none' || state === 'lost'}
         className="relative w-full aspect-[4/3] sm:aspect-[16/9] rounded-lg overflow-hidden cursor-grab active:cursor-grabbing"
         style={{ background: 'radial-gradient(ellipse at center, color-mix(in srgb, var(--amethyst) 14%, transparent), transparent 70%)' }}
       >
         {state === 'loading' && <div className="absolute inset-0 animate-pulse" aria-hidden="true" />}
       </div>
-      {state !== 'none' && <figcaption className="text-xs text-foreground/45">{caption}</figcaption>}
+      {state === 'none' || state === 'lost' ? (
+        <figcaption className="text-xs text-foreground/55 italic">
+          {state === 'none'
+            ? 'The turning wheel needs 3D graphics (WebGL), which this browser has turned off or blocked for this site. Restarting the browser, or turning on hardware acceleration in its settings, usually brings it back.'
+            : 'The browser paused 3D graphics for this page. Reloading the page usually brings the wheel back.'}{' '}
+          Where each planet stands is listed below.
+        </figcaption>
+      ) : (
+        <figcaption className="text-xs text-foreground/45">{caption}</figcaption>
+      )}
       <ol className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-x-4 gap-y-1.5 list-none" aria-label="Where the planets stand">
         {positions.map((p) => (
           <li key={p.planet} className="text-sm text-foreground/80 flex items-baseline gap-1.5">
