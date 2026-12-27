@@ -1,11 +1,13 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { SiderealTime } from 'astronomy-engine';
 import type * as THREE from 'three';
 import { SIGNS, type Planet } from '@/lib/timing';
 import type { SkyPosition } from '@/lib/cycles';
 import { ASTRO_GLYPH } from '@/lib/tarot';
 import { glowTexture, labelTexture, moonTexture } from './textures';
+import { earthTexture, OBLIQUITY } from './earth';
 
 // The zodiac band, and each planet on its own Chaldean sphere inside it.
 const BAND_IN = 5.25;
@@ -25,7 +27,8 @@ const at = (lon: number, r: number, y = 0): [number, number, number] => {
 };
 
 interface Built {
-  setPositions: (p: SkyPosition[]) => void;
+  /** Place the planets, and turn the Earth to the given sidereal time (degrees). */
+  setPositions: (p: SkyPosition[], sidereal: number) => void;
   dispose: () => void;
 }
 
@@ -124,9 +127,24 @@ function build(T: typeof THREE, canvasHolder: HTMLDivElement, { reducedMotion, O
     for (const r of Object.values(ORBIT)) circle(r, 0.12);
   }
 
-  // Earth at the centre.
-  const earth = new T.Mesh(keep(new T.SphereGeometry(0.34, 48, 32)), keep(new T.MeshStandardMaterial({ color: 0x3f6fb5, roughness: 0.8 })));
-  scene.add(earth);
+  // Earth at the centre. Its axis leans 23.4° from the ecliptic's pole toward
+  // 0° Cancer (the north pole faces the Sun at the June solstice), and it is
+  // turned so that Greenwich faces the right ascension of the sidereal time:
+  // the side toward the Sun is in daylight.
+  const axis = new T.Group();
+  axis.rotation.x = -(OBLIQUITY * Math.PI) / 180;
+  scene.add(axis);
+  const earth = new T.Mesh(
+    keep(new T.SphereGeometry(0.46, 96, 64)),
+    keep(new T.MeshStandardMaterial({ map: keep(earthTexture(T)), roughness: 0.78, metalness: 0 }))
+  );
+  axis.add(earth);
+  // A thin blue rim of atmosphere.
+  const air = new T.Mesh(
+    keep(new T.SphereGeometry(0.5, 64, 32)),
+    keep(new T.MeshBasicMaterial({ color: 0x7fb2ff, transparent: true, opacity: 0.14, side: T.BackSide, depthWrite: false }))
+  );
+  axis.add(air);
   scene.add(new T.AmbientLight(0xb8c4e0, 0.35));
   const sunlight = new T.PointLight(0xfff1d6, 60, 0, 1.6);
   scene.add(sunlight);
@@ -170,7 +188,8 @@ function build(T: typeof THREE, canvasHolder: HTMLDivElement, { reducedMotion, O
     return labelTextures.get(key)!;
   };
 
-  const setPositions = (positions: SkyPosition[]) => {
+  const setPositions = (positions: SkyPosition[], sidereal: number) => {
+    earth.rotation.y = (sidereal * Math.PI) / 180;
     for (const p of positions) {
       const b = bodies.get(p.planet)!;
       const [x, y, z] = at(p.lon, ORBIT[p.planet]);
@@ -321,17 +340,19 @@ function build(T: typeof THREE, canvasHolder: HTMLDivElement, { reducedMotion, O
  * Moon and planets each at its true ecliptic longitude on its Chaldean sphere.
  * Drag to turn it. The list beside it says the same in words.
  */
-export default function Heavens3D({ positions, caption }: { positions: SkyPosition[]; caption: string }) {
+export default function Heavens3D({ positions, at, caption }: { positions: SkyPosition[]; at: Date; caption: string }) {
   const holder = useRef<HTMLDivElement>(null);
   const built = useRef<Built | null>(null);
-  const latest = useRef(positions);
+  // Greenwich apparent sidereal time, in degrees: how far the Earth has turned.
+  const sidereal = SiderealTime(at) * 15;
+  const latest = useRef({ positions, sidereal });
   // none: WebGL couldn't start at all; lost: it started, then the browser took it away.
   const [state, setState] = useState<'loading' | 'ready' | 'none' | 'lost'>('loading');
 
   useEffect(() => {
-    latest.current = positions;
-    built.current?.setPositions(positions);
-  }, [positions]);
+    latest.current = { positions, sidereal };
+    built.current?.setPositions(positions, sidereal);
+  }, [positions, sidereal]);
 
   useEffect(() => {
     let disposed = false;
@@ -349,7 +370,7 @@ export default function Heavens3D({ positions, caption }: { positions: SkyPositi
         return;
       }
       built.current = b;
-      b.setPositions(latest.current);
+      b.setPositions(latest.current.positions, latest.current.sidereal);
       setState('ready');
     });
     return () => {
