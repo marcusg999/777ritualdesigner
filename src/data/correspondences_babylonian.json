@@ -1,0 +1,499 @@
+[
+  {
+    "entityId": "marduk",
+    "colors": [
+      "blue",
+      "purple"
+    ],
+    "stones": [
+      "Sapphire",
+      "Amethyst"
+    ],
+    "herbs": [
+      "Sage",
+      "Hyssop"
+    ],
+    "metals": [
+      "Tin"
+    ],
+    "scents": [
+      "Cedar",
+      "Saffron"
+    ],
+    "timing": "Thursday, the day of Jupiter",
+    "element": "Air",
+    "sphere": "Jupiter",
+    "planet": "Jupiter",
+    "day": "Thursday",
+    "tools": [
+      "The marru spade",
+      "The mušḫuššu serpent-dragon",
+      "The Tablet of Destinies"
+    ],
+    "animals": [
+      "Mušḫuššu (serpent-dragon)"
+    ],
+    "sacredPlaces": [
+      "Esagila, his temple in Babylon",
+      "Etemenanki, the ziggurat of Babylon"
+    ],
+    "offerings": [
+      "The daily meals set before his statue: bread, dates, beer and meat"
+    ],
+    "festival": "Akitu, the New Year festival, 1–12 Nisannu",
+    "lore": [
+      "In the Enuma Elish he defeats Tiamat and her champion Kingu, and makes heaven and earth from her body.",
+      "The gods proclaim his fifty names at the close of the epic.",
+      "At Akitu the king took his hands in Esagila, and his statue went in procession to the Akitu house."
+    ],
+    "traditionNote": "Symbols, temples, myths and numbers are attested in Akkadian and Sumerian sources, and Babylonian astronomy itself names this planet for this god. Colors, metals, stones, herbs and the weekday are later Western planetary associations."
+  },
+  {
+    "entityId": "nabu",
+    "colors": [
+      "orange",
+      "yellow"
+    ],
+    "stones": [
+      "Agate",
+      "Opal"
+    ],
+    "herbs": [
+      "Lavender",
+      "Fennel"
+    ],
+    "metals": [
+      "Quicksilver (as an amalgam)"
+    ],
+    "scents": [
+      "Storax",
+      "Mastic"
+    ],
+    "timing": "Wednesday, the day of Mercury",
+    "element": "Air",
+    "sphere": "Mercury",
+    "planet": "Mercury",
+    "day": "Wednesday",
+    "tools": [
+      "The stylus (wedge) on a stand",
+      "The clay tablet"
+    ],
+    "sacredPlaces": [
+      "Ezida, his temple at Borsippa"
+    ],
+    "festival": "Akitu — he sailed from Borsippa to Babylon to fix the fates of the year",
+    "lore": [
+      "Son of Marduk and husband of Tashmetum.",
+      "He writes the destinies decreed at the New Year on the Tablet of Destinies."
+    ],
+    "traditionNote": "Symbols, temples, myths and numbers are attested in Akkadian and Sumerian sources, and Babylonian astronomy itself names this planet for this god. Colors, metals, stones, herbs and the weekday are later Western planetary associations."
+  },
+  {
+    "entityId": "shamash",
+    "colors": [
+      "gold",
+      "yellow"
+    ],
+    "stones": [
+      "Topaz",
+      "Citrine (modern)"
+    ],
+    "herbs": [
+      "Bay laurel",
+      "St John's wort"
+    ],
+    "metals": [
+      "Gold"
+    ],
+    "scents": [
+      "Frankincense"
+    ],
+    "timing": "Sunday, the day of the Sun",
+    "element": "Fire",
+    "sphere": "Sun",
+    "planet": "Sun",
+    "day": "Sunday",
+    "sacredNumbers": [
+      20
+    ],
+    "numerology": 20,
+    "tools": [
+      "The sun disk with four points and wavy rays",
+      "The saw (šaššāru)",
+      "The rod and ring"
+    ],
+    "sacredPlaces": [
+      "Ebabbar, his temple at Sippar",
+      "Ebabbar at Larsa"
+    ],
+    "lore": [
+      "His number is 20.",
+      "Husband of Aya; with Adad, lord of divination.",
+      "The Code of Hammurabi stele shows the king standing before him."
+    ],
+    "traditionNote": "Symbols, temples, myths and numbers are attested in Akkadian and Sumerian sources, and Babylonian astronomy itself names this planet for this god. Colors, metals, stones, herbs and the weekday are later Western planetary associations."
+  },
+  {
+    "entityId": "sin",
+    "colors": [
+      "silver",
+      "white"
+    ],
+    "stones": [
+      "Moonstone",
+      "Pearl"
+    ],
+    "herbs": [
+      "Mugwort",
+      "Willow"
+    ],
+    "metals": [
+      "Silver"
+    ],
+    "scents": [
+      "Jasmine",
+      "Camphor"
+    ],
+    "timing": "Monday, the day of the Moon — and the first evening crescent, which began each month",
+    "element": "Water",
+    "sphere": "Moon",
+    "planet": "Moon",
+    "day": "Monday",
+    "sacredNumbers": [
+      30
+    ],
+    "numerology": 30,
+    "tools": [
+      "The crescent moon",
+      "The crescent on a pole"
+    ],
+    "animals": [
+      "Bull (his horned crescent)"
+    ],
+    "sacredPlaces": [
+      "Ekishnugal, his temple at Ur",
+      "Harran"
+    ],
+    "lore": [
+      "His number is 30, the days of the month.",
+      "Husband of Ningal; father of Shamash and Ishtar.",
+      "Nabonidus, the last king of Babylon, restored his temple at Harran."
+    ],
+    "traditionNote": "Symbols, temples, myths and numbers are attested in Akkadian and Sumerian sources, and Babylonian astronomy itself names this planet for this god. Colors, metals, stones, herbs and the weekday are later Western planetary associations."
+  },
+  {
+    "entityId": "nergal",
+    "colors": [
+      "red",
+      "scarlet"
+    ],
+    "stones": [
+      "Garnet",
+      "Bloodstone"
+    ],
+    "herbs": [
+      "Nettle",
+      "Basil"
+    ],
+    "metals": [
+      "Iron"
+    ],
+    "scents": [
+      "Dragon’s blood",
+      "Tobacco"
+    ],
+    "timing": "Tuesday, the day of Mars",
+    "element": "Fire",
+    "sphere": "Mars",
+    "planet": "Mars",
+    "day": "Tuesday",
+    "tools": [
+      "The lion-headed mace",
+      "The scimitar"
+    ],
+    "animals": [
+      "Lion"
+    ],
+    "sacredPlaces": [
+      "Emeslam, his temple at Kutha"
+    ],
+    "lore": [
+      "In the myth of Nergal and Ereshkigal he goes down to the underworld and becomes its king beside her.",
+      "As Erra he lays waste the land in the Epic of Erra."
+    ],
+    "traditionNote": "Symbols, temples, myths and numbers are attested in Akkadian and Sumerian sources, and Babylonian astronomy itself names this planet for this god. Colors, metals, stones, herbs and the weekday are later Western planetary associations."
+  },
+  {
+    "entityId": "ninurta",
+    "colors": [
+      "black",
+      "indigo"
+    ],
+    "stones": [
+      "Onyx",
+      "Jet"
+    ],
+    "herbs": [
+      "Cypress",
+      "Comfrey"
+    ],
+    "metals": [
+      "Lead"
+    ],
+    "scents": [
+      "Myrrh",
+      "Cypress"
+    ],
+    "timing": "Saturday, the day of Saturn",
+    "element": "Earth",
+    "sphere": "Saturn",
+    "planet": "Saturn",
+    "day": "Saturday",
+    "tools": [
+      "Šarur, his talking mace",
+      "The plough"
+    ],
+    "sacredPlaces": [
+      "Eshumesha, his temple at Nippur"
+    ],
+    "lore": [
+      "He defeats the Anzu bird, which had stolen the Tablet of Destinies.",
+      "In the Farmer’s Instructions he is the farmer’s god."
+    ],
+    "traditionNote": "Symbols, temples, myths and numbers are attested in Akkadian and Sumerian sources, and Babylonian astronomy itself names this planet for this god. Colors, metals, stones, herbs and the weekday are later Western planetary associations."
+  },
+  {
+    "entityId": "ea",
+    "colors": [],
+    "stones": [],
+    "herbs": [],
+    "metals": [],
+    "scents": [],
+    "timing": "Any day",
+    "element": "Water",
+    "sphere": "Chokmah",
+    "sacredNumbers": [
+      40
+    ],
+    "numerology": 40,
+    "tools": [
+      "The goat-fish (suḫurmašu)",
+      "The vase with flowing waters",
+      "The turtle"
+    ],
+    "sacredPlaces": [
+      "E-abzu, his temple at Eridu",
+      "The Apsu, the waters beneath the earth"
+    ],
+    "lore": [
+      "His number is 40.",
+      "He warned Atrahasis (Utnapishtim) to build a boat before the flood.",
+      "The father of Marduk, to whom he taught the incantations."
+    ],
+    "traditionNote": "Symbols, temples, myths and numbers are attested in Akkadian and Sumerian sources. No planet is this god's in Babylonian astronomy, so no planetary colors, metals or weekday are given; the sphere is the app's Tree-of-Life attribution."
+  },
+  {
+    "entityId": "anu",
+    "colors": [],
+    "stones": [],
+    "herbs": [],
+    "metals": [],
+    "scents": [],
+    "timing": "Any day",
+    "element": "Not traditionally assigned",
+    "sphere": "Kether",
+    "sacredNumbers": [
+      60
+    ],
+    "numerology": 60,
+    "tools": [
+      "The horned crown on a shrine"
+    ],
+    "sacredPlaces": [
+      "Uruk, and his White Temple and ziggurat there"
+    ],
+    "lore": [
+      "His number is 60, the highest.",
+      "The Way of Anu was the band of stars about the celestial equator."
+    ],
+    "traditionNote": "Symbols, temples, myths and numbers are attested in Akkadian and Sumerian sources. No planet is this god's in Babylonian astronomy, so no planetary colors, metals or weekday are given; the sphere is the app's Tree-of-Life attribution."
+  },
+  {
+    "entityId": "enlil",
+    "colors": [],
+    "stones": [],
+    "herbs": [],
+    "metals": [],
+    "scents": [],
+    "timing": "Any day",
+    "element": "Air",
+    "sphere": "Chesed",
+    "sacredNumbers": [
+      50
+    ],
+    "numerology": 50,
+    "tools": [
+      "The horned crown"
+    ],
+    "sacredPlaces": [
+      "Ekur, his temple at Nippur"
+    ],
+    "lore": [
+      "His number is 50; Marduk inherited his rank.",
+      "The Tablet of Destinies was his before Anzu stole it.",
+      "In Atrahasis he sends the flood to silence humankind."
+    ],
+    "traditionNote": "Symbols, temples, myths and numbers are attested in Akkadian and Sumerian sources. No planet is this god's in Babylonian astronomy, so no planetary colors, metals or weekday are given; the sphere is the app's Tree-of-Life attribution."
+  },
+  {
+    "entityId": "ereshkigal",
+    "colors": [],
+    "stones": [],
+    "herbs": [],
+    "metals": [],
+    "scents": [],
+    "timing": "Any day",
+    "element": "Not traditionally assigned",
+    "sphere": "Malkuth",
+    "tools": [
+      "The palace of Ganzir",
+      "The seven gates of the underworld"
+    ],
+    "sacredPlaces": [
+      "Irkalla, the land of no return"
+    ],
+    "lore": [
+      "In the Descent of Inanna her sister is stripped at seven gates and struck dead before her.",
+      "She weeps for the dead and for the unborn.",
+      "She takes Nergal as her husband and king."
+    ],
+    "traditionNote": "Symbols, temples, myths and numbers are attested in Akkadian and Sumerian sources. No planet is this god's in Babylonian astronomy, so no planetary colors, metals or weekday are given; the sphere is the app's Tree-of-Life attribution."
+  },
+  {
+    "entityId": "tiamat",
+    "colors": [],
+    "stones": [],
+    "herbs": [],
+    "metals": [],
+    "scents": [],
+    "timing": "Any day",
+    "element": "Water",
+    "sphere": "Binah",
+    "tools": [
+      "The salt sea",
+      "The eleven monsters she bore"
+    ],
+    "animals": [
+      "Serpents and dragons"
+    ],
+    "sacredPlaces": [
+      "The salt waters, mingled with Apsu’s sweet waters at the beginning"
+    ],
+    "lore": [
+      "In the Enuma Elish she and Apsu mingle their waters and the first gods are born.",
+      "She raises Kingu and eleven monsters to avenge Apsu.",
+      "Marduk splits her in two like a dried fish: half becomes the sky, half the earth."
+    ],
+    "traditionNote": "Symbols, temples, myths and numbers are attested in Akkadian and Sumerian sources. No planet is this god's in Babylonian astronomy, so no planetary colors, metals or weekday are given; the sphere is the app's Tree-of-Life attribution."
+  },
+  {
+    "entityId": "adad",
+    "colors": [],
+    "stones": [],
+    "herbs": [],
+    "metals": [],
+    "scents": [],
+    "timing": "Any day",
+    "element": "Not traditionally assigned",
+    "sphere": "Jupiter",
+    "tools": [
+      "The lightning fork",
+      "The bull"
+    ],
+    "animals": [
+      "Bull"
+    ],
+    "sacredPlaces": [
+      "Karkara",
+      "His temple with Anu at Assur"
+    ],
+    "lore": [
+      "He stands on a bull holding forked lightning.",
+      "With Shamash he answers the diviner."
+    ],
+    "traditionNote": "Symbols, temples, myths and numbers are attested in Akkadian and Sumerian sources. No planet is this god's in Babylonian astronomy, so no planetary colors, metals or weekday are given; the sphere is the app's Tree-of-Life attribution."
+  },
+  {
+    "entityId": "gula",
+    "colors": [],
+    "stones": [],
+    "herbs": [],
+    "metals": [],
+    "scents": [],
+    "timing": "Any day",
+    "element": "Not traditionally assigned",
+    "sphere": "Sun",
+    "tools": [
+      "The dog",
+      "The star of Gula"
+    ],
+    "animals": [
+      "Dog"
+    ],
+    "sacredPlaces": [
+      "Egalmah, her temple at Isin"
+    ],
+    "lore": [
+      "Hymns call her the great physician who knows the cure.",
+      "More than thirty dogs were buried in her precinct at Isin."
+    ],
+    "traditionNote": "Symbols, temples, myths and numbers are attested in Akkadian and Sumerian sources. No planet is this god's in Babylonian astronomy, so no planetary colors, metals or weekday are given; the sphere is the app's Tree-of-Life attribution."
+  },
+  {
+    "entityId": "tammuz",
+    "colors": [],
+    "stones": [],
+    "herbs": [],
+    "metals": [],
+    "scents": [],
+    "timing": "The month of Du’uzu (June–July), when he was mourned",
+    "element": "Not traditionally assigned",
+    "sphere": "Sun",
+    "tools": [
+      "The shepherd’s crook",
+      "The reed pipe"
+    ],
+    "sacredPlaces": [
+      "Bad-tibira and Uruk"
+    ],
+    "lore": [
+      "In the Descent of Inanna he is given up to the underworld in her place.",
+      "He and his sister Geshtinanna each spend half the year below.",
+      "Women wept for Tammuz at the gate of the temple in Jerusalem (Ezekiel 8:14)."
+    ],
+    "traditionNote": "Symbols, temples, myths and numbers are attested in Akkadian and Sumerian sources. No planet is this god's in Babylonian astronomy, so no planetary colors, metals or weekday are given; the sphere is the app's Tree-of-Life attribution."
+  },
+  {
+    "entityId": "pazuzu",
+    "colors": [],
+    "stones": [],
+    "herbs": [],
+    "metals": [],
+    "scents": [],
+    "timing": "Any day",
+    "element": "Not traditionally assigned",
+    "sphere": "Saturn",
+    "tools": [
+      "His bronze head amulets",
+      "Four wings, a scorpion’s tail and a lion-dog’s face"
+    ],
+    "sacredPlaces": [
+      "Amulets of the Neo-Assyrian and Neo-Babylonian periods"
+    ],
+    "lore": [
+      "His amulets were hung in houses and on women in childbirth against Lamashtu.",
+      "One inscription has him say: “I am Pazuzu, son of Hanbu, king of the evil wind demons.”"
+    ],
+    "traditionNote": "Symbols, temples, myths and numbers are attested in Akkadian and Sumerian sources. No planet is this god's in Babylonian astronomy, so no planetary colors, metals or weekday are given; the sphere is the app's Tree-of-Life attribution."
+  }
+]

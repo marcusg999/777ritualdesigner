@@ -13,6 +13,7 @@ import worldCorrespondencesData from '@/data/correspondences_world.json';
 import hiphopCorrespondencesData from '@/data/correspondences_hiphop.json';
 import modernCorrespondencesData from '@/data/correspondences_modern.json';
 import animalCorrespondencesData from '@/data/correspondences_animals.json';
+import babylonianCorrespondencesData from '@/data/correspondences_babylonian.json';
 import { getOfferingsByEntityId } from './offerings';
 
 const correspondences: Correspondence[] = [
@@ -22,6 +23,7 @@ const correspondences: Correspondence[] = [
   ...(hiphopCorrespondencesData as Correspondence[]),
   ...(modernCorrespondencesData as Correspondence[]),
   ...(animalCorrespondencesData as Correspondence[]),
+  ...(babylonianCorrespondencesData as Correspondence[]),
 ];
 
 const IFA_TRADITION = 'Ifá/Yorùbá';

@@ -19,6 +19,7 @@ const traditions = [
   'Norse',
   'Celtic',
   'Sumerian',
+  'Babylonian',
   'Hindu',
   'Abrahamic',
   'Kabbalistic',

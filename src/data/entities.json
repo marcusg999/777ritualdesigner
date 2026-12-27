@@ -217,6 +217,7 @@
   },
   {
     "id": "inanna", "name": "Inanna", "tradition": "Sumerian", "type": "deity",
+    "aliases": ["Ishtar"],
     "description": "Sumerian goddess of love, war, justice, and political power. Her descent and return from the underworld is among humanity's oldest myths.",
     "tags": ["love", "war", "justice", "power", "underworld", "descent", "transformation", "sexuality"],
     "sphere": "Venus"
@@ -1327,5 +1328,120 @@
     "tags": ["animal", "insect", "community", "industry", "sweetness", "devotion", "abundance", "cooperation"],
     "sphere": "Sun",
     "reasonsToInvoke": ["Community and cooperation", "Diligent work", "Sweetness and abundance"]
+  },
+  {
+    "id": "marduk", "name": "Marduk", "tradition": "Babylonian", "type": "deity",
+    "description": "Patron god of Babylon, who slew the chaos-sea Tiamat, shaped heaven and earth from her body and was hailed king of the gods by fifty names in the Enuma Elish. Babylonian astronomers knew Jupiter as his star.",
+    "tags": ["kingship", "order", "victory", "justice", "creation", "sovereignty", "babylon", "jupiter"],
+    "sphere": "Jupiter",
+    "aliases": ["Bel", "Bēl"],
+    "reasonsToInvoke": ["Bringing order out of chaos", "Sovereignty and rightful rule", "Victory over overwhelming odds"]
+  },
+  {
+    "id": "nabu", "name": "Nabu", "tradition": "Babylonian", "type": "deity",
+    "description": "Scribe god of writing and wisdom, son of Marduk, who keeps the Tablet of Destinies and writes the fates of the year; Babylonian astronomers knew Mercury as his star.",
+    "tags": ["writing", "wisdom", "learning", "scribes", "knowledge", "fate", "mercury", "communication"],
+    "sphere": "Mercury",
+    "aliases": ["Nabû"],
+    "reasonsToInvoke": ["Study, writing and learning", "Eloquence", "Clarity about what is to come"]
+  },
+  {
+    "id": "shamash", "name": "Shamash", "tradition": "Babylonian", "type": "deity",
+    "description": "The Sun god, judge of heaven and earth, who sees all as he crosses the sky; on the stele of the Code of Hammurabi the king receives the laws from him.",
+    "tags": ["justice", "truth", "law", "sun", "oaths", "divination", "light", "clarity"],
+    "sphere": "Sun",
+    "aliases": ["Utu", "Šamaš"],
+    "reasonsToInvoke": ["Justice and fair judgment", "Truth brought to light", "Oaths and contracts"]
+  },
+  {
+    "id": "sin", "name": "Sin", "tradition": "Babylonian", "type": "deity",
+    "description": "The Moon god, whose crescent marked the start of every month and whose number is thirty, the days of the month; father of Shamash and Ishtar.",
+    "tags": ["moon", "time", "months", "wisdom", "cycles", "night", "fertility", "cattle"],
+    "sphere": "Moon",
+    "aliases": ["Nanna", "Suen"],
+    "reasonsToInvoke": ["Working with the lunar cycle", "Wisdom of the night", "Fertility of herds and land"]
+  },
+  {
+    "id": "nergal", "name": "Nergal", "tradition": "Babylonian", "type": "deity",
+    "description": "God of war, plague and the scorching sun of midsummer, who descended to the underworld and became Ereshkigal's husband and its king; Babylonian astronomers knew Mars as his star.",
+    "tags": ["war", "plague", "underworld", "destruction", "strength", "mars", "death", "fierceness"],
+    "sphere": "Mars",
+    "aliases": ["Erra"],
+    "reasonsToInvoke": ["Fierce protection", "Strength in conflict", "Facing death and destruction"]
+  },
+  {
+    "id": "ninurta", "name": "Ninurta", "tradition": "Babylonian", "type": "deity",
+    "description": "Warrior and farmer god of Nippur, who defeated the Anzu bird and won back the Tablet of Destinies; Babylonian astronomers knew Saturn as his star.",
+    "tags": ["warrior", "farming", "agriculture", "victory", "protection", "saturn", "endurance", "order"],
+    "sphere": "Saturn",
+    "reasonsToInvoke": ["Patient labour and its harvest", "Victory and protection", "Restoring what was stolen"]
+  },
+  {
+    "id": "ea", "name": "Ea", "tradition": "Babylonian", "type": "deity",
+    "description": "God of the sweet waters of the Apsu, wisdom and magic, who made humankind and warned Atrahasis of the flood; lord of incantations and the arts of civilization.",
+    "tags": ["wisdom", "magic", "water", "creation", "cunning", "healing", "incantation", "craft"],
+    "sphere": "Chokmah",
+    "aliases": ["Enki"],
+    "reasonsToInvoke": ["Wisdom and cunning counsel", "Magic and incantation", "Cleansing and healing waters"]
+  },
+  {
+    "id": "anu", "name": "Anu", "tradition": "Babylonian", "type": "deity",
+    "description": "The sky father, highest of the gods and source of kingship, whose number sixty is the highest; the stars of the celestial equator were the Way of Anu.",
+    "tags": ["sky", "heaven", "kingship", "authority", "origin", "stars", "father", "transcendence"],
+    "sphere": "Kether",
+    "aliases": ["An"],
+    "reasonsToInvoke": ["Authority from the highest source", "Connection to the heavens", "Beginnings"]
+  },
+  {
+    "id": "enlil", "name": "Enlil", "tradition": "Babylonian", "type": "deity",
+    "description": "Lord of the wind and air, who decreed the fates and kingship from his temple at Nippur and sent the flood against noisy humankind.",
+    "tags": ["air", "wind", "authority", "decree", "kingship", "storm", "order", "fate"],
+    "sphere": "Chesed",
+    "reasonsToInvoke": ["Authority and decree", "Clearing the air", "Establishing order"]
+  },
+  {
+    "id": "ereshkigal", "name": "Ereshkigal", "tradition": "Babylonian", "type": "deity",
+    "description": "Queen of the great below, the land of no return, who judged her sister Inanna when she descended and took Nergal as her husband.",
+    "tags": ["underworld", "death", "judgment", "grief", "shadow", "queen", "descent", "sovereignty"],
+    "sphere": "Malkuth",
+    "reasonsToInvoke": ["Grief and mourning", "Shadow work and descent", "Honouring the dead"]
+  },
+  {
+    "id": "tiamat", "name": "Tiamat", "tradition": "Babylonian", "type": "deity",
+    "description": "The primordial salt sea and mother of all, who bore the first gods with Apsu and eleven monsters to avenge him, until Marduk split her body to make heaven and earth.",
+    "tags": ["chaos", "primordial", "sea", "creation", "mother", "dragon", "transformation", "power"],
+    "sphere": "Binah",
+    "reasonsToInvoke": ["Working with primal chaos", "Creation out of dissolution", "The power of the deep"]
+  },
+  {
+    "id": "adad", "name": "Adad", "tradition": "Babylonian", "type": "deity",
+    "description": "The storm god of thunder, lightning and the rains that bring the harvest or the flood; with Shamash, lord of divination.",
+    "tags": ["storm", "thunder", "rain", "weather", "fertility", "power", "divination", "lightning"],
+    "sphere": "Jupiter",
+    "aliases": ["Ishkur", "Hadad"],
+    "reasonsToInvoke": ["Rain and fertility", "Storm power", "Divination"]
+  },
+  {
+    "id": "gula", "name": "Gula", "tradition": "Babylonian", "type": "deity",
+    "description": "Physician of the gods and goddess of healing, whose emblem is the dog; dogs were buried by the hundred at her temple in Isin.",
+    "tags": ["healing", "medicine", "health", "protection", "dogs", "care", "physician", "restoration"],
+    "sphere": "Sun",
+    "aliases": ["Ninisina", "Nintinugga"],
+    "reasonsToInvoke": ["Healing and recovery", "Care of the sick", "Protection of the body"]
+  },
+  {
+    "id": "tammuz", "name": "Tammuz", "tradition": "Babylonian", "type": "deity",
+    "description": "The shepherd, husband of Inanna, taken to the underworld in her place and mourned each summer; he returns for half the year as his sister Geshtinanna takes his place.",
+    "tags": ["death", "rebirth", "mourning", "shepherd", "love", "seasons", "sacrifice", "return"],
+    "sphere": "Sun",
+    "aliases": ["Dumuzi", "Dumuzid"],
+    "reasonsToInvoke": ["Grief and return", "The turning of the seasons", "Love that crosses death"]
+  },
+  {
+    "id": "pazuzu", "name": "Pazuzu", "tradition": "Babylonian", "type": "demon",
+    "description": "King of the wind demons, son of Hanbu, whose fearsome image on bronze amulets drove off the demoness Lamashtu from mothers and newborns.",
+    "tags": ["protection", "wind", "demon", "banishing", "childbirth", "apotropaic", "fierceness"],
+    "sphere": "Saturn",
+    "reasonsToInvoke": ["Fierce protection", "Banishing harm", "Protection in childbirth"]
   }
 ]

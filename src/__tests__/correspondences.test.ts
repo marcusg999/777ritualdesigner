@@ -275,3 +275,32 @@ describe('planetary timing', () => {
     }
   });
 });
+
+describe('the Babylonian pantheon', () => {
+  it('reads the gods of the planets from Babylonian astronomy', () => {
+    const planets: Array<[string, string]> = [
+      ['Marduk', 'Jupiter'], ['Nabu', 'Mercury'], ['Nergal', 'Mars'], ['Ninurta', 'Saturn'],
+      ['Shamash', 'Sun'], ['Sin', 'Moon'],
+    ];
+    for (const [name, planet] of planets) {
+      const { result } = search(name);
+      expect(result.correspondences.entityId).toBe(name.toLowerCase());
+      expect(result.correspondences.planet).toBe(planet);
+    }
+  });
+
+  it('finds the gods by their other names, and Ishtar as Inanna', () => {
+    const cases: Array<[string, string]> = [
+      ['Ishtar', 'inanna'], ['Enki', 'ea'], ['Utu', 'shamash'], ['Nanna', 'sin'], ['Dumuzi', 'tammuz'], ['Bel', 'marduk'],
+    ];
+    for (const [query, id] of cases) expect(search(query).match.entities[0]?.id).toBe(id);
+  });
+
+  it('gives no planetary colors to gods without a planet', () => {
+    const { result } = search('Tiamat');
+    expect(result.correspondences.entityId).toBe('tiamat');
+    expect(result.correspondences.planet).toBeUndefined();
+    expect(result.correspondences.colors).toEqual([]);
+    expect(result.ritualOutline.map((s) => s.action).join(' ')).toContain('white candle');
+  });
+});
