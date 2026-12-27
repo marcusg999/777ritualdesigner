@@ -351,7 +351,13 @@ export default function AlmanacView() {
           Traditional astrologers count the seven classical planets only, so their void periods can start earlier.
         </p>
         <p>
-          Greek holy days follow the Athenian lunar month, counted from the noumenia (the day after the new moon).
+          Greek holy days follow the Athenian lunar month, counted from the noumenia (the day after the new moon). The
+          Athenian year begins at the first noumenia after the summer solstice, so the Panathenaia, the Eleusinian
+          Mysteries and the Anthesteria move with the moon; the Babylonian Akitu begins at the first crescent after
+          the spring equinox. Easter is reckoned by the Gregorian computus and Pascha by the Julian, and Lent,
+          Pentecost and Maslenitsa hang on them. The Icelandic months begin on their weekdays. Roman festivals keep
+          their dates in our calendar; Kupala Night keeps the old Julian date. Festivals of several days are listed
+          on the day they begin.
         </p>
         <p>
           Hindu festivals follow the lunisolar Panchang: each is kept on the day its tithi (lunar day) is in force at

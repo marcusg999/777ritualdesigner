@@ -44,6 +44,7 @@ import ifaData from '@/data/correspondences_ifa_yoruba.json';
 import worldData from '@/data/correspondences_world.json';
 import hiphopData from '@/data/correspondences_hiphop.json';
 import entitiesData from '@/data/entities.json';
+import { holidaysIn } from './holidays';
 
 export { moonIngresses, moonSign, voidOfCourse, type VoidOfCourse };
 
@@ -334,6 +335,16 @@ export function monthAlmanac(year: number, month: number, place?: Place | null):
 
   for (const f of hinduFestivals(first, next, place)) {
     push(f.date, { kind: 'holy-day', title: f.name, detail: f.detail, time: f.start, end: f.end, query: f.deity });
+  }
+
+  for (const { date, end, holiday } of holidaysIn(year, month)) {
+    const through = end ? `, through ${end.toLocaleDateString('en-GB', { day: 'numeric', month: 'long' })}` : '';
+    push(date, {
+      kind: 'holy-day',
+      title: holiday.name,
+      detail: `${holiday.tradition} · ${holiday.detail}${through}`,
+      query: holiday.query,
+    });
   }
 
   for (const e of eclipses(addDays(first, -1), next)) {
