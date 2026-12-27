@@ -153,10 +153,11 @@ function DayDetail({ day, today, location }: { day: AlmanacDay; today: Date; loc
   const orishas = ORISHA_WEEKDAYS.filter((o) => o.day === weekday);
   const now = new Date();
   const noon = new Date(day.date.getFullYear(), day.date.getMonth(), day.date.getDate(), 12);
-  const sky = useMemo(
-    () => skyPositions(new Date(day.date.getFullYear(), day.date.getMonth(), day.date.getDate(), 21)),
+  const evening = useMemo(
+    () => new Date(day.date.getFullYear(), day.date.getMonth(), day.date.getDate(), 21),
     [day.date]
   );
+  const sky = useMemo(() => skyPositions(evening), [evening]);
 
   return (
     <div className="card space-y-5">
@@ -171,7 +172,8 @@ function DayDetail({ day, today, location }: { day: AlmanacDay; today: Date; loc
         <p className="section-label">The heavens at 9 pm</p>
         <Heavens3D
           positions={sky}
-          caption="The twelve signs around the Earth, and each planet on its sphere in the old order — Moon, Mercury, Venus, Sun, Mars, Jupiter, Saturn — at its true place in the zodiac. Drag to turn the heavens."
+          at={evening}
+          caption="The twelve signs around the Earth — turned and tilted as it is that evening, its sunlit side toward the Sun — and each planet on its sphere in the old order — Moon, Mercury, Venus, Sun, Mars, Jupiter, Saturn — at its true place in the zodiac. Drag to turn the heavens."
         />
       </div>
 
