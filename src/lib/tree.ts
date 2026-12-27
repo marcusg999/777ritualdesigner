@@ -255,7 +255,7 @@ export const PATHS: Path[] = [
     about: 'The mind lights the Foundation. It is the Sun’s path of clarity, joy and the conscious mind, the head facing the light.' },
   { number: 31, letter: 'Shin', glyph: 'ש', meaning: 'Tooth', value: 300, kind: 'mother', attribution: 'Fire', tarot: 'XX · Judgement', from: 'hod', to: 'malkuth', kingScale: 'Glowing orange scarlet', fill: '#e2482a',
     about: 'Fire rises out of the earth into the mind. It is Judgement’s path of awakening and resurrection. Shin, the fire of spirit, written into YHVH makes Yeheshuah.' },
-  { number: 32, letter: 'Tav', glyph: 'ת', meaning: 'Cross, mark', value: 400, kind: 'double', attribution: 'Saturn', tarot: 'XXI · The Universe', from: 'yesod', to: 'malkuth', kingScale: 'Indigo', fill: '#3d3a8c',
+  { number: 32, letter: 'Tav', glyph: 'ת', meaning: 'Cross, mark', value: 400, kind: 'double', attribution: 'Saturn', tarot: 'XXI · The World', from: 'yesod', to: 'malkuth', kingScale: 'Indigo', fill: '#3d3a8c',
     about: 'The first path to walk, from the physical world into the astral. It is the Universe’s path, where the whole Tree is complete in the dancer at its foot. Tav, the last letter, is the seal on creation.' },
 ];
 

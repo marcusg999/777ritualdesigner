@@ -1,0 +1,310 @@
+'use client';
+
+import { useEffect, useRef, useState } from 'react';
+import type * as THREE from 'three';
+import { SIGNS, type Planet } from '@/lib/timing';
+import type { SkyPosition } from '@/lib/cycles';
+import { ASTRO_GLYPH } from '@/lib/tarot';
+import { glowTexture, labelTexture, moonTexture } from './textures';
+
+// The zodiac band, and each planet on its own Chaldean sphere inside it.
+const BAND_IN = 5.25;
+const BAND_OUT = 6.25;
+const ORBIT: Record<Planet, number> = { Moon: 1.35, Mercury: 1.95, Venus: 2.5, Sun: 3.1, Mars: 3.7, Jupiter: 4.25, Saturn: 4.8 };
+const SIZE: Record<Planet, number> = { Moon: 0.13, Mercury: 0.1, Venus: 0.14, Sun: 0.3, Mars: 0.12, Jupiter: 0.22, Saturn: 0.19 };
+const COLOR: Record<Planet, number> = {
+  Moon: 0xd8d4c8, Mercury: 0xb8b0a4, Venus: 0xeadcae, Sun: 0xffd36b, Mars: 0xc8553a, Jupiter: 0xd9b38a, Saturn: 0xd8c38e,
+};
+// Fire, earth, air, water, in the signs' order from Aries.
+const ELEMENT_COLOR = [0xd0453a, 0x5d8a3c, 0xe0c25a, 0x3d6fc0];
+
+/** A longitude on the ecliptic plane (y is the ecliptic's north pole), counter-clockwise from 0° Aries. */
+const at = (lon: number, r: number, y = 0): [number, number, number] => {
+  const a = (lon * Math.PI) / 180;
+  return [r * Math.cos(a), y, -r * Math.sin(a)];
+};
+
+interface Built {
+  setPositions: (p: SkyPosition[]) => void;
+  dispose: () => void;
+}
+
+function build(T: typeof THREE, canvasHolder: HTMLDivElement, reducedMotion: boolean, OrbitControls: typeof import('three/examples/jsm/controls/OrbitControls.js').OrbitControls): Built | null {
+  let renderer: THREE.WebGLRenderer;
+  try {
+    renderer = new T.WebGLRenderer({ antialias: true, alpha: true });
+  } catch {
+    return null;
+  }
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.domElement.setAttribute('aria-hidden', 'true');
+  canvasHolder.appendChild(renderer.domElement);
+
+  const scene = new T.Scene();
+  const camera = new T.PerspectiveCamera(38, 1, 0.1, 200);
+  camera.position.set(0, 8.2, 10.5);
+  const controls = new OrbitControls(camera, renderer.domElement);
+  controls.enablePan = false;
+  controls.enableDamping = true;
+  controls.minDistance = 6;
+  controls.maxDistance = 22;
+  controls.autoRotate = !reducedMotion;
+  controls.autoRotateSpeed = 0.35;
+  // Keep the wheel from being flipped under the view.
+  controls.maxPolarAngle = Math.PI * 0.62;
+
+  const disposables: Array<{ dispose: () => void }> = [];
+  // Labels keep their size on screen as the camera steps back for a narrow frame.
+  const labels: Array<{ sprite: THREE.Sprite; w: number; h: number }> = [];
+  const sized = (sprite: THREE.Sprite, w: number, h: number) => {
+    labels.push({ sprite, w, h });
+    sprite.scale.set(w, h, 1);
+    return sprite;
+  };
+  const keep = <D extends { dispose: () => void }>(d: D) => (disposables.push(d), d);
+
+  // Stars
+  {
+    const n = 900;
+    const pos = new Float32Array(n * 3);
+    let s = 7;
+    const rand = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+    for (let i = 0; i < n; i++) {
+      const u = rand() * 2 - 1;
+      const t = rand() * Math.PI * 2;
+      const r = 60 + rand() * 30;
+      pos.set([r * Math.sqrt(1 - u * u) * Math.cos(t), r * u, r * Math.sqrt(1 - u * u) * Math.sin(t)], i * 3);
+    }
+    const geo = keep(new T.BufferGeometry());
+    geo.setAttribute('position', new T.BufferAttribute(pos, 3));
+    scene.add(new T.Points(geo, keep(new T.PointsMaterial({ color: 0xe8e2d0, size: 0.18, sizeAttenuation: true, transparent: true, opacity: 0.7 }))));
+  }
+
+  // The zodiac band, colored by element, with its sign glyphs.
+  for (let i = 0; i < 12; i++) {
+    const seg = new T.Mesh(
+      keep(new T.RingGeometry(BAND_IN, BAND_OUT, 24, 1, (i * Math.PI) / 6, Math.PI / 6)),
+      keep(new T.MeshBasicMaterial({ color: ELEMENT_COLOR[i % 4], transparent: true, opacity: i % 2 ? 0.2 : 0.3, side: T.DoubleSide, depthWrite: false }))
+    );
+    seg.rotation.x = -Math.PI / 2;
+    scene.add(seg);
+    const label = new T.Sprite(keep(new T.SpriteMaterial({ map: keep(labelTexture(T, ASTRO_GLYPH[SIGNS[i]], '#f0e2b6')), depthWrite: false })));
+    label.position.set(...at(i * 30 + 15, (BAND_IN + BAND_OUT) / 2, 0.05));
+    scene.add(sized(label, 1.3, 0.65));
+  }
+  // Sign boundaries, the band's edges and the planets' spheres.
+  {
+    const pts: number[] = [];
+    for (let i = 0; i < 12; i++) pts.push(...at(i * 30, BAND_IN), ...at(i * 30, BAND_OUT));
+    const geo = keep(new T.BufferGeometry());
+    geo.setAttribute('position', new T.Float32BufferAttribute(pts, 3));
+    scene.add(new T.LineSegments(geo, keep(new T.LineBasicMaterial({ color: 0xd4af37, transparent: true, opacity: 0.55 }))));
+    const circle = (r: number, opacity: number) => {
+      const c: number[] = [];
+      for (let a = 0; a <= 360; a += 2) c.push(...at(a, r));
+      const g = keep(new T.BufferGeometry());
+      g.setAttribute('position', new T.Float32BufferAttribute(c, 3));
+      scene.add(new T.Line(g, keep(new T.LineBasicMaterial({ color: 0xd4af37, transparent: true, opacity }))));
+    };
+    circle(BAND_IN, 0.6);
+    circle(BAND_OUT, 0.6);
+    for (const r of Object.values(ORBIT)) circle(r, 0.12);
+  }
+
+  // Earth at the centre.
+  const earth = new T.Mesh(keep(new T.SphereGeometry(0.34, 48, 32)), keep(new T.MeshStandardMaterial({ color: 0x3f6fb5, roughness: 0.8 })));
+  scene.add(earth);
+  scene.add(new T.AmbientLight(0xb8c4e0, 0.35));
+  const sunlight = new T.PointLight(0xfff1d6, 60, 0, 1.6);
+  scene.add(sunlight);
+
+  // The planets.
+  const moonTex = keep(moonTexture(T));
+  const bodies = new Map<Planet, { mesh: THREE.Mesh; label: THREE.Sprite; pointer: THREE.Line; retro: boolean | null }>();
+  for (const planet of Object.keys(ORBIT) as Planet[]) {
+    const material =
+      planet === 'Sun'
+        ? keep(new T.MeshBasicMaterial({ color: COLOR.Sun }))
+        : keep(new T.MeshStandardMaterial({ color: COLOR[planet], roughness: 0.9, map: planet === 'Moon' ? moonTex : null }));
+    const mesh = new T.Mesh(keep(new T.SphereGeometry(SIZE[planet], 40, 24)), material);
+    if (planet === 'Sun') {
+      const glow = new T.Sprite(keep(new T.SpriteMaterial({ map: keep(glowTexture(T, 'rgba(255,210,110,1)')), blending: T.AdditiveBlending, depthWrite: false })));
+      glow.scale.set(1.6, 1.6, 1);
+      mesh.add(glow);
+    }
+    if (planet === 'Saturn') {
+      const ring = new T.Mesh(keep(new T.RingGeometry(0.26, 0.38, 48)), keep(new T.MeshStandardMaterial({ color: 0xcdb987, side: T.DoubleSide, transparent: true, opacity: 0.8 })));
+      ring.rotation.x = -Math.PI / 2 + 0.47;
+      mesh.add(ring);
+    }
+    scene.add(mesh);
+    const label = sized(new T.Sprite(keep(new T.SpriteMaterial({ depthWrite: false }))), 1.1, 0.55);
+    scene.add(label);
+    // A faint line from the planet out to the band, where its sign is read.
+    const pg = keep(new T.BufferGeometry());
+    pg.setAttribute('position', new T.Float32BufferAttribute([0, 0, 0, 0, 0, 0], 3));
+    const pointer = new T.Line(pg, keep(new T.LineDashedMaterial({ color: COLOR[planet], dashSize: 0.12, gapSize: 0.1, transparent: true, opacity: 0.55 })));
+    scene.add(pointer);
+    bodies.set(planet, { mesh, label, pointer, retro: null });
+  }
+
+  const labelTextures = new Map<string, THREE.CanvasTexture>();
+  const labelFor = (planet: Planet, retro: boolean) => {
+    const key = `${planet}${retro}`;
+    if (!labelTextures.has(key)) {
+      labelTextures.set(key, labelTexture(T, `${ASTRO_GLYPH[planet]}${retro ? ' ℞' : ''}`, retro ? '#ff9a8a' : '#f6ead0'));
+    }
+    return labelTextures.get(key)!;
+  };
+
+  const setPositions = (positions: SkyPosition[]) => {
+    for (const p of positions) {
+      const b = bodies.get(p.planet)!;
+      const [x, y, z] = at(p.lon, ORBIT[p.planet]);
+      b.mesh.position.set(x, y, z);
+      b.label.position.set(x, SIZE[p.planet] + 0.32, z);
+      if (b.retro !== p.retrograde) {
+        (b.label.material as THREE.SpriteMaterial).map = labelFor(p.planet, p.retrograde);
+        (b.label.material as THREE.SpriteMaterial).needsUpdate = true;
+        b.retro = p.retrograde;
+      }
+      const attr = b.pointer.geometry.getAttribute('position') as THREE.BufferAttribute;
+      attr.setXYZ(0, x, y, z);
+      attr.setXYZ(1, ...at(p.lon, BAND_IN));
+      attr.needsUpdate = true;
+      b.pointer.computeLineDistances();
+      if (p.planet === 'Sun') sunlight.position.set(x, y, z);
+    }
+    render();
+  };
+
+  const resize = () => {
+    const w = canvasHolder.clientWidth;
+    const h = canvasHolder.clientHeight;
+    if (!w || !h) return;
+    renderer.setSize(w, h);
+    camera.aspect = w / h;
+    // Step back until the whole wheel fits the frame, whatever its shape.
+    const vfov = (camera.fov * Math.PI) / 180;
+    const hfov = 2 * Math.atan(Math.tan(vfov / 2) * camera.aspect);
+    const r = BAND_OUT + 0.45;
+    const fit = Math.max(r / Math.sin(hfov / 2), (r * 0.82) / Math.sin(vfov / 2));
+    camera.position.setLength(fit);
+    controls.maxDistance = fit * 1.6;
+    const k = Math.min(1.9, Math.max(1, fit / 13.5));
+    for (const l of labels) l.sprite.scale.set(l.w * k, l.h * k, 1);
+    camera.updateProjectionMatrix();
+    render();
+  };
+  const render = () => renderer.render(scene, camera);
+
+  // Animate only while on screen and the tab is visible.
+  let frame = 0;
+  let visible = false;
+  const loop = () => {
+    frame = 0;
+    controls.update();
+    render();
+    if (visible && !document.hidden) frame = requestAnimationFrame(loop);
+  };
+  const start = () => {
+    if (!frame && visible && !document.hidden) frame = requestAnimationFrame(loop);
+  };
+  const io = new IntersectionObserver(([e]) => {
+    visible = e.isIntersecting;
+    start();
+  });
+  io.observe(canvasHolder);
+  const onVisibility = () => start();
+  document.addEventListener('visibilitychange', onVisibility);
+  // Without auto-rotation, redraw only when the view is moved.
+  controls.addEventListener('change', () => start());
+  const ro = new ResizeObserver(resize);
+  ro.observe(canvasHolder);
+  resize();
+
+  return {
+    setPositions,
+    dispose: () => {
+      cancelAnimationFrame(frame);
+      io.disconnect();
+      ro.disconnect();
+      document.removeEventListener('visibilitychange', onVisibility);
+      controls.dispose();
+      for (const t of labelTextures.values()) t.dispose();
+      for (const d of disposables) d.dispose();
+      renderer.dispose();
+      renderer.domElement.remove();
+    },
+  };
+}
+
+/**
+ * The heavens at a moment: the twelve signs around the Earth, and the Sun,
+ * Moon and planets each at its true ecliptic longitude on its Chaldean sphere.
+ * Drag to turn it. The list beside it says the same in words.
+ */
+export default function Heavens3D({ positions, caption }: { positions: SkyPosition[]; caption: string }) {
+  const holder = useRef<HTMLDivElement>(null);
+  const built = useRef<Built | null>(null);
+  const latest = useRef(positions);
+  const [state, setState] = useState<'loading' | 'ready' | 'none'>('loading');
+
+  useEffect(() => {
+    latest.current = positions;
+    built.current?.setPositions(positions);
+  }, [positions]);
+
+  useEffect(() => {
+    let disposed = false;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    Promise.all([import('three'), import('three/examples/jsm/controls/OrbitControls.js')]).then(([T, { OrbitControls }]) => {
+      if (disposed || !holder.current) return;
+      const b = build(T, holder.current, reducedMotion, OrbitControls);
+      if (!b) {
+        setState('none'); // no WebGL: the list below still says where everything stands
+        return;
+      }
+      built.current = b;
+      b.setPositions(latest.current);
+      setState('ready');
+    });
+    return () => {
+      disposed = true;
+      built.current?.dispose();
+      built.current = null;
+    };
+  }, []);
+
+  return (
+    <figure className="space-y-3">
+      <div
+        ref={holder}
+        hidden={state === 'none'}
+        className="relative w-full aspect-[4/3] sm:aspect-[16/9] rounded-lg overflow-hidden cursor-grab active:cursor-grabbing"
+        style={{ background: 'radial-gradient(ellipse at center, color-mix(in srgb, var(--amethyst) 14%, transparent), transparent 70%)' }}
+      >
+        {state === 'loading' && <div className="absolute inset-0 animate-pulse" aria-hidden="true" />}
+      </div>
+      {state !== 'none' && <figcaption className="text-xs text-foreground/45">{caption}</figcaption>}
+      <ol className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-x-4 gap-y-1.5 list-none" aria-label="Where the planets stand">
+        {positions.map((p) => (
+          <li key={p.planet} className="text-sm text-foreground/80 flex items-baseline gap-1.5">
+            <span className="text-gold" aria-hidden="true" style={{ fontFamily: 'serif' }}>
+              {ASTRO_GLYPH[p.planet]}
+            </span>
+            <span>
+              {p.planet} <span className="text-foreground/55">{Math.floor(p.degree)}° {p.sign}</span>
+              {p.retrograde && (
+                <span style={{ color: 'var(--caution-title)' }} title="Retrograde">
+                  {' '}
+                  ℞
+                </span>
+              )}
+            </span>
+          </li>
+        ))}
+      </ol>
+    </figure>
+  );
+}

@@ -17,6 +17,9 @@ import type { Correspondence, Entity } from '@/lib/types';
 import ifaData from '@/data/correspondences_ifa_yoruba.json';
 import entitiesData from '@/data/entities.json';
 import { formatTime, LocationControls, MoonGlyph, timeOn, voidOnDay } from './Sky';
+import Moon3D from './three/Moon3D';
+import Heavens3D from './three/Heavens3D';
+import { skyPositions } from '@/lib/cycles';
 
 type Category = 'moon' | 'sky' | 'holy';
 
@@ -150,6 +153,10 @@ function DayDetail({ day, today, location }: { day: AlmanacDay; today: Date; loc
   const orishas = ORISHA_WEEKDAYS.filter((o) => o.day === weekday);
   const now = new Date();
   const noon = new Date(day.date.getFullYear(), day.date.getMonth(), day.date.getDate(), 12);
+  const sky = useMemo(
+    () => skyPositions(new Date(day.date.getFullYear(), day.date.getMonth(), day.date.getDate(), 21)),
+    [day.date]
+  );
 
   return (
     <div className="card space-y-5">
@@ -162,7 +169,7 @@ function DayDetail({ day, today, location }: { day: AlmanacDay; today: Date; loc
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div className="flex items-center gap-3">
-          <MoonGlyph angle={day.moon.angle} size={34} />
+          <Moon3D angle={day.moon.angle} size={64} fallback={<MoonGlyph angle={day.moon.angle} size={40} />} />
           <div>
             <p className="section-label">Moon</p>
             <p className="text-sm text-foreground/80">
@@ -224,6 +231,14 @@ function DayDetail({ day, today, location }: { day: AlmanacDay; today: Date; loc
           </div>
         </div>
       )}
+
+      <div className="space-y-2">
+        <p className="section-label">The heavens at 9 pm</p>
+        <Heavens3D
+          positions={sky}
+          caption="The twelve signs around the Earth, and each planet on its sphere in the old order — Moon, Mercury, Venus, Sun, Mars, Jupiter, Saturn — at its true place in the zodiac. Drag to turn the heavens."
+        />
+      </div>
 
       <div className="space-y-2">
         <p className="section-label">Planetary hours</p>

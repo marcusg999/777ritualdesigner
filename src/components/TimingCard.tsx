@@ -15,6 +15,7 @@ import {
 import { getLocationSnapshot, getServerLocation, subscribeLocation } from '@/lib/location';
 import { alignmentFor, alignmentNow, mostAlignedDate, type Alignment } from '@/lib/cycles';
 import { formatTime, HoursFor, LocationControls, MoonGlyph, timeOn, voidOnDay } from './Sky';
+import Moon3D from './three/Moon3D';
 
 interface TimingCardProps {
   correspondences: Correspondence;
@@ -187,7 +188,7 @@ export default function TimingCard({ correspondences: c }: TimingCardProps) {
 
       <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
         <div className="flex items-center gap-2.5">
-          <MoonGlyph angle={tonight.angle} size={30} />
+          <Moon3D angle={tonight.angle} size={48} fallback={<MoonGlyph angle={tonight.angle} size={30} />} />
           <div>
             <p className="section-label">Tonight</p>
             <p className="text-sm text-foreground/80">

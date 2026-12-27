@@ -4,6 +4,7 @@ import {
   alignmentFor,
   alignmentNow,
   chineseAlignment,
+  skyPositions,
   currentHour,
   cyclesNow,
   dignity,
@@ -199,5 +200,24 @@ describe('the Chinese calendar', () => {
     const days = qualifyingDays(plan, from, 180);
     expect(days.map((d) => d.suggestion.date.getTime())).toContain(best.date.getTime());
     for (const d of days) expect(net(alignmentFor(plan, d.suggestion.date)!)).toBeLessThanOrEqual(net(best.alignment));
+  });
+});
+
+describe('the heavens', () => {
+  it('places the seven planets in the order of the Chaldean spheres, at their true longitudes', () => {
+    const sky = skyPositions(new Date('2024-04-10T12:00:00Z'));
+    expect(sky.map((p) => p.planet)).toEqual(['Moon', 'Mercury', 'Venus', 'Sun', 'Mars', 'Jupiter', 'Saturn']);
+    const by = Object.fromEntries(sky.map((p) => [p.planet, p]));
+    // The Sun ~20° Aries; Mercury retrograde in Aries; Saturn in Pisces.
+    expect(by.Sun.sign).toBe('Aries');
+    expect(by.Sun.degree).toBeGreaterThan(19);
+    expect(by.Sun.degree).toBeLessThan(22);
+    expect([by.Mercury.sign, by.Mercury.retrograde]).toEqual(['Aries', true]);
+    expect(by.Saturn.sign).toBe('Pisces');
+    for (const p of sky) {
+      expect(p.lon).toBeGreaterThanOrEqual(0);
+      expect(p.lon).toBeLessThan(360);
+      expect(p.degree).toBeCloseTo(p.lon % 30, 6);
+    }
   });
 });

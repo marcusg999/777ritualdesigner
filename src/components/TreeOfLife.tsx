@@ -20,6 +20,10 @@ import {
 } from '@/lib/tree';
 import { SIGN_RULER } from '@/lib/cycles';
 import { ordinal } from '@/lib/timing';
+import { trumpOfPath } from '@/lib/tarot';
+import TarotCard from './TarotCard';
+
+type Labels = 'letters' | 'trumps';
 
 type Selection = { kind: 'sephirah'; id: SephirahId } | { kind: 'path'; number: number };
 
@@ -39,7 +43,15 @@ function activate(e: KeyboardEvent, go: () => void) {
 
 // ─── The diagram ────────────────────────────────────────────────────────────
 
-function TreeDiagram({ selected, onSelect }: { selected: Selection; onSelect: (s: Selection) => void }) {
+function TreeDiagram({
+  selected,
+  onSelect,
+  labels,
+}: {
+  selected: Selection;
+  onSelect: (s: Selection) => void;
+  labels: Labels;
+}) {
   const isSel = (s: Selection) =>
     s.kind === selected.kind && (s.kind === 'sephirah' ? s.id === (selected as typeof s).id : s.number === (selected as typeof s).number);
   const lit = selected.kind === 'sephirah' ? new Set(pathsOf(selected.id).map((p) => p.number)) : new Set<number>();
@@ -81,10 +93,30 @@ function TreeDiagram({ selected, onSelect }: { selected: Selection; onSelect: (s
               strokeLinecap="round"
               opacity={on || lit.has(p.number) ? 1 : 0.55}
             />
-            <circle cx={mx} cy={my} r={11} fill="var(--surface)" stroke={on ? 'var(--gold)' : p.fill} strokeWidth={on ? 2.5 : 1.5} />
-            <text x={mx} y={my + 4.5} textAnchor="middle" fontSize={13} fill="var(--foreground)" style={{ fontFamily: 'serif' }}>
-              {p.glyph}
-            </text>
+            <circle
+              cx={mx}
+              cy={my}
+              r={labels === 'trumps' ? 12.5 : 11}
+              fill="var(--surface)"
+              stroke={on ? 'var(--gold)' : p.fill}
+              strokeWidth={on ? 2.5 : 1.5}
+            />
+            {labels === 'trumps' ? (
+              <text
+                x={mx}
+                y={my + 3}
+                textAnchor="middle"
+                fontSize={trumpOfPath(p.number).numeral.length > 3 ? 7.5 : 9}
+                fill="var(--foreground)"
+                style={{ fontFamily: 'var(--font-display, serif)' }}
+              >
+                {trumpOfPath(p.number).numeral}
+              </text>
+            ) : (
+              <text x={mx} y={my + 4.5} textAnchor="middle" fontSize={13} fill="var(--foreground)" style={{ fontFamily: 'serif' }}>
+                {p.glyph}
+              </text>
+            )}
           </g>
         );
       })}
@@ -351,25 +383,59 @@ function PathPanel({ p, onSelect }: { p: Path; onSelect: (sel: Selection) => voi
       {s.name}
     </button>
   );
+  const trump = trumpOfPath(p.number);
   return (
     <div className="space-y-6">
-      <header>
-        <p className="eyebrow text-gold/70">
-          The {ordinal(p.number)} path · {KIND_LABEL[p.kind]}
-        </p>
-        <h2 className="display-title text-3xl sm:text-4xl mt-2 flex items-baseline gap-3 flex-wrap">
-          <span className="text-5xl text-gold" lang="he" style={{ fontFamily: 'serif' }}>
-            {p.glyph}
-          </span>
-          <span className="gilt">{p.letter}</span>
-        </h2>
-        <p className="text-foreground/60 mt-1">
-          “{p.meaning}” · {seph(a)} to {seph(b)}
-        </p>
-        <p className="text-foreground/80 mt-4 leading-relaxed">{p.about}</p>
+      <header className="flex flex-col-reverse sm:flex-row gap-5 sm:gap-6">
+        <div className="flex-1 min-w-0">
+          <p className="eyebrow text-gold/70">
+            The {ordinal(p.number)} path · {KIND_LABEL[p.kind]}
+          </p>
+          <h2 className="display-title text-3xl sm:text-4xl mt-2 flex items-baseline gap-3 flex-wrap">
+            <span className="text-5xl text-gold" lang="he" style={{ fontFamily: 'serif' }}>
+              {p.glyph}
+            </span>
+            <span className="gilt">{p.letter}</span>
+          </h2>
+          <p className="text-foreground/60 mt-1">
+            “{p.meaning}” · {seph(a)} to {seph(b)}
+          </p>
+          <p className="text-foreground/80 mt-4 leading-relaxed">{p.about}</p>
+        </div>
+        <TarotCard trump={trump} path={p} className="w-32 sm:w-36 shrink-0 self-center sm:self-start drop-shadow-lg" />
       </header>
+
+      <section>
+        <h3 className="section-label mb-2">
+          The card · {trump.numeral} {trump.name}
+        </h3>
+        <p className="text-sm italic text-gold/80">{trump.title}</p>
+        <p className="text-sm text-foreground/75 mt-2 leading-relaxed">{trump.imagery}</p>
+        <div className="grid sm:grid-cols-2 gap-3 mt-3">
+          <div>
+            <p className="eyebrow text-foreground/45 mb-1.5">Upright</p>
+            <div className="flex flex-wrap gap-1.5">
+              {trump.upright.map((m) => (
+                <span key={m} className="tag">
+                  {m}
+                </span>
+              ))}
+            </div>
+          </div>
+          <div>
+            <p className="eyebrow text-foreground/45 mb-1.5">Reversed</p>
+            <div className="flex flex-wrap gap-1.5">
+              {trump.reversed.map((m) => (
+                <span key={m} className="tag opacity-70">
+                  {m}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
       <dl>
-        <Row label="Tarot">{p.tarot}</Row>
         <Row label={isSign ? 'Sign' : isPlanet ? 'Planet' : 'Element'}>
           {p.attribution}
           {isSign && <span className="text-foreground/50"> · the Sun there {SIGN_DATES[p.attribution]}</span>}
@@ -403,6 +469,7 @@ function PathPanel({ p, onSelect }: { p: Path; onSelect: (sel: Selection) => voi
 
 export default function TreeOfLife() {
   const [selected, setSelected] = useState<Selection>({ kind: 'sephirah', id: 'tiphareth' });
+  const [labels, setLabels] = useState<Labels>('letters');
   const panel = useRef<HTMLDivElement>(null);
   const select = (s: Selection) => {
     setSelected(s);
@@ -423,7 +490,23 @@ export default function TreeOfLife() {
       {/* Sticky on a plain wrapper: .card sets position: relative, which would turn top-20 into a plain offset. */}
       <div className="lg:sticky lg:top-20 self-start">
         <div className="card p-4 sm:p-6">
-          <TreeDiagram selected={selected} onSelect={select} />
+          <div className="flex justify-center gap-1 mb-3" role="group" aria-label="Label the paths with">
+            {(['letters', 'trumps'] as const).map((l) => (
+              <button
+                key={l}
+                type="button"
+                aria-pressed={labels === l}
+                onClick={() => setLabels(l)}
+                className={`px-3 py-1 rounded-md text-xs eyebrow transition-colors ${
+                  labels === l ? 'text-gold' : 'text-foreground/50 hover:text-foreground'
+                }`}
+                style={labels === l ? { background: 'color-mix(in srgb, var(--gold) 12%, transparent)' } : undefined}
+              >
+                {l === 'letters' ? 'Hebrew letters' : 'Tarot trumps'}
+              </button>
+            ))}
+          </div>
+          <TreeDiagram selected={selected} onSelect={select} labels={labels} />
           <p className="text-xs text-foreground/45 text-center mt-2">Choose a sephirah or a path</p>
         </div>
       </div>

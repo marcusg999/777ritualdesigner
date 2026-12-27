@@ -95,6 +95,27 @@ export function planetSign(planet: Planet, at: Date): string {
   return signOf(longitude(planet, at));
 }
 
+export interface SkyPosition {
+  planet: Planet;
+  /** Geocentric ecliptic longitude (tropical), 0–360. */
+  lon: number;
+  sign: string;
+  /** Degrees into the sign, 0–30. */
+  degree: number;
+  retrograde: boolean;
+}
+
+/** The seven planets in the order of the Chaldean spheres, nearest first. */
+export const SPHERE_ORDER: Planet[] = ['Moon', 'Mercury', 'Venus', 'Sun', 'Mars', 'Jupiter', 'Saturn'];
+
+/** Where each planet stands in the zodiac at a moment. */
+export function skyPositions(at: Date): SkyPosition[] {
+  return SPHERE_ORDER.map((planet) => {
+    const lon = (((longitude(planet, at) % 360) + 360) % 360);
+    return { planet, lon, sign: signOf(lon), degree: lon % 30, retrograde: isRetrograde(planet, at) };
+  });
+}
+
 /** Whether a planet appears to move backwards (the Sun and Moon never do). */
 export function isRetrograde(planet: Planet, at: Date): boolean {
   if (planet === 'Sun' || planet === 'Moon') return false;

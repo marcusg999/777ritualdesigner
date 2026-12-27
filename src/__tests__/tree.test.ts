@@ -1,3 +1,4 @@
+import { ASTRO_GLYPH, TRUMPS, trumpOfPath } from '@/lib/tarot';
 import { PATHS, SEPHIROTH, entitiesOn, entityNamed, intentsOfElement, intentsOfPlanet, pathsOf, sephirahOfSphere } from '@/lib/tree';
 
 describe('the Tree', () => {
@@ -43,6 +44,28 @@ describe('the Tree', () => {
     // Every sephirah with a classical planet has workings.
     for (const s of SEPHIROTH.filter((x) => ['Saturn', 'Jupiter', 'Mars', 'Sun', 'Venus', 'Mercury', 'Moon'].includes(x.planets[0]))) {
       expect([s.name, intentsOfPlanet(s.planets).length > 0]).toEqual([s.name, true]);
+    }
+  });
+});
+
+describe('the tarot trumps on the paths', () => {
+  it('puts each of the 22 trumps on its own path, in order from the Fool to the World', () => {
+    expect(TRUMPS.map((t) => t.path)).toEqual(PATHS.map((p) => p.number));
+    for (const p of PATHS) {
+      const t = trumpOfPath(p.number);
+      // The path's tarot line names the same card.
+      expect(p.tarot).toBe(`${t.numeral} · ${t.name}`);
+      expect(t.upright.length).toBeGreaterThan(0);
+      expect(t.reversed.length).toBeGreaterThan(0);
+    }
+    expect(trumpOfPath(11).numeral).toBe('0');
+    expect(trumpOfPath(32).name).toBe('The World');
+  });
+
+  it('gives each planet and sign a text glyph, and leaves the elements to be drawn', () => {
+    for (const p of PATHS) {
+      if (p.kind === 'mother') expect(ASTRO_GLYPH[p.attribution]).toBeUndefined();
+      else expect(ASTRO_GLYPH[p.attribution]).toMatch(/\uFE0E$/);
     }
   });
 });
