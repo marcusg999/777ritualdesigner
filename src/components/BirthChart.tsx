@@ -1,7 +1,8 @@
 'use client';
 
 import Link from 'next/link';
-import { useMemo, useState, useSyncExternalStore, type FormEvent } from 'react';
+import { useEffect, useMemo, useState, useSyncExternalStore, type FormEvent } from 'react';
+import { createPortal } from 'react-dom';
 import {
   BHAVAS,
   antardashas,
@@ -13,6 +14,7 @@ import {
   lordOfHouse,
   mahadashas,
   rashiOfHouse,
+  TARAS,
   taraOf,
   weakGrahas,
   type BirthChart as Chart,
@@ -21,9 +23,21 @@ import {
 } from '@/lib/birthchart';
 import { getBirthSnapshot, getServerBirth, setBirth, subscribeBirth } from '@/lib/birth';
 import { getLocationSnapshot, getServerLocation, subscribeLocation } from '@/lib/location';
-import { NATURES, RASHIS, grahaInfo, nakshatraAt, rashiOf, siderealLongitude, type Graha, type Rashi } from '@/lib/jyotish';
-import { sunriseOn } from '@/lib/panchang';
+import { NAKSHATRAS, NATURES, RASHIS, grahaInfo, nakshatraAt, rashiOf, siderealLongitude, type Graha, type Rashi } from '@/lib/jyotish';
+import { ayanamsa, sunriseOn } from '@/lib/panchang';
 import { localDay, sunSign } from '@/lib/timing';
+import {
+  COMMON_ZONES,
+  PLACES,
+  findPlace,
+  geocode,
+  parseAngle,
+  parseCoordinates,
+  placeLabel,
+  searchPlaces,
+  zoneLabel,
+  type Place,
+} from '@/lib/places';
 import intentsData from '@/data/intents.json';
 import type { Intent } from '@/lib/types';
 
@@ -38,73 +52,17 @@ const dm = (deg: number) => {
 const fmtDate = (d: Date) => d.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
 const SHORT: Record<Graha, string> = { Sun: 'Su', Moon: 'Mo', Mars: 'Ma', Mercury: 'Me', Jupiter: 'Ju', Venus: 'Ve', Saturn: 'Sa', Rahu: 'Ra', Ketu: 'Ke' };
 
-/** Birthplaces to choose from; any other place can be given by its coordinates. */
-const CITIES: Array<[string, number, number, string]> = [
-  ['Delhi', 28.61, 77.21, 'Asia/Kolkata'],
-  ['Mumbai', 19.08, 72.88, 'Asia/Kolkata'],
-  ['Kolkata', 22.57, 88.36, 'Asia/Kolkata'],
-  ['Chennai', 13.08, 80.27, 'Asia/Kolkata'],
-  ['Bengaluru', 12.97, 77.59, 'Asia/Kolkata'],
-  ['Hyderabad', 17.39, 78.49, 'Asia/Kolkata'],
-  ['Varanasi', 25.32, 82.97, 'Asia/Kolkata'],
-  ['Kathmandu', 27.72, 85.32, 'Asia/Kathmandu'],
-  ['Colombo', 6.93, 79.86, 'Asia/Colombo'],
-  ['Dhaka', 23.81, 90.41, 'Asia/Dhaka'],
-  ['Karachi', 24.86, 67.0, 'Asia/Karachi'],
-  ['Singapore', 1.35, 103.82, 'Asia/Singapore'],
-  ['Bangkok', 13.76, 100.5, 'Asia/Bangkok'],
-  ['Beijing', 39.9, 116.41, 'Asia/Shanghai'],
-  ['Hong Kong', 22.32, 114.17, 'Asia/Hong_Kong'],
-  ['Tokyo', 35.68, 139.69, 'Asia/Tokyo'],
-  ['Manila', 14.6, 120.98, 'Asia/Manila'],
-  ['Sydney', -33.87, 151.21, 'Australia/Sydney'],
-  ['Dubai', 25.2, 55.27, 'Asia/Dubai'],
-  ['Cairo', 30.04, 31.24, 'Africa/Cairo'],
-  ['Lagos', 6.52, 3.38, 'Africa/Lagos'],
-  ['Ibadan', 7.38, 3.94, 'Africa/Lagos'],
-  ['Accra', 5.6, -0.19, 'Africa/Accra'],
-  ['Nairobi', -1.29, 36.82, 'Africa/Nairobi'],
-  ['Johannesburg', -26.2, 28.05, 'Africa/Johannesburg'],
-  ['London', 51.51, -0.13, 'Europe/London'],
-  ['Paris', 48.86, 2.35, 'Europe/Paris'],
-  ['Berlin', 52.52, 13.4, 'Europe/Berlin'],
-  ['Rome', 41.9, 12.5, 'Europe/Rome'],
-  ['Madrid', 40.42, -3.7, 'Europe/Madrid'],
-  ['Athens', 37.98, 23.73, 'Europe/Athens'],
-  ['Moscow', 55.76, 37.62, 'Europe/Moscow'],
-  ['New York', 40.71, -74.01, 'America/New_York'],
-  ['Philadelphia', 39.95, -75.17, 'America/New_York'],
-  ['Atlanta', 33.75, -84.39, 'America/New_York'],
-  ['Miami', 25.76, -80.19, 'America/New_York'],
-  ['Detroit', 42.33, -83.05, 'America/Detroit'],
-  ['Chicago', 41.88, -87.63, 'America/Chicago'],
-  ['Houston', 29.76, -95.37, 'America/Chicago'],
-  ['New Orleans', 29.95, -90.07, 'America/Chicago'],
-  ['Denver', 39.74, -104.99, 'America/Denver'],
-  ['Los Angeles', 34.05, -118.24, 'America/Los_Angeles'],
-  ['Oakland', 37.8, -122.27, 'America/Los_Angeles'],
-  ['Sacramento', 38.58, -121.49, 'America/Los_Angeles'],
-  ['Seattle', 47.61, -122.33, 'America/Los_Angeles'],
-  ['Toronto', 43.65, -79.38, 'America/Toronto'],
-  ['Mexico City', 19.43, -99.13, 'America/Mexico_City'],
-  ['Havana', 23.11, -82.37, 'America/Havana'],
-  ['Kingston', 17.97, -76.79, 'America/Jamaica'],
-  ['Port-au-Prince', 18.59, -72.31, 'America/Port-au-Prince'],
-  ['San Juan', 18.47, -66.11, 'America/Puerto_Rico'],
-  ['Salvador da Bahia', -12.97, -38.5, 'America/Bahia'],
-  ['Rio de Janeiro', -22.91, -43.17, 'America/Sao_Paulo'],
-  ['Buenos Aires', -34.6, -58.38, 'America/Argentina/Buenos_Aires'],
-];
-
 const ZONES: string[] = (() => {
   try {
     return Intl.supportedValuesOf('timeZone');
   } catch {
-    return [...new Set(CITIES.map((c) => c[3]))].sort();
+    return [...new Set(PLACES.map((p) => p.tz))].sort();
   }
 })();
+const deviceZone = () => Intl.DateTimeFormat().resolvedOptions().timeZone;
+const round = (n: number, places = 2) => Math.round(n * 10 ** places) / 10 ** places;
 
-// ─── The form ───────────────────────────────────────────────────────────────
+type Lookup = { state: 'idle' } | { state: 'loading' } | { state: 'done'; places: Place[] } | { state: 'error' };
 
 function BirthForm({ initial, onDone }: { initial: BirthData | null; onDone: () => void }) {
   const here = useSyncExternalStore(subscribeLocation, getLocationSnapshot, getServerLocation);
@@ -112,35 +70,87 @@ function BirthForm({ initial, onDone }: { initial: BirthData | null; onDone: () 
   const [time, setTime] = useState(initial?.time ?? '');
   const [unknown, setUnknown] = useState(initial ? initial.time === null : false);
   const [place, setPlace] = useState(initial?.place ?? '');
+  // The place last chosen from a list; while the box still shows it, no suggestions are offered.
+  const [chosen, setChosen] = useState<string | null>(initial?.place ?? null);
   const [lat, setLat] = useState(initial ? String(initial.lat) : '');
   const [lon, setLon] = useState(initial ? String(initial.lon) : '');
-  const [tz, setTz] = useState(initial?.tz ?? Intl.DateTimeFormat().resolvedOptions().timeZone);
+  const [tz, setTz] = useState(initial?.tz ?? deviceZone());
   const [error, setError] = useState('');
+  const [lookup, setLookup] = useState<Lookup>({ state: 'idle' });
+  const [locating, setLocating] = useState('');
 
-  const pickCity = (name: string) => {
-    setPlace(name);
-    const c = CITIES.find((x) => x[0] === name);
-    if (c) {
-      setLat(String(c[1]));
-      setLon(String(c[2]));
-      setTz(c[3]);
+  const typing = place.trim().length >= 2 && chosen !== place;
+  const suggestions = useMemo(() => (typing ? searchPlaces(place, 6) : []), [typing, place]);
+
+  const choose = (p: Place) => {
+    const label = placeLabel(p);
+    setPlace(label);
+    setChosen(label);
+    setLat(String(p.lat));
+    setLon(String(p.lon));
+    setTz(p.tz);
+    setLookup({ state: 'idle' });
+    setError('');
+  };
+
+  const onPlace = (v: string) => {
+    setPlace(v);
+    setLookup({ state: 'idle' });
+    const exact = findPlace(v);
+    if (exact) choose(exact);
+  };
+
+  const searchWorld = async () => {
+    setLookup({ state: 'loading' });
+    try {
+      setLookup({ state: 'done', places: await geocode(place) });
+    } catch {
+      setLookup({ state: 'error' });
     }
+  };
+
+  const useDevice = () => {
+    if (!('geolocation' in navigator)) {
+      setLocating('This browser cannot share its location.');
+      return;
+    }
+    setLocating('Finding where this device is…');
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        setLat(String(round(pos.coords.latitude)));
+        setLon(String(round(pos.coords.longitude)));
+        setTz(deviceZone());
+        setPlace('Where I am now');
+        setChosen('Where I am now');
+        setLocating('');
+      },
+      () => setLocating('The location was not shared. Search for the place instead, or enter its coordinates.'),
+      { timeout: 15000, maximumAge: 600000 }
+    );
+  };
+
+  // A pasted pair ("39.10, -94.58" or "39°05′59″N 94°34′42″W") fills both boxes.
+  const onCoordinate = (set: (v: string) => void, v: string) => {
+    const pair = parseCoordinates(v);
+    if (pair) {
+      setLat(String(round(pair.lat, 4)));
+      setLon(String(round(pair.lon, 4)));
+    } else set(v);
   };
 
   const submit = (e: FormEvent) => {
     e.preventDefault();
-    const b: BirthData = {
-      date,
-      time: unknown ? null : time,
-      lat: Number(lat),
-      lon: Number(lon),
-      tz,
-      ...(place.trim() ? { place: place.trim() } : {}),
-    };
-    if (!date || (!unknown && !time) || lat === '' || lon === '') {
-      setError('Give the date, the time (or tick “time not known”) and the place.');
+    const la = parseAngle(lat);
+    const lo = parseAngle(lon);
+    if (!date || (!unknown && !time)) {
+      setError('Give the date and the time of birth, or tick “time not known”.');
       return;
     }
+    if (la === undefined || lo === undefined) {
+      setError('Choose the birthplace from the list, search for it, or enter its latitude and longitude.');
+      return;
+    }
+    const b: BirthData = { date, time: unknown ? null : time, lat: la, lon: lo, tz, ...(place.trim() ? { place: place.trim() } : {}) };
     if (!isValidBirth(b)) {
       setError('The latitude must lie between −66° and 66° (the rising sign is ill-defined nearer the poles), the longitude between −180° and 180°.');
       return;
@@ -151,77 +161,145 @@ function BirthForm({ initial, onDone }: { initial: BirthData | null; onDone: () 
 
   const field = 'w-full rounded-md px-3 py-2 text-sm bg-transparent border focus:outline-none focus:border-gold';
   const border = { borderColor: 'var(--card-border)' };
+  const option = (p: Place, i: number) => (
+    <li key={`${placeLabel(p)}-${i}`}>
+      <button
+        type="button"
+        onClick={() => choose(p)}
+        className="w-full text-left px-3 py-1.5 text-sm hover:bg-[color-mix(in_srgb,var(--gold)_10%,transparent)]"
+      >
+        <span className="text-foreground/90">{p.name}</span>
+        <span className="text-foreground/50">, {p.region}</span>
+        <span className="block text-xs text-foreground/40">
+          {p.lat.toFixed(2)}°, {p.lon.toFixed(2)}° · {zoneLabel(p.tz).split(' — ')[0]}
+        </span>
+      </button>
+    </li>
+  );
+
   return (
-    <form onSubmit={submit} className="space-y-4">
+    <form onSubmit={submit} className="space-y-5">
       <div className="grid sm:grid-cols-2 gap-4">
         <label className="space-y-1 block">
           <span className="eyebrow text-foreground/50">Date of birth</span>
           <input type="date" value={date} onChange={(e) => setDate(e.target.value)} className={field} style={border} required />
         </label>
         <label className="space-y-1 block">
-          <span className="eyebrow text-foreground/50">Time of birth (local)</span>
-          <input
-            type="time"
-            value={time}
-            onChange={(e) => setTime(e.target.value)}
-            className={field}
-            style={border}
-            disabled={unknown}
-          />
+          <span className="eyebrow text-foreground/50">Time of birth (clock time where you were born)</span>
+          <input type="time" value={time} onChange={(e) => setTime(e.target.value)} className={field} style={border} disabled={unknown} />
           <span className="flex items-center gap-2 text-xs text-foreground/60 pt-1">
             <input type="checkbox" checked={unknown} onChange={(e) => setUnknown(e.target.checked)} />
             Time not known — read the chart from the Moon
           </span>
         </label>
+      </div>
+
+      <div className="space-y-2">
         <label className="space-y-1 block">
           <span className="eyebrow text-foreground/50">Place of birth</span>
           <input
-            list="birth-cities"
             value={place}
-            onChange={(e) => pickCity(e.target.value)}
-            placeholder="Choose a city, or name it and give coordinates"
+            onChange={(e) => onPlace(e.target.value)}
+            placeholder="Start typing a city — e.g. Kansas City, Missouri"
             className={field}
             style={border}
+            autoComplete="off"
+            role="combobox"
+            aria-expanded={suggestions.length > 0}
+            aria-controls="birthplace-options"
           />
-          <datalist id="birth-cities">
-            {CITIES.map((c) => (
-              <option key={c[0]} value={c[0]} />
-            ))}
-          </datalist>
+        </label>
+        {typing && (
+          <div className="rounded-md overflow-hidden" style={{ border: '1px solid var(--card-border)' }}>
+            {suggestions.length > 0 && (
+              <ul id="birthplace-options" className="list-none max-h-72 overflow-y-auto">
+                {suggestions.map(option)}
+              </ul>
+            )}
+            <div className="px-3 py-2 text-xs text-foreground/60" style={suggestions.length ? { borderTop: '1px solid var(--hairline)' } : undefined}>
+              {suggestions.length === 0 ? 'Not in the list here. ' : 'Not the right place? '}
+              <button type="button" onClick={searchWorld} className="text-gold hover:underline" disabled={lookup.state === 'loading'}>
+                {lookup.state === 'loading' ? 'Searching…' : `Search the world for “${place.split(',')[0].trim()}”`}
+              </button>{' '}
+              <span className="text-foreground/40">(sends only the name to the free Open-Meteo place search)</span>
+            </div>
+            {lookup.state === 'done' &&
+              (lookup.places.length > 0 ? (
+                <ul className="list-none max-h-72 overflow-y-auto" style={{ borderTop: '1px solid var(--hairline)' }}>
+                  {lookup.places.map(option)}
+                </ul>
+              ) : (
+                <p className="px-3 py-2 text-xs text-foreground/60" style={{ borderTop: '1px solid var(--hairline)' }}>
+                  No place of that name was found. Try the nearest town, or enter the coordinates below.
+                </p>
+              ))}
+            {lookup.state === 'error' && (
+              <p className="px-3 py-2 text-xs" style={{ color: 'var(--caution-title)', borderTop: '1px solid var(--hairline)' }}>
+                The place search could not be reached. Choose from the list, use this device’s location, or enter the
+                coordinates below.
+              </p>
+            )}
+          </div>
+        )}
+        <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs">
+          <button type="button" className="text-gold hover:underline" onClick={useDevice}>
+            Born where you are now? Use this device’s location
+          </button>
           {here && (
             <button
               type="button"
-              className="text-xs text-gold hover:underline"
+              className="text-gold hover:underline"
               onClick={() => {
                 setLat(String(here.lat));
                 setLon(String(here.lon));
-                setTz(Intl.DateTimeFormat().resolvedOptions().timeZone);
-                setPlace('Where I am now');
+                setTz(deviceZone());
+                setPlace('My saved location');
+                setChosen('My saved location');
               }}
             >
               Use my saved location
             </button>
           )}
+        </div>
+        {locating && <p className="text-xs text-foreground/60">{locating}</p>}
+      </div>
+
+      <div className="grid sm:grid-cols-3 gap-4">
+        <label className="space-y-1 block">
+          <span className="eyebrow text-foreground/50">Latitude (north +, south −)</span>
+          <input inputMode="decimal" value={lat} onChange={(e) => onCoordinate(setLat, e.target.value)} placeholder="39.10" className={field} style={border} />
+        </label>
+        <label className="space-y-1 block">
+          <span className="eyebrow text-foreground/50">Longitude (east +, west −)</span>
+          <input inputMode="decimal" value={lon} onChange={(e) => onCoordinate(setLon, e.target.value)} placeholder="-94.58" className={field} style={border} />
         </label>
         <label className="space-y-1 block">
           <span className="eyebrow text-foreground/50">Time zone of the birthplace</span>
           <select value={tz} onChange={(e) => setTz(e.target.value)} className={field} style={border}>
-            {(ZONES.includes(tz) ? ZONES : [tz, ...ZONES]).map((z) => (
-              <option key={z} value={z} className="bg-[var(--background)]">
-                {z.replace(/_/g, ' ')}
-              </option>
-            ))}
+            <optgroup label="Common time zones">
+              {COMMON_ZONES.map(([z, label]) => (
+                <option key={z} value={z} className="bg-[var(--background)]">
+                  {label}
+                </option>
+              ))}
+            </optgroup>
+            <optgroup label="Every time zone, by region and city">
+              {(ZONES.includes(tz) ? ZONES : [tz, ...ZONES]).map((z) => (
+                <option key={z} value={z} className="bg-[var(--background)]">
+                  {z.replace(/_/g, ' ')}
+                </option>
+              ))}
+            </optgroup>
           </select>
         </label>
-        <label className="space-y-1 block">
-          <span className="eyebrow text-foreground/50">Latitude (north +)</span>
-          <input inputMode="decimal" value={lat} onChange={(e) => setLat(e.target.value)} className={field} style={border} />
-        </label>
-        <label className="space-y-1 block">
-          <span className="eyebrow text-foreground/50">Longitude (east +)</span>
-          <input inputMode="decimal" value={lon} onChange={(e) => setLon(e.target.value)} className={field} style={border} />
-        </label>
       </div>
+      <p className="text-xs text-foreground/50 leading-relaxed">
+        Choosing a place fills in its coordinates and time zone. Don’t know them? Search for the place above, or find it
+        on Wikipedia — its coordinates are at the top right of the article — and paste them into either box, in any
+        form (39°05′59″N 94°34′42″W, or 39.0997, -94.5786). The time zone is the region’s: Kansas City is US Central
+        (America/Chicago); the daylight saving then in force is applied by itself.
+      </p>
+
       {error && <p className="text-sm" style={{ color: 'var(--caution-title)' }}>{error}</p>}
       <div className="flex flex-wrap items-center gap-3">
         <button type="submit" className="btn-gold px-5 py-2 rounded-md text-sm">
@@ -234,8 +312,8 @@ function BirthForm({ initial, onDone }: { initial: BirthData | null; onDone: () 
         )}
       </div>
       <p className="text-xs text-foreground/45">
-        Your birth data stays in this browser: it is never sent anywhere. The clock time is read in the birthplace’s
-        time zone, with the daylight saving then in force.
+        Your birth data stays in this browser and is never sent anywhere; searching the world sends only the place
+        name you typed.
       </p>
     </form>
   );
@@ -464,8 +542,17 @@ function HousePanel({ chart, n }: { chart: Chart; n: number }) {
   );
 }
 
-function Reading({ chart, birth }: { chart: Chart; birth: BirthData }) {
-  const [style, setStyle] = useState<Style>('north');
+function Reading({
+  chart,
+  birth,
+  style,
+  setStyle,
+}: {
+  chart: Chart;
+  birth: BirthData;
+  style: Style;
+  setStyle: (s: Style) => void;
+}) {
   const [d9, setD9] = useState(false);
   const [house, setHouse] = useState(1);
   const [now] = useState(() => new Date());
@@ -728,8 +815,236 @@ function Reading({ chart, birth }: { chart: Chart; birth: BirthData }) {
       <p className="text-xs text-foreground/45">
         {birth.place ? `${birth.place} · ` : ''}
         {birth.lat.toFixed(2)}°, {birth.lon.toFixed(2)}° · {birth.date}
-        {birth.time ? ` ${birth.time}` : ', time unknown'} ({birth.tz.replace(/_/g, ' ')})
+        {birth.time ? ` ${birth.time}` : ', time unknown'} ({zoneLabel(birth.tz).split(' — ')[0]})
       </p>
+    </div>
+  );
+}
+
+// ─── The printed chart ──────────────────────────────────────────────────────
+
+/** The chart on paper: both diagrams and every table, in ink, with the taras as a lasting reference. */
+function PrintChart({ chart, birth, style }: { chart: Chart; birth: BirthData; style: Style }) {
+  const [now] = useState(() => new Date());
+  const moon = chart.moon;
+  const sun = chart.grahas.find((g) => g.graha === 'Sun')!;
+  const periods = mahadashas(moon.lon, chart.moment);
+  const dasha = dashaAt(moon.lon, chart.moment, now);
+  const weak = weakGrahas(chart);
+  const taras = TARAS.map((t) => ({
+    t,
+    mansions: NAKSHATRAS.filter((n) => taraOf(moon.nakshatra.index, n.index).n === t.n),
+  }));
+  const strongMoon = RASHIS.filter((r) => chandraBala(moon.rashi.index, r.index).good);
+  const when = `${new Date(`${birth.date}T00:00:00`).toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}${
+    birth.time ? `, ${birth.time}` : ' (time unknown)'
+  }`;
+  const noop = () => undefined;
+  return (
+    <div className="pc">
+      <header className="pc-head">
+        <div>
+          <p className="pc-eyebrow">Janma kundali · sidereal zodiac</p>
+          <h1>Birth chart</h1>
+          <p>
+            {when} · {birth.place ?? 'Birthplace'} ({birth.lat.toFixed(2)}°, {birth.lon.toFixed(2)}°) · {zoneLabel(birth.tz).split(' — ')[0]}
+          </p>
+          <p className="pc-muted">
+            Lahiri ayanamsa {dm(ayanamsa(chart.moment))} · whole-sign houses
+            {chart.lagna ? '' : ' counted from the Moon (birth time unknown)'} · Vimshottari dasha
+          </p>
+        </div>
+      </header>
+
+      <div className="pc-charts pc-avoid">
+        <figure>
+          <ChartDiagram chart={chart} style={style} d9={false} selected={0} onSelect={noop} />
+          <figcaption>Rasi (D1) — the birth chart</figcaption>
+        </figure>
+        <figure>
+          <ChartDiagram chart={chart} style={style} d9 selected={0} onSelect={noop} />
+          <figcaption>Navamsa (D9) — the ninth parts</figcaption>
+        </figure>
+      </div>
+      <p className="pc-muted pc-small">
+        Su Sun · Mo Moon · Ma Mars · Me Mercury · Ju Jupiter · Ve Venus · Sa Saturn · Ra Rahu · Ke Ketu · ᴿ retrograde
+      </p>
+
+      <h2>The essentials</h2>
+      <table className="pc-avoid">
+        <tbody>
+          <tr>
+            <th>Lagna</th>
+            <td>
+              {chart.lagna
+                ? `${chart.lagna.rashi.name} (${chart.lagna.rashi.western}) ${dm(chart.lagna.degree)} · ${chart.lagna.nakshatra.name} pada ${chart.lagna.pada} · lord ${grahaInfo(chart.lagna.rashi.lord).sanskrit}`
+                : 'Unknown without a birth time'}
+            </td>
+          </tr>
+          <tr>
+            <th>Janma rashi</th>
+            <td>
+              {moon.rashi.name} ({moon.rashi.western}) {dm(moon.degree)} · lord {grahaInfo(moon.rashi.lord).sanskrit}
+            </td>
+          </tr>
+          <tr>
+            <th>Janma nakshatra</th>
+            <td>
+              {moon.nakshatra.name} pada {moon.pada} — “{moon.nakshatra.meaning}” · deity {moon.nakshatra.deity} · lord{' '}
+              {grahaInfo(moon.nakshatra.lord).sanskrit} · {NATURES[moon.nakshatra.nature].name.toLowerCase()}
+              {chart.moonUncertain ? ' · uncertain without the birth time' : ''}
+            </td>
+          </tr>
+          <tr>
+            <th>The Sun</th>
+            <td>
+              {sun.rashi.name} ({sun.rashi.western}) among the stars · {sunSign(chart.moment)} in Western astrology
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>The grahas</h2>
+      <table className="pc-avoid">
+        <thead>
+          <tr>
+            <th>Graha</th>
+            <th>Sign</th>
+            <th>House</th>
+            <th>Nakshatra</th>
+            <th>Navamsa</th>
+            <th>Dignity</th>
+          </tr>
+        </thead>
+        <tbody>
+          {chart.grahas.map((g) => (
+            <tr key={g.graha}>
+              <td>
+                {grahaInfo(g.graha).glyph} {grahaInfo(g.graha).sanskrit} ({g.graha})
+              </td>
+              <td>
+                {g.rashi.name} {dm(g.degree)}
+                {g.retrograde && g.graha !== 'Rahu' && g.graha !== 'Ketu' ? ' ℞' : ''}
+              </td>
+              <td>{g.house}</td>
+              <td>
+                {g.nakshatra.name} {g.pada}
+              </td>
+              <td>{g.navamsa.name}</td>
+              <td>{g.dignity ?? ''}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+
+      <h2>The twelve houses</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>House</th>
+            <th>Sign</th>
+            <th>Lord · where it stands</th>
+            <th>At birth</th>
+            <th>Governs</th>
+          </tr>
+        </thead>
+        <tbody>
+          {BHAVAS.map((b) => {
+            const lord = lordOfHouse(chart, b.n);
+            const at = chart.grahas.find((g) => g.graha === lord)!;
+            return (
+              <tr key={b.n} className="pc-avoid">
+                <td>
+                  {b.n} · {b.sanskrit}
+                </td>
+                <td>{rashiOfHouse(chart.first, b.n).name}</td>
+                <td>
+                  {grahaInfo(lord).sanskrit} · {ordinal(at.house)}
+                  {at.dignity ? `, ${at.dignity}` : ''}
+                </td>
+                <td>
+                  {chart.grahas
+                    .filter((g) => g.house === b.n)
+                    .map((g) => grahaInfo(g.graha).sanskrit)
+                    .join(', ')}
+                </td>
+                <td className="pc-muted">{b.governs}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+
+      <div className="pc-two">
+        <section className="pc-avoid">
+          <h2>Vimshottari dasha</h2>
+          <table>
+            <tbody>
+              {periods.map((p) => (
+                <tr key={p.lord} className={dasha?.maha.start.getTime() === p.start.getTime() ? 'pc-now' : ''}>
+                  <td>{grahaInfo(p.lord).sanskrit}</td>
+                  <td>
+                    {fmtDate(p.start)} – {fmtDate(p.end)}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+        {dasha && (
+          <section className="pc-avoid">
+            <h2>Sub-periods of {grahaInfo(dasha.maha.lord).sanskrit}</h2>
+            <table>
+              <tbody>
+                {antardashas(dasha.maha).map((p) => (
+                  <tr key={p.lord} className={dasha.antar.lord === p.lord ? 'pc-now' : ''}>
+                    <td>{grahaInfo(p.lord).sanskrit}</td>
+                    <td>
+                      {fmtDate(p.start)} – {fmtDate(p.end)}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </section>
+        )}
+      </div>
+
+      <section className="pc-avoid">
+        <h2>Your taras · for timing a working</h2>
+        <table>
+          <tbody>
+            {taras.map(({ t, mansions }) => (
+              <tr key={t.n}>
+                <td>
+                  {t.n}. {t.name} {t.good ? '✓' : t.good === false ? '✗' : '·'}
+                </td>
+                <td className="pc-muted">{t.meaning}</td>
+                <td>{mansions.map((n) => n.name).join(', ')}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p className="pc-small">
+          Begin a working when the Moon is in a ✓ nakshatra, and in a sign where she is strong for you:{' '}
+          {strongMoon.map((r) => r.name).join(', ')} (Chandra Bala, counted from your birth Moon). Avoid Vipat, Pratyari
+          and Naidhana.
+        </p>
+      </section>
+
+      {weak.length > 0 && (
+        <section className="pc-avoid">
+          <h2>Grahas to strengthen</h2>
+          <p>
+            {weak
+              .map((g) => `${grahaInfo(g.graha).sanskrit}, debilitated in ${g.rashi.name}, your ${ordinal(g.house)} house`)
+              .join('; ')}
+            . Propitiate on its weekday with its mantra, grain, cloth and lamp.
+          </p>
+        </section>
+      )}
+
+      <p className="pc-foot">777 Ritual Designer · The Physics of HipHop · printed {fmtDate(now)}</p>
     </div>
   );
 }
@@ -739,7 +1054,23 @@ function Reading({ chart, birth }: { chart: Chart; birth: BirthData }) {
 export default function BirthChart() {
   const birth = useSyncExternalStore(subscribeBirth, getBirthSnapshot, getServerBirth);
   const [editing, setEditing] = useState(false);
+  const [style, setStyle] = useState<Style>('north');
+  const [printing, setPrinting] = useState(false);
   const chart = useMemo(() => (birth ? birthChart(birth) : null), [birth]);
+
+  // Printing shows only the printed chart: it is drawn outside the page, which is hidden while the print runs.
+  useEffect(() => {
+    if (!printing) return;
+    document.body.classList.add('print-chart');
+    const done = () => setPrinting(false);
+    window.addEventListener('afterprint', done);
+    const frame = requestAnimationFrame(() => window.print());
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('afterprint', done);
+      document.body.classList.remove('print-chart');
+    };
+  }, [printing]);
 
   return (
     <section id="birth-chart" className="card p-5 sm:p-8 space-y-6 scroll-mt-20">
@@ -757,6 +1088,9 @@ export default function BirthChart() {
         </div>
         {birth && !editing && (
           <div className="flex gap-3 text-sm">
+            <button type="button" className="text-gold hover:underline" onClick={() => setPrinting(true)}>
+              Print or save as PDF
+            </button>
             <button type="button" className="text-gold hover:underline" onClick={() => setEditing(true)}>
               Change
             </button>
@@ -769,8 +1103,17 @@ export default function BirthChart() {
       {!birth || editing ? (
         <BirthForm initial={birth} onDone={() => setEditing(false)} />
       ) : (
-        chart && <Reading chart={chart} birth={birth} />
+        chart && <Reading chart={chart} birth={birth} style={style} setStyle={setStyle} />
       )}
+      {printing &&
+        chart &&
+        birth &&
+        createPortal(
+          <div id="print-root">
+            <PrintChart chart={chart} birth={birth} style={style} />
+          </div>,
+          document.body
+        )}
     </section>
   );
 }
