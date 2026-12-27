@@ -2,12 +2,14 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { useEffect, useRef } from 'react';
 import ThemeToggle from './ThemeToggle';
 
 const navLinks = [
   { href: '/', label: 'Generator' },
   { href: '/almanac', label: 'Almanac' },
   { href: '/tree', label: 'Tree' },
+  { href: '/sidereal', label: 'Sidereal' },
   { href: '/library', label: 'Library' },
   { href: '/saved', label: 'Saved' },
 ];
@@ -15,6 +17,14 @@ const navLinks = [
 export default function Navigation() {
   // The GitHub Pages build uses trailing slashes ("/library/"); compare without.
   const pathname = usePathname().replace(/(.)\/$/, '$1');
+  // On a phone the links scroll sideways: keep the current page's in view.
+  const links = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = links.current?.querySelector<HTMLElement>('[aria-current="page"]');
+    if (el && links.current && links.current.scrollWidth > links.current.clientWidth) {
+      links.current.scrollLeft = el.offsetLeft - (links.current.clientWidth - el.offsetWidth) / 2;
+    }
+  }, [pathname]);
 
   return (
     <nav
@@ -45,7 +55,8 @@ export default function Navigation() {
           </span>
         </Link>
 
-        <div className="flex items-center gap-0.5 sm:gap-1.5 shrink-0">
+        <div className="flex items-center min-w-0">
+          <div ref={links} className="nav-links flex items-center gap-0.5 sm:gap-1.5 min-w-0 overflow-x-auto">
           {navLinks.map((link) => {
             const active = pathname === link.href;
             return (
@@ -53,7 +64,7 @@ export default function Navigation() {
                 key={link.href}
                 href={link.href}
                 aria-current={active ? 'page' : undefined}
-                className={`px-1.5 sm:px-3.5 py-1.5 rounded-md text-sm font-medium transition-colors ${
+                className={`shrink-0 px-1.5 sm:px-3.5 py-1.5 rounded-md text-sm font-medium transition-colors ${
                   active
                     ? 'text-gold'
                     : 'text-foreground/55 hover:text-foreground'
@@ -68,7 +79,8 @@ export default function Navigation() {
               </Link>
             );
           })}
-          <div className="ml-1 sm:ml-1.5">
+          </div>
+          <div className="ml-1 sm:ml-1.5 shrink-0">
             <ThemeToggle />
           </div>
         </div>

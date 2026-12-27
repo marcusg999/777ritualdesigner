@@ -1,0 +1,500 @@
+[
+  {
+    "entityId": "surya",
+    "colors": [
+      "red",
+      "copper",
+      "saffron"
+    ],
+    "stones": [
+      "Ruby (Manikya)",
+      "Red garnet (a lesser substitute)"
+    ],
+    "herbs": [
+      "Arka (Calotropis), its sacred wood for the fire"
+    ],
+    "metals": [
+      "Gold",
+      "Copper"
+    ],
+    "scents": [
+      "Sandalwood",
+      "Saffron"
+    ],
+    "timing": "Sunday, the day of Surya, at dawn",
+    "element": "Fire",
+    "sphere": "Sun",
+    "planet": "Sun",
+    "day": "Sunday",
+    "direction": "The centre of the Navagraha mandala",
+    "numerology": 1,
+    "sacredNumbers": [
+      1
+    ],
+    "flowers": [
+      "Red lotus",
+      "Red oleander"
+    ],
+    "candleColor": "red",
+    "offerings": [
+      "Wheat, its grain of the navadhanya",
+      "Red lotus",
+      "Red oleander",
+      "Cloth of red",
+      "Ghee lamp"
+    ],
+    "sacredPlaces": [
+      "Suryanar Kovil, its Navagraha temple near Kumbakonam, Tamil Nadu"
+    ],
+    "tools": [
+      "Mount: a chariot of seven horses, driven by Aruna, the dawn",
+      "Bija mantra: Om Hraam Hreem Hraum Sah Suryaya Namah"
+    ],
+    "lore": [
+      "Son of Aditi and the sage Kashyapa; father of Yama, the Yamuna, Shani and the Ashvins.",
+      "Offered water (arghya) at sunrise, and saluted in the twelve postures of Surya Namaskar.",
+      "In the sky: one sign a month, the whole zodiac in a year; his Vimshottari period lasts 6 years."
+    ],
+    "traditionNote": "Gem, grain, sacred wood, color, direction and mantra follow common Navagraha (Grahashanti) practice, which varies by region and family tradition. Weekdays are the grahas’ own varas; Rahu and Ketu take Saturday and Tuesday by custom. Positions in the Sidereal tab are computed for today with the Lahiri ayanamsa.",
+    "festival": "Makar Sankranti, his entry into Makara; and Ratha Saptami"
+  },
+  {
+    "entityId": "chandra",
+    "colors": [
+      "white",
+      "silver"
+    ],
+    "stones": [
+      "Pearl (Moti)",
+      "Moonstone (a lesser substitute)"
+    ],
+    "herbs": [
+      "Palasha (flame of the forest), its sacred wood for the fire"
+    ],
+    "metals": [
+      "Silver"
+    ],
+    "scents": [
+      "Sandalwood",
+      "Camphor"
+    ],
+    "timing": "Monday, the day of Chandra, on the full moon (Purnima)",
+    "element": "Water",
+    "sphere": "Moon",
+    "planet": "Moon",
+    "day": "Monday",
+    "direction": "The south-east of the Navagraha mandala",
+    "numerology": 2,
+    "sacredNumbers": [
+      2
+    ],
+    "flowers": [
+      "White water lily",
+      "Jasmine"
+    ],
+    "candleColor": "white",
+    "offerings": [
+      "Rice, its grain of the navadhanya",
+      "White water lily",
+      "Jasmine",
+      "Cloth of white",
+      "Ghee lamp"
+    ],
+    "sacredPlaces": [
+      "Thingalur Kailasanathar, its Navagraha temple near Kumbakonam, Tamil Nadu"
+    ],
+    "tools": [
+      "Mount: a chariot drawn by an antelope",
+      "Bija mantra: Om Shraam Shreem Shraum Sah Chandraya Namah"
+    ],
+    "lore": [
+      "Wed to the twenty-seven nakshatras, daughters of Daksha; he favoured Rohini, and Daksha’s curse made him wane — the myth of the Moon’s phases.",
+      "Shiva bears the crescent in his hair, which saved Chandra from wasting away entirely.",
+      "In the sky: a sidereal month of 27.3 days, about a nakshatra a day; his Vimshottari period lasts 10 years."
+    ],
+    "traditionNote": "Gem, grain, sacred wood, color, direction and mantra follow common Navagraha (Grahashanti) practice, which varies by region and family tradition. Weekdays are the grahas’ own varas; Rahu and Ketu take Saturday and Tuesday by custom. Positions in the Sidereal tab are computed for today with the Lahiri ayanamsa.",
+    "festival": "Sharad Purnima, the brightest full moon of the year"
+  },
+  {
+    "entityId": "mangala",
+    "colors": [
+      "red",
+      "coral"
+    ],
+    "stones": [
+      "Red coral (Moonga)",
+      "Carnelian (a lesser substitute)"
+    ],
+    "herbs": [
+      "Khadira (catechu), its sacred wood for the fire"
+    ],
+    "metals": [
+      "Copper"
+    ],
+    "scents": [
+      "Sandalwood",
+      "Camphor"
+    ],
+    "timing": "Tuesday, the day of Mangala",
+    "element": "Fire",
+    "sphere": "Mars",
+    "planet": "Mars",
+    "day": "Tuesday",
+    "direction": "The south of the Navagraha mandala",
+    "numerology": 9,
+    "sacredNumbers": [
+      9
+    ],
+    "flowers": [
+      "Red oleander",
+      "Red hibiscus"
+    ],
+    "candleColor": "red",
+    "offerings": [
+      "Red lentils (toor dal), its grain of the navadhanya",
+      "Red oleander",
+      "Red hibiscus",
+      "Cloth of red",
+      "Ghee lamp"
+    ],
+    "sacredPlaces": [
+      "Vaitheeswaran Koil, its Navagraha temple near Kumbakonam, Tamil Nadu"
+    ],
+    "tools": [
+      "Mount: a ram",
+      "Bija mantra: Om Kraam Kreem Kraum Sah Bhaumaya Namah"
+    ],
+    "lore": [
+      "Called Bhauma, “son of the Earth” (Bhumi); in some tellings born from a drop of Shiva’s sweat.",
+      "A Tuesday that falls on Sankashti Chaturthi is Angaraki, the most auspicious of them.",
+      "In the sky: about 45 days a sign, a little under two years round the zodiac; his Vimshottari period lasts 7 years."
+    ],
+    "traditionNote": "Gem, grain, sacred wood, color, direction and mantra follow common Navagraha (Grahashanti) practice, which varies by region and family tradition. Weekdays are the grahas’ own varas; Rahu and Ketu take Saturday and Tuesday by custom. Positions in the Sidereal tab are computed for today with the Lahiri ayanamsa."
+  },
+  {
+    "entityId": "budha",
+    "colors": [
+      "green"
+    ],
+    "stones": [
+      "Emerald (Panna)",
+      "Peridot (a lesser substitute)"
+    ],
+    "herbs": [
+      "Apamarga (prickly chaff-flower), its sacred wood for the fire"
+    ],
+    "metals": [
+      "Bronze"
+    ],
+    "scents": [
+      "Sandalwood",
+      "Camphor"
+    ],
+    "timing": "Wednesday, the day of Budha",
+    "element": "Earth",
+    "sphere": "Mercury",
+    "planet": "Mercury",
+    "day": "Wednesday",
+    "direction": "The north-east of the Navagraha mandala",
+    "numerology": 5,
+    "sacredNumbers": [
+      5
+    ],
+    "flowers": [
+      "Green leaves",
+      "Tulsi"
+    ],
+    "candleColor": "green",
+    "offerings": [
+      "Green gram (moong), its grain of the navadhanya",
+      "Green leaves",
+      "Tulsi",
+      "Cloth of green",
+      "Ghee lamp"
+    ],
+    "sacredPlaces": [
+      "Thiruvenkadu Swetharanyeswarar, its Navagraha temple near Kumbakonam, Tamil Nadu"
+    ],
+    "tools": [
+      "Bija mantra: Om Braam Breem Braum Sah Budhaya Namah"
+    ],
+    "lore": [
+      "Son of Chandra and Tara, the wife of Brihaspati — a parentage that made him the prince of the grahas.",
+      "Not the Buddha: Budha means “the wise one”, and is the planet Mercury.",
+      "In the sky: always within 28° of the Sun; his Vimshottari period lasts 17 years."
+    ],
+    "traditionNote": "Gem, grain, sacred wood, color, direction and mantra follow common Navagraha (Grahashanti) practice, which varies by region and family tradition. Weekdays are the grahas’ own varas; Rahu and Ketu take Saturday and Tuesday by custom. Positions in the Sidereal tab are computed for today with the Lahiri ayanamsa."
+  },
+  {
+    "entityId": "guru",
+    "colors": [
+      "yellow",
+      "gold"
+    ],
+    "stones": [
+      "Yellow sapphire (Pukhraj)",
+      "Citrine (a lesser substitute)"
+    ],
+    "herbs": [
+      "Ashvattha (the sacred fig, peepal), its sacred wood for the fire"
+    ],
+    "metals": [
+      "Gold"
+    ],
+    "scents": [
+      "Sandalwood",
+      "Camphor"
+    ],
+    "timing": "Thursday, the day of Guru",
+    "element": "Ether",
+    "sphere": "Jupiter",
+    "planet": "Jupiter",
+    "day": "Thursday",
+    "direction": "The north of the Navagraha mandala",
+    "numerology": 3,
+    "sacredNumbers": [
+      3
+    ],
+    "flowers": [
+      "Yellow flowers",
+      "Champak"
+    ],
+    "candleColor": "yellow",
+    "offerings": [
+      "Chickpeas (chana dal), its grain of the navadhanya",
+      "Yellow flowers",
+      "Champak",
+      "Cloth of yellow",
+      "Ghee lamp"
+    ],
+    "sacredPlaces": [
+      "Alangudi Apatsahayesvarar, its Navagraha temple near Kumbakonam, Tamil Nadu"
+    ],
+    "tools": [
+      "Mount: an elephant",
+      "Bija mantra: Om Graam Greem Graum Sah Gurave Namah"
+    ],
+    "lore": [
+      "Brihaspati is the presiding deity of the nakshatra Pushya, the most auspicious of the twenty-seven.",
+      "Priest of the gods in the Rig Veda; his rival is Shukra, guru of the asuras.",
+      "In the sky: about a year a sign, twelve years round the zodiac; his Vimshottari period lasts 16 years."
+    ],
+    "traditionNote": "Gem, grain, sacred wood, color, direction and mantra follow common Navagraha (Grahashanti) practice, which varies by region and family tradition. Weekdays are the grahas’ own varas; Rahu and Ketu take Saturday and Tuesday by custom. Positions in the Sidereal tab are computed for today with the Lahiri ayanamsa."
+  },
+  {
+    "entityId": "shukra",
+    "colors": [
+      "white",
+      "pale pink"
+    ],
+    "stones": [
+      "Diamond (Heera)",
+      "White sapphire (a lesser substitute)"
+    ],
+    "herbs": [
+      "Udumbara (cluster fig), its sacred wood for the fire"
+    ],
+    "metals": [
+      "Silver"
+    ],
+    "scents": [
+      "Sandalwood",
+      "Camphor"
+    ],
+    "timing": "Friday, the day of Shukra",
+    "element": "Water",
+    "sphere": "Venus",
+    "planet": "Venus",
+    "day": "Friday",
+    "direction": "The east of the Navagraha mandala",
+    "numerology": 6,
+    "sacredNumbers": [
+      6
+    ],
+    "flowers": [
+      "White lotus",
+      "White flowers"
+    ],
+    "candleColor": "white",
+    "offerings": [
+      "Field beans (white beans), its grain of the navadhanya",
+      "White lotus",
+      "White flowers",
+      "Cloth of white",
+      "Ghee lamp"
+    ],
+    "sacredPlaces": [
+      "Kanjanur Agniswarar, its Navagraha temple near Kumbakonam, Tamil Nadu"
+    ],
+    "tools": [
+      "Bija mantra: Om Draam Dreem Draum Sah Shukraya Namah"
+    ],
+    "lore": [
+      "Shukracharya, son of the sage Bhrigu, held the Mrita Sanjivani — the secret of bringing the dead back to life.",
+      "Blind in one eye, by Vishnu’s blade of grass, in the story of King Bali’s gift.",
+      "In the sky: always within 47° of the Sun, the morning and evening star; his Vimshottari period lasts 20 years."
+    ],
+    "traditionNote": "Gem, grain, sacred wood, color, direction and mantra follow common Navagraha (Grahashanti) practice, which varies by region and family tradition. Weekdays are the grahas’ own varas; Rahu and Ketu take Saturday and Tuesday by custom. Positions in the Sidereal tab are computed for today with the Lahiri ayanamsa."
+  },
+  {
+    "entityId": "shani",
+    "colors": [
+      "black",
+      "dark blue"
+    ],
+    "stones": [
+      "Blue sapphire (Neelam)",
+      "Amethyst (a lesser substitute)"
+    ],
+    "herbs": [
+      "Shami, its sacred wood for the fire"
+    ],
+    "metals": [
+      "Iron"
+    ],
+    "scents": [
+      "Sesame oil lamp",
+      "Frankincense"
+    ],
+    "timing": "Saturday, the day of Shani, at dusk",
+    "element": "Air",
+    "sphere": "Saturn",
+    "planet": "Saturn",
+    "day": "Saturday",
+    "direction": "The west of the Navagraha mandala",
+    "numerology": 8,
+    "sacredNumbers": [
+      8
+    ],
+    "flowers": [
+      "Blue flowers (aparajita)"
+    ],
+    "candleColor": "black",
+    "offerings": [
+      "Black sesame, its grain of the navadhanya",
+      "Blue flowers (aparajita)",
+      "Cloth of black",
+      "Ghee lamp"
+    ],
+    "sacredPlaces": [
+      "Thirunallar Dharbaranyeswarar, its Navagraha temple near Kumbakonam, Tamil Nadu"
+    ],
+    "tools": [
+      "Mount: a crow",
+      "Bija mantra: Om Praam Preem Praum Sah Shanaye Namah"
+    ],
+    "lore": [
+      "Son of Surya and Chhaya, the Sun’s wife made of shadow; his gaze is said to have cost the infant Ganesha his head.",
+      "Sesame oil is poured over his image on Saturdays; crows, his mount, are fed.",
+      "In the sky: about two and a half years a sign — the seven and a half years of Sade Sati are his passage over the natal Moon and the signs either side; his Vimshottari period lasts 19 years."
+    ],
+    "traditionNote": "Gem, grain, sacred wood, color, direction and mantra follow common Navagraha (Grahashanti) practice, which varies by region and family tradition. Weekdays are the grahas’ own varas; Rahu and Ketu take Saturday and Tuesday by custom. Positions in the Sidereal tab are computed for today with the Lahiri ayanamsa.",
+    "festival": "Shani Jayanti, the new moon of Jyeshtha"
+  },
+  {
+    "entityId": "rahu",
+    "colors": [
+      "smoky blue",
+      "black"
+    ],
+    "stones": [
+      "Hessonite (Gomed)",
+      "Smoky quartz (a lesser substitute)"
+    ],
+    "herbs": [
+      "Durva grass, its sacred wood for the fire"
+    ],
+    "metals": [
+      "Lead"
+    ],
+    "scents": [
+      "Sandalwood",
+      "Camphor"
+    ],
+    "timing": "Saturday, the day given to Rahu, in Rahu Kalam",
+    "element": "Air",
+    "sphere": "Rahu",
+    "planet": "Rahu",
+    "day": "Saturday",
+    "direction": "The south-west of the Navagraha mandala",
+    "numerology": 4,
+    "sacredNumbers": [
+      4
+    ],
+    "flowers": [
+      "Blue flowers"
+    ],
+    "candleColor": "smoky blue",
+    "offerings": [
+      "Black gram (urad), its grain of the navadhanya",
+      "Blue flowers",
+      "Cloth of smoky blue",
+      "Ghee lamp"
+    ],
+    "sacredPlaces": [
+      "Thirunageswaram Naganathar, its Navagraha temple near Kumbakonam, Tamil Nadu"
+    ],
+    "tools": [
+      "Bija mantra: Om Bhraam Bhreem Bhraum Sah Rahave Namah"
+    ],
+    "lore": [
+      "At the churning of the ocean Svarbhanu slipped among the gods to drink the amrita; the Sun and Moon betrayed him, and Vishnu as Mohini cut off his head — but the nectar had made it immortal.",
+      "Rahu Kalam, the eighth of each day held unfit for new work, is his — and is when he is propitiated, often with Durga.",
+      "In the sky: the point where the Moon’s path crosses the Sun’s going north; eclipses happen only near it or Ketu. It moves backwards through the zodiac in 18.6 years; his Vimshottari period lasts 18 years."
+    ],
+    "traditionNote": "Gem, grain, sacred wood, color, direction and mantra follow common Navagraha (Grahashanti) practice, which varies by region and family tradition. Weekdays are the grahas’ own varas; Rahu and Ketu take Saturday and Tuesday by custom. Positions in the Sidereal tab are computed for today with the Lahiri ayanamsa.",
+    "festival": "Eclipses (grahana)"
+  },
+  {
+    "entityId": "ketu",
+    "colors": [
+      "smoky grey",
+      "many-coloured"
+    ],
+    "stones": [
+      "Cat’s eye (Lehsunia)",
+      "Tiger’s eye (a lesser substitute)"
+    ],
+    "herbs": [
+      "Kusha grass, its sacred wood for the fire"
+    ],
+    "metals": [],
+    "scents": [
+      "Sandalwood",
+      "Camphor"
+    ],
+    "timing": "Tuesday, the day given to Ketu",
+    "element": "Fire",
+    "sphere": "Ketu",
+    "planet": "Ketu",
+    "day": "Tuesday",
+    "direction": "The north-west of the Navagraha mandala",
+    "numerology": 7,
+    "sacredNumbers": [
+      7
+    ],
+    "flowers": [
+      "Many-coloured flowers"
+    ],
+    "candleColor": "smoky grey",
+    "offerings": [
+      "Horse gram (kulthi), its grain of the navadhanya",
+      "Many-coloured flowers",
+      "Cloth of smoky grey",
+      "Ghee lamp"
+    ],
+    "sacredPlaces": [
+      "Keezhaperumpallam Naganathar, its Navagraha temple near Kumbakonam, Tamil Nadu"
+    ],
+    "tools": [
+      "Bija mantra: Om Straam Streem Straum Sah Ketave Namah"
+    ],
+    "lore": [
+      "The body of Svarbhanu after Vishnu’s discus struck off its head; it too had tasted the amrita.",
+      "A flag (ketu) and a comet in older texts; the graha of the mystic and the renunciate.",
+      "In the sky: the point where the Moon’s path crosses the Sun’s going south, always opposite Rahu; his Vimshottari period lasts 7 years."
+    ],
+    "traditionNote": "Gem, grain, sacred wood, color, direction and mantra follow common Navagraha (Grahashanti) practice, which varies by region and family tradition. Weekdays are the grahas’ own varas; Rahu and Ketu take Saturday and Tuesday by custom. Positions in the Sidereal tab are computed for today with the Lahiri ayanamsa.",
+    "festival": "Eclipses (grahana)"
+  }
+]

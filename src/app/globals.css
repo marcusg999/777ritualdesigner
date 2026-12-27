@@ -451,3 +451,16 @@ h1, h2, h3 {
   border-color: var(--gold) !important;
   box-shadow: 0 0 0 1px var(--gold), 0 0 28px color-mix(in srgb, var(--gold) 25%, transparent);
 }
+
+/* The navigation scrolls sideways on a narrow phone, without a scrollbar, fading at its edges. */
+.nav-links {
+  scrollbar-width: none;
+}
+.nav-links::-webkit-scrollbar {
+  display: none;
+}
+@media (max-width: 639px) {
+  .nav-links {
+    mask-image: linear-gradient(to right, transparent 0, #000 10px, #000 calc(100% - 10px), transparent 100%);
+  }
+}

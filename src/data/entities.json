@@ -1912,5 +1912,84 @@
     "sphere": "Fire",
     "aliases": ["Erel"],
     "reasonsToInvoke": ["Will and drive", "Purifying by fire", "Passion and courage"]
+  },
+  {
+    "id": "surya", "name": "Surya", "tradition": "Hindu", "type": "deity",
+    "category": "Navagraha",
+    "description": "The Sun among the nine grahas — the soul (atma) of the cosmic man, king of the planets, giver of light, life and authority. He crosses one sidereal sign a month, and his entry into each (sankranti) marks the solar months.",
+    "tags": ["sun", "vitality", "authority", "father", "confidence", "health", "leadership", "navagraha", "jyotish"],
+    "sphere": "Sun",
+    "aliases": ["Ravi", "Aditya", "Surya Dev"],
+    "reasonsToInvoke": ["Vitality, health and good eyesight", "Confidence and recognition", "Authority and leadership", "Healing the bond with one’s father"]
+  },
+  {
+    "id": "chandra", "name": "Chandra", "tradition": "Hindu", "type": "deity",
+    "category": "Navagraha",
+    "description": "The Moon among the nine grahas — the mind (manas) of the cosmic man, the mother, feeling and nourishment. Each day he moves through about one of the twenty-seven nakshatras, his wives, and his phases make the tithis.",
+    "tags": ["moon", "mind", "emotions", "mother", "peace", "intuition", "sleep", "navagraha", "jyotish"],
+    "sphere": "Moon",
+    "aliases": ["Soma", "Chandrama"],
+    "reasonsToInvoke": ["Peace of mind and emotional balance", "Restful sleep", "Nurture and the bond with one’s mother", "Intuition and receptivity"]
+  },
+  {
+    "id": "mangala", "name": "Mangala", "tradition": "Hindu", "type": "deity",
+    "category": "Navagraha",
+    "description": "Mars among the nine grahas — strength, courage and the warrior’s fire; commander of the planets. Son of Bhumi, the Earth, he governs land, siblings, blood and decisive action.",
+    "tags": ["mars", "courage", "strength", "energy", "land", "property", "protection", "navagraha", "jyotish"],
+    "sphere": "Mars",
+    "aliases": ["Mangal", "Kuja", "Angaraka", "Bhauma"],
+    "reasonsToInvoke": ["Courage and drive", "Land, property and home", "Protection from accidents and conflict", "Easing Mangal dosha before marriage"]
+  },
+  {
+    "id": "budha", "name": "Budha", "tradition": "Hindu", "type": "deity",
+    "category": "Navagraha",
+    "description": "Mercury among the nine grahas — the prince, the intellect, speech, writing, commerce and wit. He never strays far from the Sun.",
+    "tags": ["mercury", "intellect", "speech", "learning", "commerce", "writing", "memory", "navagraha", "jyotish"],
+    "sphere": "Mercury",
+    "aliases": ["Saumya"],
+    "reasonsToInvoke": ["Clear speech and writing", "Study and examinations", "Trade and business", "Quick wit and memory"]
+  },
+  {
+    "id": "guru", "name": "Brihaspati", "tradition": "Hindu", "type": "deity",
+    "category": "Navagraha",
+    "description": "Jupiter among the nine grahas — the guru of the gods, priest and counsellor of Indra; wisdom, dharma, children, wealth and grace. The greatest benefic.",
+    "tags": ["jupiter", "wisdom", "teacher", "dharma", "wealth", "children", "grace", "expansion", "navagraha", "jyotish"],
+    "sphere": "Jupiter",
+    "aliases": ["Guru"],
+    "reasonsToInvoke": ["Wisdom and good counsel", "A teacher or the right path", "Children and family blessings", "Prosperity through right living"]
+  },
+  {
+    "id": "shukra", "name": "Shukra", "tradition": "Hindu", "type": "deity",
+    "category": "Navagraha",
+    "description": "Venus among the nine grahas — the guru of the asuras, master of the arts, of love, marriage, beauty, comfort and the knowledge that revives the dead.",
+    "tags": ["venus", "love", "marriage", "beauty", "arts", "luxury", "pleasure", "navagraha", "jyotish"],
+    "sphere": "Venus",
+    "aliases": ["Shukracharya", "Bhargava"],
+    "reasonsToInvoke": ["Love and a happy marriage", "Beauty, art and music", "Comfort and good things", "Harmony between partners"]
+  },
+  {
+    "id": "shani", "name": "Shani", "tradition": "Hindu", "type": "deity",
+    "category": "Navagraha",
+    "description": "Saturn among the nine grahas — the slow one (Shanaishchara), lord of time, karma, discipline, labour and endurance. Feared for his gaze, honoured as the just judge who rewards patience.",
+    "tags": ["saturn", "discipline", "karma", "justice", "patience", "endurance", "longevity", "navagraha", "jyotish"],
+    "sphere": "Saturn",
+    "aliases": ["Shani Dev", "Shanaishchara", "Sanaiscara"],
+    "reasonsToInvoke": ["Relief in hard times and during Sade Sati", "Patience and endurance", "Justice and fair reward for labour", "Long life"]
+  },
+  {
+    "id": "rahu", "name": "Rahu", "tradition": "Hindu", "type": "deity",
+    "category": "Navagraha",
+    "description": "The north node of the Moon — the head of the asura Svarbhanu, a shadow graha with no body of light, who swallows the Sun or Moon at an eclipse. Obsession, ambition, foreignness and sudden change; he acts like Saturn.",
+    "tags": ["rahu", "eclipse", "ambition", "obsession", "illusion", "foreign", "sudden change", "shadow", "navagraha", "jyotish"],
+    "sphere": "Rahu",
+    "reasonsToInvoke": ["Clarity through confusion and illusion", "Ambition and success abroad", "Easing Rahu’s period", "Protection from sudden upheaval"]
+  },
+  {
+    "id": "ketu", "name": "Ketu", "tradition": "Hindu", "type": "deity",
+    "category": "Navagraha",
+    "description": "The south node of the Moon — the headless body of Svarbhanu, a shadow graha of detachment, past karma, insight and liberation (moksha). He acts like Mars.",
+    "tags": ["ketu", "eclipse", "detachment", "moksha", "past karma", "insight", "liberation", "shadow", "navagraha", "jyotish"],
+    "sphere": "Ketu",
+    "reasonsToInvoke": ["Spiritual insight and detachment", "Release from old karma", "Liberation (moksha)", "Easing Ketu’s period"]
   }
 ]

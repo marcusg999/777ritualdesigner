@@ -85,3 +85,17 @@ describe('matchQuery', () => {
     expect(Array.isArray(result.entities)).toBe(true);
   });
 });
+
+describe('words that only look like a name', () => {
+  const grahas: Entity[] = [
+    { id: 'budha', name: 'Budha', tradition: 'Hindu', type: 'deity', description: 'Mercury', tags: ['Mercury'], sphere: 'Mercury' },
+    { id: 'shani', name: 'Shani', tradition: 'Hindu', type: 'deity', description: 'Saturn', tags: ['Saturn'], sphere: 'Saturn' },
+  ];
+  it('does not take the Buddha for Budha, or shanti for Shani', () => {
+    for (const q of ['Buddha', 'shanti', 'peace shanti']) {
+      expect(matchQuery(q, sampleIntents, grahas, false).primaryEntityNamed).toBe(false);
+    }
+    expect(matchQuery('Budha', sampleIntents, grahas, false).entities[0].name).toBe('Budha');
+    expect(matchQuery('Shani Dev', sampleIntents, grahas, false).entities[0].name).toBe('Shani');
+  });
+});

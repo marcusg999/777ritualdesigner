@@ -21,8 +21,10 @@ import {
   Seasons,
   SunPosition,
 } from 'astronomy-engine';
-import type { Correspondence, Entity } from './types';
+import type { Correspondence, Entity, Intent } from './types';
 import entitiesData from '@/data/entities.json';
+import intentsData from '@/data/intents.json';
+import { DEITY_NAKSHATRAS, INTENT_NAKSHATRAS, naturesFor, type NakshatraNature } from './jyotish';
 import { hinduFestivals, type HinduFestival, type Place } from './panchang';
 import { sexagenaryDay, ZODIAC_ANIMALS } from './chinese';
 
@@ -52,6 +54,8 @@ const PLANET_RE = '(?:Sun|Moon|Mars|Mercury|Jupiter|Venus|Saturn)';
 const ASTROLOGICAL_TRADITIONS = new Set(['Kabbalistic', 'Abrahamic', 'Goetia', 'HipHop', 'Modern', 'Animal Kingdom', 'Pop Culture']);
 const TRADITION = new Map((entitiesData as Entity[]).map((e) => [e.id, e.tradition]));
 const ENTITY_NAME = new Map((entitiesData as Entity[]).map((e) => [e.id, e.name]));
+const ENTITY = new Map((entitiesData as Entity[]).map((e) => [e.id, e]));
+const INTENT = new Map((intentsData as Intent[]).map((i) => [i.id, i]));
 
 type FixedEvent =
   | { kind: 'dec-solstice' | 'jun-solstice' | 'mar-equinox' | 'sep-equinox' }
@@ -95,6 +99,10 @@ export interface TimingPlan {
   planet?: Planet;
   /** A modern planet the working names, aligned through its traditional sign ruler. */
   planetVia?: string;
+  /** The natures of nakshatra that suit the work (Jyotish muhurta): soft for love, sharp for banishing… */
+  natures: NakshatraNature[];
+  /** Nakshatras whose deity is the power the working calls on, or a Hindu god's own (ids). */
+  ownNakshatras: string[];
 }
 
 // The outer planets have no hours, days or signs of their own in the
@@ -199,6 +207,16 @@ export function parseTiming(c: Correspondence): TimingPlan {
   const hinduDeity = c.entityId && TRADITION.get(c.entityId) === 'Hindu' ? ENTITY_NAME.get(c.entityId) : undefined;
   const aligned = c.eleke || hinduDeity || branches.length > 0 ? undefined : cyclePlanet(c.planet);
 
+  // What kind of work this is, for the Moon's mansion: the intent's own words, or the figure's.
+  const intent = c.intentId ? INTENT.get(c.intentId) : undefined;
+  const entity = c.entityId ? ENTITY.get(c.entityId) : undefined;
+  const words = intent
+    ? [intent.id, intent.label, ...intent.tags].join(' ')
+    : entity
+      ? [...entity.tags, ...(entity.reasonsToInvoke ?? [])].join(' ')
+      : '';
+  const ownNakshatras = intent ? (INTENT_NAKSHATRAS[intent.id] ?? []) : entity ? (DEITY_NAKSHATRAS[entity.name] ?? []) : [];
+
   return {
     weekdays,
     monthDays,
@@ -215,6 +233,8 @@ export function parseTiming(c: Correspondence): TimingPlan {
     hinduDeity,
     planet: aligned?.planet,
     planetVia: aligned?.via,
+    natures: naturesFor(words),
+    ownNakshatras,
   };
 }
 
