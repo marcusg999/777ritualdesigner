@@ -11,6 +11,31 @@ const STEMS = ['甲', '乙', '丙', '丁', '戊', '己', '庚', '辛', '壬', '�
 const BRANCHES = ['子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥'];
 const STEM_ELEMENTS = ['Wood', 'Fire', 'Earth', 'Metal', 'Water'];
 
+export type Phase = 'Wood' | 'Fire' | 'Earth' | 'Metal' | 'Water';
+/** Each animal's fixed element (the element of its earthly branch). */
+export const FIXED_ELEMENTS: Phase[] = [
+  'Water', 'Earth', 'Wood', 'Wood', 'Earth', 'Fire', 'Fire', 'Earth', 'Metal', 'Metal', 'Earth', 'Water',
+];
+/** The Five Phases: each feeds the next, and each controls the one after that. */
+export const GENERATES: Record<Phase, Phase> = { Wood: 'Fire', Fire: 'Earth', Earth: 'Metal', Metal: 'Water', Water: 'Wood' };
+export const CONTROLS: Record<Phase, Phase> = { Wood: 'Earth', Earth: 'Water', Water: 'Fire', Fire: 'Metal', Metal: 'Wood' };
+
+/** The element of a heavenly stem (0 = 甲). */
+export const stemElement = (stem: number) => STEM_ELEMENTS[Math.floor(stem / 2)] as Phase;
+
+export type BranchRelation = 'same' | 'trine' | 'friend' | 'clash' | 'none';
+// The secret friends (六合).
+const FRIEND = [1, 0, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2];
+
+/** How two animals stand to each other: one and the same, of a trine (三合), secret friends, or clashing (六冲). */
+export function branchRelation(a: number, b: number): BranchRelation {
+  if (a === b) return 'same';
+  if ((a + 6) % 12 === b) return 'clash';
+  if (a % 4 === b % 4) return 'trine';
+  if (FRIEND[a] === b) return 'friend';
+  return 'none';
+}
+
 const DAY = 86_400_000;
 
 export interface SexagenaryDay {
@@ -40,6 +65,12 @@ export function sexagenaryDay(day: Date): SexagenaryDay {
 export function yearAnimal(year: number): { animal: string; element: string } {
   const n = ((year - 4) % 60 + 60) % 60;
   return { animal: ZODIAC_ANIMALS[n % 12], element: STEM_ELEMENTS[Math.floor((n % 10) / 2)] };
+}
+
+/** The branch of the solar-term month (the month pillar): the Tiger's month opens at Lichun, the Sun at 315°. */
+export function solarMonthBranch(at: Date): number {
+  const lon = SunPosition(at).elon;
+  return (Math.floor((((lon - 315) % 360) + 360) % 360 / 30) + 2) % 12;
 }
 
 // The Chinese calendar is reckoned in Beijing time: UTC+8 since 1929, the
@@ -84,4 +115,38 @@ export function lunarNewYear(year: number): Date {
   const newYear = moons[leap === 1 || leap === 2 ? 3 : 2];
   const d = new Date(beijingDay(newYear) * DAY);
   return new Date(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
+}
+
+/** The Chinese year a local day belongs to: it begins at Lunar New Year. */
+export function chineseYearOf(day: Date): number {
+  return day >= lunarNewYear(day.getFullYear()) ? day.getFullYear() : day.getFullYear() - 1;
+}
+
+export interface AnimalYear {
+  /** The Gregorian year in which this Chinese year begins. */
+  year: number;
+  animal: string;
+  element: string;
+  /** Lunar New Year, and the last day before the next one. */
+  start: Date;
+  end: Date;
+}
+
+function animalYear(year: number): AnimalYear {
+  const next = lunarNewYear(year + 1);
+  return {
+    year,
+    ...yearAnimal(year),
+    start: lunarNewYear(year),
+    end: new Date(next.getFullYear(), next.getMonth(), next.getDate() - 1),
+  };
+}
+
+/** An animal's most recent past year, its current year if this is one, and its next. */
+export function animalYears(branch: number, now: Date): { past: AnimalYear; current?: AnimalYear; next: AnimalYear } {
+  const thisYear = chineseYearOf(now);
+  const sinceLatest = (((thisYear - 4 - branch) % 12) + 12) % 12;
+  const latest = thisYear - sinceLatest;
+  if (sinceLatest === 0) return { past: animalYear(latest - 12), current: animalYear(latest), next: animalYear(latest + 12) };
+  return { past: animalYear(latest), next: animalYear(latest + 12) };
 }

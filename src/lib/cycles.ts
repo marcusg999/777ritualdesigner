@@ -10,15 +10,29 @@
  */
 import { Body, Ecliptic, EclipticGeoMoon, GeoVector, SunPosition } from 'astronomy-engine';
 import {
+  CONTROLS,
+  FIXED_ELEMENTS,
+  GENERATES,
+  ZODIAC_ANIMALS,
+  branchRelation,
+  chineseYearOf,
+  sexagenaryDay,
+  solarMonthBranch,
+  stemElement,
+} from './chinese';
+import { hinduFestivals, sunriseOn, tithiAt, tithiName, type HinduFestival, type Place } from './panchang';
+import {
   DAY_RULER,
   SIGNS,
   WEEKDAYS,
   addDays,
   evaluationTime,
+  localDay,
   moonInfo,
   moonMatches,
   planetaryHours,
   qualifyingDays,
+  sunSign,
   voidsOn,
   type DateSuggestion,
   type MoonPreference,
@@ -91,7 +105,9 @@ export function isRetrograde(planet: Planet, at: Date): boolean {
   return d < 0;
 }
 
-export type Cycle = 'hour' | 'day' | 'moon' | 'phase' | 'sun' | 'planet' | 'motion';
+export type Cycle =
+  | 'hour' | 'day' | 'moon' | 'phase' | 'sun' | 'planet' | 'motion'
+  | 'tithi' | 'festival' | 'month' | 'year';
 
 export interface CycleLayer {
   cycle: Cycle;
@@ -102,7 +118,9 @@ export interface CycleLayer {
 }
 
 export interface Alignment {
-  planet: Planet;
+  /** What the cycles are read for: a planet, a Hindu deity, a zodiac animal. */
+  for: string;
+  planet?: Planet;
   layers: CycleLayer[];
   inHarmony: number;
   against: number;
@@ -163,12 +181,169 @@ export function alignment(planet: Planet, at: Date, moonPrefs: MoonPreference[] 
     if (isRetrograde(planet, at)) layers.push({ cycle: 'motion', label: `${planet} retrograde`, aligned: false });
   }
 
+  return tally(planet, layers, planet);
+}
+
+function tally(forWhom: string, layers: CycleLayer[], planet?: Planet): Alignment {
   return {
+    for: forWhom,
     planet,
     layers,
     inHarmony: layers.filter((l) => l.aligned === true).length,
     against: layers.filter((l) => l.aligned === false).length,
   };
+}
+
+// ─── The Hindu calendar ─────────────────────────────────────────────────────
+
+/** The tithis kept for each deity every month (1–15 the waxing half, 16–30 the waning). */
+const SACRED_TITHIS: Record<string, Array<{ tithi: number; name: string }>> = {
+  Ganesha: [{ tithi: 4, name: 'Vinayaka Chaturthi' }, { tithi: 19, name: 'Sankashti Chaturthi' }],
+  Shiva: [
+    { tithi: 13, name: 'Pradosh' },
+    { tithi: 28, name: 'Pradosh' },
+    { tithi: 29, name: 'Masik Shivaratri' },
+  ],
+  Durga: [{ tithi: 8, name: 'Masik Durgashtami' }],
+  Kali: [{ tithi: 30, name: 'Amavasya, the new moon' }],
+  Lakshmi: [{ tithi: 15, name: 'Purnima, the full moon' }],
+  Saraswati: [{ tithi: 5, name: 'Shukla Panchami' }],
+};
+
+/**
+ * How a day stands for a Hindu deity: their weekday (vara), a tithi sacred to
+ * them in force that day, and their festival if it is kept on it.
+ */
+export function hinduAlignment(
+  deity: string,
+  weekdays: number[],
+  day: Date,
+  place?: Place | null,
+  festival?: HinduFestival
+): Alignment {
+  const layers: CycleLayer[] = [];
+  if (weekdays.length > 0) {
+    const theirs = weekdays.includes(day.getDay());
+    layers.push({
+      cycle: 'day',
+      label: theirs ? `${WEEKDAYS[day.getDay()]} · ${deity}’s day` : WEEKDAYS[day.getDay()],
+      aligned: theirs ? true : null,
+    });
+  }
+  // The tithi at sunrise names the day; one that begins before evening is kept that night.
+  const atSunrise = tithiAt(sunriseOn(day, place));
+  const atEvening = tithiAt(new Date(day.getFullYear(), day.getMonth(), day.getDate(), 21));
+  const sacred = (SACRED_TITHIS[deity] ?? []).find((s) => s.tithi === atSunrise || s.tithi === atEvening);
+  layers.push({
+    cycle: 'tithi',
+    label: sacred
+      ? sacred.name.startsWith(tithiName(sacred.tithi))
+        ? sacred.name
+        : `${tithiName(sacred.tithi)} — ${sacred.name}`
+      : `Tithi ${tithiName(atSunrise)}`,
+    aligned: sacred ? true : null,
+  });
+  if (festival) layers.push({ cycle: 'festival', label: festival.name, aligned: true });
+  return tally(deity, layers);
+}
+
+// ─── The Chinese calendar ───────────────────────────────────────────────────
+
+const RELATION_ALIGNED = { same: true, trine: true, friend: true, clash: false, none: null } as const;
+
+function relationText(of: number, animal: number, what: string): string {
+  const r = branchRelation(of, animal);
+  const name = ZODIAC_ANIMALS[of];
+  if (r === 'same') return `the ${name}’s own ${what}`;
+  if (r === 'trine') return `the ${name}’s ${what}, of its trine`;
+  if (r === 'friend') return `the ${name}’s ${what}, its secret friend`;
+  if (r === 'clash') return `the ${name}’s ${what}, its clash`;
+  return `the ${name}’s ${what}`;
+}
+
+/**
+ * How a moment stands for a zodiac animal: the day — on the animal's own days,
+ * its heavenly stem's element against the animal's in the Five Phases — and
+ * the solar-term month and the year, as its own, its trine or friend, or its clash.
+ */
+export function chineseAlignment(animal: number, at: Date, withHour = false): Alignment {
+  const layers: CycleLayer[] = [];
+  const name = ZODIAC_ANIMALS[animal];
+  if (withHour) {
+    const hour = Math.floor(((at.getHours() + 1) % 24) / 2);
+    layers.push({
+      cycle: 'hour',
+      label: `Hour of the ${ZODIAC_ANIMALS[hour]}`,
+      aligned: RELATION_ALIGNED[branchRelation(hour, animal)],
+    });
+  }
+
+  const day = sexagenaryDay(at);
+  if (day.branch === animal) {
+    const stem = stemElement(day.stem);
+    const own = FIXED_ELEMENTS[animal];
+    const [text, aligned] =
+      stem === own
+        ? [`${stem} on ${own} — the ${name} in its own element`, true]
+        : GENERATES[stem] === own
+          ? [`${stem} feeds the ${name}’s ${own}`, true]
+          : CONTROLS[stem] === own
+            ? [`${stem} masters the ${name}’s ${own}`, false]
+            : GENERATES[own] === stem
+              ? [`the ${name}’s ${own} feeds ${stem}`, null]
+              : [`the ${name}’s ${own} masters ${stem}`, null];
+    layers.push({ cycle: 'day', label: `${day.name} · ${text}`, aligned });
+  } else {
+    layers.push({
+      cycle: 'day',
+      label: `${day.name} · ${relationText(day.branch, animal, 'day')}`,
+      aligned: RELATION_ALIGNED[branchRelation(day.branch, animal)],
+    });
+  }
+
+  const month = solarMonthBranch(at);
+  layers.push({
+    cycle: 'month',
+    label: `${relationText(month, animal, 'month')}`.replace(/^t/, 'T'),
+    aligned: RELATION_ALIGNED[branchRelation(month, animal)],
+  });
+
+  const yearBranch = (((chineseYearOf(at) - 4) % 12) + 12) % 12;
+  const yr = branchRelation(yearBranch, animal);
+  layers.push({
+    cycle: 'year',
+    // The animal's own year (běnmìngnián) is traditionally a testing one, not a blessing.
+    label: yr === 'same' ? `The ${name}’s own year — běnmìngnián, a year of testing` : relationText(yearBranch, animal, 'year').replace(/^t/, 'T'),
+    aligned: yr === 'same' ? null : RELATION_ALIGNED[yr],
+  });
+  return tally(`the ${name}`, layers);
+}
+
+// ─── Any working ────────────────────────────────────────────────────────────
+
+/** How a working's own calendar stands on a day — Western, Hindu or Chinese. */
+export function alignmentFor(
+  plan: TimingPlan,
+  date: Date,
+  place?: Place | null,
+  festival?: HinduFestival
+): Alignment | undefined {
+  if (plan.hinduDeity) return hinduAlignment(plan.hinduDeity, plan.weekdays, date, place, festival);
+  if (plan.branches.length > 0) return chineseAlignment(plan.branches[0], evaluationTime(date, plan.timeOfDay));
+  if (plan.planet) return alignment(plan.planet, evaluationTime(date, plan.timeOfDay), plan.moon);
+  return undefined;
+}
+
+/** How a working's cycles stand right now. */
+export function alignmentNow(plan: TimingPlan, now: Date, place?: Place | null): Alignment | undefined {
+  if (plan.hinduDeity) {
+    const today = localDay(now);
+    const [festival] = hinduFestivals(today, addDays(today, 1), place, plan.hinduDeity);
+    return hinduAlignment(plan.hinduDeity, plan.weekdays, today, place, festival);
+  }
+  if (plan.branches.length > 0) return chineseAlignment(plan.branches[0], now, true);
+  if (plan.planet) return cyclesNow(plan.planet, now, place);
+  return undefined;
 }
 
 /** The planetary hour in force at a moment, at a place. */
@@ -193,24 +368,70 @@ export function cyclesNow(planet: Planet, now: Date, place?: { lat: number; lon:
 
 export type AlignedSuggestion = DateSuggestion & { alignment: Alignment };
 
+const net = (a: Alignment) => a.inHarmony - a.against;
+const key = (d: Date) => `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
+
 /**
  * Of the days in the window that meet the working's own conditions, the one
- * whose cycles stand most in harmony with its planet — earliest on a tie, and
- * never one whose working time falls while the moon is void of course.
+ * whose cycles stand most in harmony — earliest on a tie. For a Western
+ * working these are its planet's cycles, and never a day whose working time
+ * falls while the moon is void of course; for a Hindu deity, its weekday,
+ * tithis and festivals; for a zodiac animal, its own days in the sixty-day
+ * cycle, judged by the Five Phases, the month and the year.
  */
-export function mostAlignedDate(plan: TimingPlan, from: Date, days = 180): AlignedSuggestion | undefined {
-  if (!plan.planet || plan.fixedEvents.length > 0) return undefined;
+export function mostAlignedDate(
+  plan: TimingPlan,
+  from: Date,
+  { days = 180, place }: { days?: number; place?: Place | null } = {}
+): AlignedSuggestion | undefined {
+  if (plan.fixedEvents.length > 0) return undefined;
+  if (plan.hinduDeity) return mostAlignedHindu(plan, from, days, place);
+  if (plan.branches.length > 0) {
+    const ranked = qualifyingDays(plan, from, days)
+      .map((ev) => ({ ...ev.suggestion, voids: [], alignment: alignmentFor(plan, ev.suggestion.date)! }))
+      .sort((a, b) => net(b.alignment) - net(a.alignment) || a.date.getTime() - b.date.getTime());
+    return ranked[0];
+  }
+  if (!plan.planet) return undefined;
   const planet = plan.planet;
   const ranked = qualifyingDays(plan, from, days)
     .map((ev) => ({ ...ev, alignment: alignment(planet, evaluationTime(ev.suggestion.date, plan.timeOfDay), plan.moon) }))
     .sort(
-      (a, b) =>
-        b.alignment.inHarmony - b.alignment.against - (a.alignment.inHarmony - a.alignment.against) ||
-        a.suggestion.date.getTime() - b.suggestion.date.getTime()
+      (a, b) => net(b.alignment) - net(a.alignment) || a.suggestion.date.getTime() - b.suggestion.date.getTime()
     );
   for (const ev of ranked.slice(0, 20)) {
     const voids = voidsOn(plan, ev.suggestion.date);
     if (!voids.voidAtWorking || ev.fixedOccasion) return { ...ev.suggestion, ...voids, alignment: ev.alignment };
   }
   return undefined;
+}
+
+function mostAlignedHindu(plan: TimingPlan, from: Date, days: number, place?: Place | null): AlignedSuggestion | undefined {
+  const start = localDay(from);
+  const festivals = new Map(
+    hinduFestivals(start, addDays(start, days), place, plan.hinduDeity).map((f) => [key(f.date), f])
+  );
+  let best: AlignedSuggestion | undefined;
+  let bestScore = 0;
+  for (let i = 0; i < days; i++) {
+    const day = addDays(start, i);
+    const festival = festivals.get(key(day));
+    const a = hinduAlignment(plan.hinduDeity!, plan.weekdays, day, place, festival);
+    // A festival is the deity's great day, so it outranks a weekday and a tithi together.
+    const score = net(a) + (festival ? 2 : 0);
+    if (score > bestScore) {
+      bestScore = score;
+      best = {
+        date: day,
+        score,
+        reasons: festival ? [festival.name] : [],
+        moon: moonInfo(evaluationTime(day, plan.timeOfDay)),
+        sign: sunSign(new Date(day.getFullYear(), day.getMonth(), day.getDate(), 12)),
+        voids: [],
+        festival,
+        alignment: a,
+      };
+    }
+  }
+  return best;
 }

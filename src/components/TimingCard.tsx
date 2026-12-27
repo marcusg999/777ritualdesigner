@@ -3,7 +3,6 @@
 import { useMemo, useState, useSyncExternalStore } from 'react';
 import type { Correspondence } from '@/lib/types';
 import {
-  evaluationTime,
   moonInfo,
   parseTiming,
   planetaryHours,
@@ -14,7 +13,7 @@ import {
   type PlanetaryHour,
 } from '@/lib/timing';
 import { getLocationSnapshot, getServerLocation, subscribeLocation } from '@/lib/location';
-import { alignment, cyclesNow, mostAlignedDate, type Alignment } from '@/lib/cycles';
+import { alignmentFor, alignmentNow, mostAlignedDate, type Alignment } from '@/lib/cycles';
 import { formatTime, HoursFor, LocationControls, MoonGlyph, timeOn, voidOnDay } from './Sky';
 
 interface TimingCardProps {
@@ -64,7 +63,7 @@ function CycleChips({ a }: { a: Alignment }) {
         ))}
       </div>
       <p className="text-xs text-foreground/50">
-        {a.inHarmony} {a.inHarmony === 1 ? 'cycle' : 'cycles'} in harmony with {a.planet}
+        {a.inHarmony} {a.inHarmony === 1 ? 'cycle' : 'cycles'} in harmony with {a.for}
         {a.against > 0 && ` · ${a.against} against`}
       </p>
     </div>
@@ -160,10 +159,12 @@ export default function TimingCard({ correspondences: c }: TimingCardProps) {
 
   // The cycles — hour, day, the Moon's sign and phase, the Sun's sign and the
   // planet's own condition — judged at each day's working time.
-  const cyclesFor = (date: Date) =>
-    plan.planet ? alignment(plan.planet, evaluationTime(date, plan.timeOfDay), plan.moon) : undefined;
-  const best = useMemo(() => mostAlignedDate(plan, now), [plan, now]);
-  const skyNow = useMemo(() => (plan.planet ? cyclesNow(plan.planet, now, location) : undefined), [plan.planet, now, location]);
+  const cyclesFor = (s: DateSuggestion) => alignmentFor(plan, s.date, place, s.festival);
+  const best = useMemo(() => mostAlignedDate(plan, now, { place }), [plan, now, place]);
+  const skyNow = useMemo(
+    () => alignmentNow(plan, now, plan.hinduDeity ? place : location),
+    [plan, now, place, location]
+  );
   // The most aligned date leads the list, unless it is already one of the next dates.
   const listed = useMemo(
     () => (best && !suggestions.some((s) => s.date.getTime() === best.date.getTime()) ? [best, ...suggestions] : suggestions),
@@ -200,7 +201,7 @@ export default function TimingCard({ correspondences: c }: TimingCardProps) {
       {skyNow && (
         <div className="space-y-2">
           <p className="section-label">
-            The cycles now, for {skyNow.planet}
+            The cycles now, for {skyNow.for}
             {plan.planetVia && ` (through ${plan.planetVia})`}
           </p>
           <CycleChips a={skyNow} />
@@ -216,7 +217,7 @@ export default function TimingCard({ correspondences: c }: TimingCardProps) {
               now={now}
               hours={hoursByDay?.[i]}
               planets={plan.hourPlanets}
-              cycles={best && s.date.getTime() === best.date.getTime() ? best.alignment : cyclesFor(s.date)}
+              cycles={best && s.date.getTime() === best.date.getTime() ? best.alignment : cyclesFor(s)}
               highlight={best && s.date.getTime() === best.date.getTime() ? 'Most aligned in the next six months' : undefined}
             />
           ))}
@@ -246,6 +247,10 @@ export default function TimingCard({ correspondences: c }: TimingCardProps) {
         at {plan.timeOfDay ?? '9 pm'} on each day.
         {plan.hinduDeity &&
           ` ${plan.hinduDeity}’s festivals follow the Panchang, as in the Almanac: each is kept on the day its tithi (lunar day) holds at its appointed hour, reckoned from ${location ? 'sunrise at your location' : 'a 6 am sunrise until you share a location'}, so dates can differ by a day from those published for India.`}
+        {plan.hinduDeity &&
+          ` The most aligned date is the day in the next six months on which most of ${plan.hinduDeity}’s observances meet: their weekday, a tithi sacred to them each month, and their festivals.`}
+        {plan.branches.length > 0 &&
+          ' The most aligned date is the animal’s day in the next six months that the Five Phases favour most: its heavenly stem the same element as the animal or feeding it, in a solar-term month and a year of the animal, its trine or its secret friend rather than its clash.'}
         {plan.planet &&
           ` Each cycle has a ruling planet — the hour and the day in the Chaldean order, the Moon's and the Sun's signs by their traditional rulers — and a working stands in harmony when they are ruled by its planet${plan.planetVia ? ` (${plan.planetVia} works through ${plan.planet}, the old ruler of its sign)` : ''}, and when that planet is strong in its own sign or exaltation and moving direct. The most aligned date is the day in the next six months, of those meeting the working's own conditions, where most cycles agree.`}
         {plan.observesVoidMoon &&
