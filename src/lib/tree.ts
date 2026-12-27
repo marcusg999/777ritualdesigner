@@ -351,11 +351,59 @@ export type GodColumn = keyof Sephirah['gods'];
 export const GOD_COLUMNS: Record<GodColumn, string> = { greek: 'Greek', roman: 'Roman', egyptian: 'Egyptian', hindu: 'Hindu' };
 
 export interface TreePlace {
-  sephirah: Sephirah;
-  /** Which of 777's lists names it: "Greek gods", "Archangel"… */
+  /** The sephirah or path, as a reader would name it: "Binah", "The 15th path, Heh". */
+  place: string;
+  /** The Tree, opened at that place. */
+  href: string;
+  /** What it is there: "Greek gods in 777", "Archangel of Aries"… */
   role: string;
   /** The name as 777 gives it, e.g. "Artemis of Ephesus". */
   as: string;
+}
+
+/**
+ * The archangel and angel of each path's sign, planet or element, from the
+ * Golden Dawn's tables in 777. Signs: the archangels of the signs and the
+ * "lesser assistant angels". Planets: the archangel of the sephirah the planet
+ * rules, and the angel of its day from the Heptameron. Elements: the archangel
+ * of the quarter, and the Golden Dawn's angel of the element.
+ */
+export const PATH_ANGELS: Record<string, { archangel: string; angel: string }> = {
+  Air: { archangel: 'Raphael', angel: 'Chassan' },
+  Water: { archangel: 'Gabriel', angel: 'Taliahad' },
+  Fire: { archangel: 'Michael', angel: 'Aral' },
+  Saturn: { archangel: 'Tzaphkiel', angel: 'Cassiel' },
+  Jupiter: { archangel: 'Tzadkiel', angel: 'Sachiel' },
+  Mars: { archangel: 'Kamael', angel: 'Samael' },
+  Sun: { archangel: 'Raphael', angel: 'Michael' },
+  Venus: { archangel: 'Haniel', angel: 'Anael' },
+  Mercury: { archangel: 'Michael', angel: 'Raphael' },
+  Moon: { archangel: 'Gabriel', angel: 'Gabriel' },
+  Aries: { archangel: 'Malchidiel', angel: 'Sharhiel' },
+  Taurus: { archangel: 'Asmodel', angel: 'Araziel' },
+  Gemini: { archangel: 'Ambriel', angel: 'Saraiel' },
+  Cancer: { archangel: 'Muriel', angel: 'Pakiel' },
+  Leo: { archangel: 'Verchiel', angel: 'Sharatiel' },
+  Virgo: { archangel: 'Hamaliel', angel: 'Shelathiel' },
+  Libra: { archangel: 'Zuriel', angel: 'Chedeqiel' },
+  Scorpio: { archangel: 'Barchiel', angel: 'Saitziel' },
+  Sagittarius: { archangel: 'Advachiel', angel: 'Saritiel' },
+  Capricorn: { archangel: 'Hanael', angel: 'Semaqiel' },
+  Aquarius: { archangel: 'Cambriel', angel: 'Tzakmaqiel' },
+  Pisces: { archangel: 'Amnitziel', angel: 'Vakabiel' },
+};
+
+const ordinal = (n: number) => `${n}${n % 100 >= 11 && n % 100 <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] ?? 'th'}`;
+
+/** A path's archangel and angel, with their Library entries. */
+export function angelsOfPath(p: Path) {
+  const { archangel, angel } = PATH_ANGELS[p.attribution];
+  return {
+    archangel,
+    angel,
+    archangelEntity: entityNamed(`Archangel ${archangel}`),
+    angelEntity: entityNamed(angel) ?? entityNamed(`Archangel ${angel}`),
+  };
 }
 
 let placesIndex: Map<string, TreePlace[]> | undefined;
@@ -366,20 +414,29 @@ export function treePlacesOf(entityId: string): TreePlace[] {
     const index = new Map<string, TreePlace[]>();
     const add = (id: string, place: TreePlace) => {
       const list = index.get(id) ?? [];
-      // One line per sephirah and list, even if a name mentions the figure twice.
-      if (!list.some((p) => p.sephirah.id === place.sephirah.id && p.role === place.role)) list.push(place);
+      // One line per place and list, even if a name mentions the figure twice.
+      if (!list.some((p) => p.href === place.href && p.role === place.role)) list.push(place);
       index.set(id, list);
     };
     for (const s of SEPHIROTH) {
+      const at = { place: s.name, href: `/tree/?sephirah=${s.id}` };
       const angel = s.archangel && entityNamed(`Archangel ${s.archangel}`);
-      if (angel) add(angel.id, { sephirah: s, role: 'Archangel', as: s.archangel! });
+      if (angel) add(angel.id, { ...at, role: 'Archangel in 777', as: s.archangel! });
       for (const column of Object.keys(GOD_COLUMNS) as GodColumn[]) {
         for (const name of s.gods[column]) {
           for (const part of namedParts(name)) {
-            if (part.entity) add(part.entity.id, { sephirah: s, role: `${GOD_COLUMNS[column]} gods`, as: name });
+            if (part.entity) add(part.entity.id, { ...at, role: `${GOD_COLUMNS[column]} gods in 777`, as: name });
           }
         }
       }
+    }
+    for (const p of PATHS) {
+      const angels = angelsOfPath(p);
+      const at = { place: `The ${ordinal(p.number)} path, ${p.letter}`, href: `/tree/?path=${p.number}` };
+      const of = p.attribution === 'Sun' || p.attribution === 'Moon' ? `the ${p.attribution}` : p.attribution;
+      const both = angels.archangel === angels.angel;
+      if (angels.archangelEntity) add(angels.archangelEntity.id, { ...at, role: `${both ? 'Archangel and angel' : 'Archangel'} of ${of}`, as: angels.archangel });
+      if (angels.angelEntity && !both) add(angels.angelEntity.id, { ...at, role: `Angel of ${of}`, as: angels.angel });
     }
     placesIndex = index;
   }

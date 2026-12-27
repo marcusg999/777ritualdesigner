@@ -46,14 +46,15 @@ function TreeLinks({ entity }: { entity: Entity }) {
       <ul className="space-y-0.5">
         {places.length > 0
           ? places.map((p) => (
-              <li key={`${p.sephirah.id}-${p.role}`} className="text-sm text-foreground/60 flex gap-1.5">
+              <li key={`${p.href}-${p.role}`} className="text-sm text-foreground/60 flex gap-1.5">
                 <span className="text-gold/50 shrink-0">·</span>
                 <span>
-                  <Link href={`/tree/?sephirah=${p.sephirah.id}`} className="text-gold hover:underline">
-                    {p.sephirah.name}
+                  <Link href={p.href} className="text-gold hover:underline">
+                    {p.place}
                   </Link>{' '}
                   <span className="text-foreground/45">
-                    — {p.role} in 777{p.as !== entity.name ? `, as “${p.as}”` : ''}
+                    — {p.role}
+                    {entity.name.includes(p.as) ? '' : `, as “${p.as}”`}
                   </span>
                 </span>
               </li>

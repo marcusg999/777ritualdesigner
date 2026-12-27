@@ -1692,5 +1692,225 @@
     "sphere": "Hod",
     "aliases": ["Anjaneya", "Bajrang Bali", "Maruti"],
     "reasonsToInvoke": ["Courage and strength", "Protection from fear and harm", "Devoted service"]
+  },
+  {
+    "id": "malchidiel", "name": "Archangel Malchidiel", "tradition": "Kabbalistic", "type": "angel",
+    "description": "Archangel of Aries in the Golden Dawn’s tables, set over the 15th path (Heh, The Emperor) on the Tree of Life. He governs the sign as a whole while the Sun passes through it, 21 March – 19 April, and so the fire of Aries and the work of its ruler, Mars.",
+    "tags": ["aries", "zodiac", "fire", "mars", "initiative", "courage", "beginnings", "leadership"],
+    "sphere": "Aries",
+    "reasonsToInvoke": ["Beginning a venture", "Courage to take the lead", "Fresh energy after a stall"]
+  },
+  {
+    "id": "sharhiel", "name": "Sharhiel", "tradition": "Kabbalistic", "type": "angel",
+    "description": "The lesser angel of Aries, who serves the sign’s archangel, Malchidiel, on the 15th path (Heh, The Emperor). Where the archangel holds the whole sign, the lesser angel is called on for its everyday work.",
+    "tags": ["aries", "zodiac", "fire", "initiative", "courage", "beginnings"],
+    "sphere": "Aries",
+    "reasonsToInvoke": ["Beginning a venture", "Fresh energy after a stall"]
+  },
+  {
+    "id": "asmodel", "name": "Archangel Asmodel", "tradition": "Kabbalistic", "type": "angel",
+    "description": "Archangel of Taurus in the Golden Dawn’s tables, set over the 16th path (Vav, The Hierophant) on the Tree of Life. He governs the sign as a whole while the Sun passes through it, 20 April – 20 May, and so the earth of Taurus and the work of its ruler, Venus.",
+    "tags": ["taurus", "zodiac", "earth", "venus", "stability", "security", "patience", "pleasure"],
+    "sphere": "Taurus",
+    "reasonsToInvoke": ["Steadiness and patience", "Building material security", "Enjoying the body and the senses"]
+  },
+  {
+    "id": "araziel", "name": "Araziel", "tradition": "Kabbalistic", "type": "angel",
+    "description": "The lesser angel of Taurus, who serves the sign’s archangel, Asmodel, on the 16th path (Vav, The Hierophant). Where the archangel holds the whole sign, the lesser angel is called on for its everyday work.",
+    "tags": ["taurus", "zodiac", "earth", "stability", "security", "patience"],
+    "sphere": "Taurus",
+    "reasonsToInvoke": ["Steadiness and patience", "Enjoying the body and the senses"]
+  },
+  {
+    "id": "ambriel", "name": "Archangel Ambriel", "tradition": "Kabbalistic", "type": "angel",
+    "description": "Archangel of Gemini in the Golden Dawn’s tables, set over the 17th path (Zayin, The Lovers) on the Tree of Life. He governs the sign as a whole while the Sun passes through it, 21 May – 20 June, and so the air of Gemini and the work of its ruler, Mercury.",
+    "tags": ["gemini", "zodiac", "air", "mercury", "communication", "learning", "choice", "versatility"],
+    "sphere": "Gemini",
+    "reasonsToInvoke": ["Clear communication", "Learning quickly", "Choosing between two paths"]
+  },
+  {
+    "id": "saraiel", "name": "Saraiel", "tradition": "Kabbalistic", "type": "angel",
+    "description": "The lesser angel of Gemini, who serves the sign’s archangel, Ambriel, on the 17th path (Zayin, The Lovers). Where the archangel holds the whole sign, the lesser angel is called on for its everyday work.",
+    "tags": ["gemini", "zodiac", "air", "communication", "learning", "choice"],
+    "sphere": "Gemini",
+    "reasonsToInvoke": ["Clear communication", "Choosing between two paths"]
+  },
+  {
+    "id": "muriel", "name": "Archangel Muriel", "tradition": "Kabbalistic", "type": "angel",
+    "description": "Archangel of Cancer in the Golden Dawn’s tables, set over the 18th path (Cheth, The Chariot) on the Tree of Life. He governs the sign as a whole while the Sun passes through it, 21 June – 22 July, and so the water of Cancer and the work of its ruler, Moon.",
+    "tags": ["cancer", "zodiac", "water", "moon", "home", "family", "protection", "nurture"],
+    "sphere": "Cancer",
+    "reasonsToInvoke": ["Protecting home and family", "Emotional care and nurture", "A safe place to grow"]
+  },
+  {
+    "id": "pakiel", "name": "Pakiel", "tradition": "Kabbalistic", "type": "angel",
+    "description": "The lesser angel of Cancer, who serves the sign’s archangel, Muriel, on the 18th path (Cheth, The Chariot). Where the archangel holds the whole sign, the lesser angel is called on for its everyday work.",
+    "tags": ["cancer", "zodiac", "water", "home", "family", "protection"],
+    "sphere": "Cancer",
+    "reasonsToInvoke": ["Protecting home and family", "A safe place to grow"]
+  },
+  {
+    "id": "verchiel", "name": "Archangel Verchiel", "tradition": "Kabbalistic", "type": "angel",
+    "description": "Archangel of Leo in the Golden Dawn’s tables, set over the 19th path (Teth, Strength) on the Tree of Life. He governs the sign as a whole while the Sun passes through it, 23 July – 22 August, and so the fire of Leo and the work of its ruler, Sun.",
+    "tags": ["leo", "zodiac", "fire", "sun", "confidence", "creativity", "generosity", "courage"],
+    "sphere": "Leo",
+    "reasonsToInvoke": ["Confidence and self-expression", "Creative work", "Generosity and warmth"]
+  },
+  {
+    "id": "sharatiel", "name": "Sharatiel", "tradition": "Kabbalistic", "type": "angel",
+    "description": "The lesser angel of Leo, who serves the sign’s archangel, Verchiel, on the 19th path (Teth, Strength). Where the archangel holds the whole sign, the lesser angel is called on for its everyday work.",
+    "tags": ["leo", "zodiac", "fire", "confidence", "creativity", "generosity"],
+    "sphere": "Leo",
+    "reasonsToInvoke": ["Confidence and self-expression", "Generosity and warmth"]
+  },
+  {
+    "id": "hamaliel", "name": "Archangel Hamaliel", "tradition": "Kabbalistic", "type": "angel",
+    "description": "Archangel of Virgo in the Golden Dawn’s tables, set over the 20th path (Yod, The Hermit) on the Tree of Life. He governs the sign as a whole while the Sun passes through it, 23 August – 22 September, and so the earth of Virgo and the work of its ruler, Mercury.",
+    "tags": ["virgo", "zodiac", "earth", "mercury", "health", "service", "discernment", "craft"],
+    "sphere": "Virgo",
+    "reasonsToInvoke": ["Health and good routines", "Careful, skilled work", "Discernment in the details"]
+  },
+  {
+    "id": "shelathiel", "name": "Shelathiel", "tradition": "Kabbalistic", "type": "angel",
+    "description": "The lesser angel of Virgo, who serves the sign’s archangel, Hamaliel, on the 20th path (Yod, The Hermit). Where the archangel holds the whole sign, the lesser angel is called on for its everyday work.",
+    "tags": ["virgo", "zodiac", "earth", "health", "service", "discernment"],
+    "sphere": "Virgo",
+    "reasonsToInvoke": ["Health and good routines", "Discernment in the details"]
+  },
+  {
+    "id": "zuriel", "name": "Archangel Zuriel", "tradition": "Kabbalistic", "type": "angel",
+    "description": "Archangel of Libra in the Golden Dawn’s tables, set over the 22nd path (Lamed, Justice) on the Tree of Life. He governs the sign as a whole while the Sun passes through it, 23 September – 22 October, and so the air of Libra and the work of its ruler, Venus.",
+    "tags": ["libra", "zodiac", "air", "venus", "balance", "justice", "partnership", "harmony"],
+    "sphere": "Libra",
+    "reasonsToInvoke": ["Balance and fairness", "Justice in a dispute", "Harmony in a partnership"]
+  },
+  {
+    "id": "chedeqiel", "name": "Chedeqiel", "tradition": "Kabbalistic", "type": "angel",
+    "description": "The lesser angel of Libra, who serves the sign’s archangel, Zuriel, on the 22nd path (Lamed, Justice). Where the archangel holds the whole sign, the lesser angel is called on for its everyday work.",
+    "tags": ["libra", "zodiac", "air", "balance", "justice", "partnership"],
+    "sphere": "Libra",
+    "reasonsToInvoke": ["Balance and fairness", "Harmony in a partnership"]
+  },
+  {
+    "id": "barchiel", "name": "Archangel Barchiel", "tradition": "Kabbalistic", "type": "angel",
+    "description": "Archangel of Scorpio in the Golden Dawn’s tables, set over the 24th path (Nun, Death) on the Tree of Life. He governs the sign as a whole while the Sun passes through it, 23 October – 21 November, and so the water of Scorpio and the work of its ruler, Mars.",
+    "tags": ["scorpio", "zodiac", "water", "mars", "transformation", "depth", "release", "regeneration"],
+    "sphere": "Scorpio",
+    "reasonsToInvoke": ["Deep transformation", "Letting go of what has died", "Facing what is hidden"]
+  },
+  {
+    "id": "saitziel", "name": "Saitziel", "tradition": "Kabbalistic", "type": "angel",
+    "description": "The lesser angel of Scorpio, who serves the sign’s archangel, Barchiel, on the 24th path (Nun, Death). Where the archangel holds the whole sign, the lesser angel is called on for its everyday work.",
+    "tags": ["scorpio", "zodiac", "water", "transformation", "depth", "release"],
+    "sphere": "Scorpio",
+    "reasonsToInvoke": ["Deep transformation", "Facing what is hidden"]
+  },
+  {
+    "id": "advachiel", "name": "Archangel Advachiel", "tradition": "Kabbalistic", "type": "angel",
+    "description": "Archangel of Sagittarius in the Golden Dawn’s tables, set over the 25th path (Samekh, Temperance) on the Tree of Life. He governs the sign as a whole while the Sun passes through it, 22 November – 21 December, and so the fire of Sagittarius and the work of its ruler, Jupiter.",
+    "tags": ["sagittarius", "zodiac", "fire", "jupiter", "travel", "aim", "study", "optimism"],
+    "sphere": "Sagittarius",
+    "reasonsToInvoke": ["Travel and adventure", "Higher study and faith", "Setting a clear aim"]
+  },
+  {
+    "id": "saritiel", "name": "Saritiel", "tradition": "Kabbalistic", "type": "angel",
+    "description": "The lesser angel of Sagittarius, who serves the sign’s archangel, Advachiel, on the 25th path (Samekh, Temperance). Where the archangel holds the whole sign, the lesser angel is called on for its everyday work.",
+    "tags": ["sagittarius", "zodiac", "fire", "travel", "aim", "study"],
+    "sphere": "Sagittarius",
+    "reasonsToInvoke": ["Travel and adventure", "Setting a clear aim"]
+  },
+  {
+    "id": "hanael", "name": "Archangel Hanael", "tradition": "Kabbalistic", "type": "angel",
+    "description": "Archangel of Capricorn in the Golden Dawn’s tables, set over the 26th path (Ayin, The Devil) on the Tree of Life. He governs the sign as a whole while the Sun passes through it, 22 December – 19 January, and so the earth of Capricorn and the work of its ruler, Saturn.",
+    "tags": ["capricorn", "zodiac", "earth", "saturn", "ambition", "discipline", "career", "structure"],
+    "sphere": "Capricorn",
+    "reasonsToInvoke": ["Ambition and long effort", "Discipline and structure", "Rising in a career"]
+  },
+  {
+    "id": "semaqiel", "name": "Semaqiel", "tradition": "Kabbalistic", "type": "angel",
+    "description": "The lesser angel of Capricorn, who serves the sign’s archangel, Hanael, on the 26th path (Ayin, The Devil). Where the archangel holds the whole sign, the lesser angel is called on for its everyday work.",
+    "tags": ["capricorn", "zodiac", "earth", "ambition", "discipline", "career"],
+    "sphere": "Capricorn",
+    "reasonsToInvoke": ["Ambition and long effort", "Rising in a career"]
+  },
+  {
+    "id": "cambriel", "name": "Archangel Cambriel", "tradition": "Kabbalistic", "type": "angel",
+    "description": "Archangel of Aquarius in the Golden Dawn’s tables, set over the 28th path (Tzaddi, The Star) on the Tree of Life. He governs the sign as a whole while the Sun passes through it, 20 January – 18 February, and so the air of Aquarius and the work of its ruler, Saturn.",
+    "tags": ["aquarius", "zodiac", "air", "saturn", "community", "innovation", "friendship", "freedom"],
+    "sphere": "Aquarius",
+    "reasonsToInvoke": ["Friendship and community", "New ideas and invention", "Freedom from old patterns"]
+  },
+  {
+    "id": "tzakmaqiel", "name": "Tzakmaqiel", "tradition": "Kabbalistic", "type": "angel",
+    "description": "The lesser angel of Aquarius, who serves the sign’s archangel, Cambriel, on the 28th path (Tzaddi, The Star). Where the archangel holds the whole sign, the lesser angel is called on for its everyday work.",
+    "tags": ["aquarius", "zodiac", "air", "community", "innovation", "friendship"],
+    "sphere": "Aquarius",
+    "reasonsToInvoke": ["Friendship and community", "Freedom from old patterns"]
+  },
+  {
+    "id": "amnitziel", "name": "Archangel Amnitziel", "tradition": "Kabbalistic", "type": "angel",
+    "description": "Archangel of Pisces in the Golden Dawn’s tables, set over the 29th path (Qoph, The Moon) on the Tree of Life. He governs the sign as a whole while the Sun passes through it, 19 February – 20 March, and so the water of Pisces and the work of its ruler, Jupiter.",
+    "tags": ["pisces", "zodiac", "water", "jupiter", "compassion", "dreams", "intuition", "surrender"],
+    "sphere": "Pisces",
+    "reasonsToInvoke": ["Compassion and forgiveness", "Dreams and intuition", "Surrender to something larger"]
+  },
+  {
+    "id": "vakabiel", "name": "Vakabiel", "tradition": "Kabbalistic", "type": "angel",
+    "description": "The lesser angel of Pisces, who serves the sign’s archangel, Amnitziel, on the 29th path (Qoph, The Moon). Where the archangel holds the whole sign, the lesser angel is called on for its everyday work.",
+    "tags": ["pisces", "zodiac", "water", "compassion", "dreams", "intuition"],
+    "sphere": "Pisces",
+    "reasonsToInvoke": ["Compassion and forgiveness", "Surrender to something larger"]
+  },
+  {
+    "id": "cassiel", "name": "Cassiel", "tradition": "Kabbalistic", "type": "angel",
+    "description": "The angel of Saturday and of Saturn in the Heptameron, the slow, sober angel of time, solitude, endings and patience. On the Tree he walks the 32nd path, Tav, with Tzaphkiel, from the Foundation down to the Kingdom.",
+    "tags": ["saturn", "saturday", "time", "patience", "endings", "solitude", "discipline", "boundaries"],
+    "sphere": "Saturn",
+    "aliases": ["Cassiel Macoton"],
+    "reasonsToInvoke": ["Patience through a slow trial", "Ending something cleanly", "Discipline and lasting structure", "Solitude and serious study"]
+  },
+  {
+    "id": "sachiel", "name": "Sachiel", "tradition": "Kabbalistic", "type": "angel",
+    "description": "The angel of Thursday and of Jupiter in the Heptameron, called on for wealth, generosity, justice and good fortune. On the Tree he walks the 21st path, Kaph — the Wheel of Fortune — with Tzadkiel.",
+    "tags": ["jupiter", "thursday", "abundance", "wealth", "justice", "generosity", "luck", "expansion"],
+    "sphere": "Jupiter",
+    "reasonsToInvoke": ["Abundance and financial growth", "Justice and fair dealing", "Luck and good fortune", "Generosity and a bigger view"]
+  },
+  {
+    "id": "samael", "name": "Samael", "tradition": "Kabbalistic", "type": "angel",
+    "description": "The angel of Tuesday and of Mars in the Heptameron. In older Jewish lore Samael is a fierce and ambiguous figure — the accuser, the seducer and the angel of death. On the Tree he walks the 27th path, Peh — the Tower — with Kamael.",
+    "tags": ["mars", "tuesday", "severity", "war", "courage", "destruction", "strength", "accuser"],
+    "sphere": "Mars",
+    "aliases": ["Sammael", "Zamael"],
+    "reasonsToInvoke": ["Courage and force to break a deadlock", "Cutting away what must go", "Facing an adversary"]
+  },
+  {
+    "id": "anael", "name": "Anael", "tradition": "Kabbalistic", "type": "angel",
+    "description": "The angel of Friday and of Venus in the Heptameron, called on for love, friendship, beauty and the arts. Often identified with Haniel, the archangel of Netzach. On the Tree Anael walks the 14th path, Daleth — the Empress — beside Haniel.",
+    "tags": ["venus", "friday", "love", "beauty", "harmony", "art", "friendship", "attraction"],
+    "sphere": "Venus",
+    "reasonsToInvoke": ["Love and attraction", "Harmony in friendship", "Beauty and the arts"]
+  },
+  {
+    "id": "chassan", "name": "Chassan", "tradition": "Kabbalistic", "type": "angel",
+    "description": "The angel of Air in the Golden Dawn’s tables, under the archangel Raphael and over the ruler Ariel, the king Paralda and the sylphs. On the Tree he walks the 11th path, Aleph — The Fool — the path of Air, and is called in the east.",
+    "tags": ["air", "element", "east", "dagger", "sylphs", "intellect", "communication", "clarity"],
+    "sphere": "Air",
+    "reasonsToInvoke": ["Clear thinking and fresh perspective", "Communication that carries", "Breath work and stillness of mind"]
+  },
+  {
+    "id": "taliahad", "name": "Taliahad", "tradition": "Kabbalistic", "type": "angel",
+    "description": "The angel of Water in the Golden Dawn’s tables, under the archangel Gabriel and over the ruler Tharsis, the king Nichsa and the undines. On the Tree he walks the 23rd path, Mem — The Hanged Man — the path of Water, and is called in the west.",
+    "tags": ["water", "element", "west", "cup", "undines", "emotion", "intuition", "healing"],
+    "sphere": "Water",
+    "reasonsToInvoke": ["Emotional healing and cleansing", "Dreams and intuition", "Love that flows freely"]
+  },
+  {
+    "id": "aral", "name": "Aral", "tradition": "Kabbalistic", "type": "angel",
+    "description": "The angel of Fire in the Golden Dawn’s tables, under the archangel Michael and over the ruler Seraph, the king Djin and the salamanders. On the Tree he walks the 31st path, Shin — Judgement — the path of Fire, and is called in the south.",
+    "tags": ["fire", "element", "south", "wand", "salamanders", "will", "passion", "purification"],
+    "sphere": "Fire",
+    "aliases": ["Erel"],
+    "reasonsToInvoke": ["Will and drive", "Purifying by fire", "Passion and courage"]
   }
 ]

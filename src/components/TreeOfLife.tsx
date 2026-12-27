@@ -5,6 +5,7 @@ import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import {
   PATHS,
   PLANET_DAY,
+  angelsOfPath,
   SEPHIROTH,
   SIGN_DATES,
   entitiesOn,
@@ -23,6 +24,7 @@ import { SIGN_RULER } from '@/lib/cycles';
 import { ordinal } from '@/lib/timing';
 import { trumpOfPath } from '@/lib/tarot';
 import TarotCard from './TarotCard';
+import type { Entity } from '@/lib/types';
 
 type Labels = 'letters' | 'trumps';
 
@@ -390,6 +392,15 @@ function PathPanel({ p, onSelect }: { p: Path; onSelect: (sel: Selection) => voi
     </button>
   );
   const trump = trumpOfPath(p.number);
+  const angels = angelsOfPath(p);
+  const angelLink = (name: string, entity?: Entity) =>
+    entity ? (
+      <Link href={libraryHref(entity.id)} className="text-gold hover:underline" title={`${entity.name} in the Library`}>
+        {name}
+      </Link>
+    ) : (
+      name
+    );
   return (
     <div className="space-y-6">
       <header className="flex flex-col-reverse sm:flex-row gap-5 sm:gap-6">
@@ -448,6 +459,14 @@ function PathPanel({ p, onSelect }: { p: Path; onSelect: (sel: Selection) => voi
           {ruler && <span className="text-foreground/50"> · ruled by {ruler}</span>}
           {isPlanet && <span className="text-foreground/50"> · its day {PLANET_DAY[p.attribution]}</span>}
         </Row>
+        {angels.archangel === angels.angel ? (
+          <Row label="Archangel and angel">{angelLink(angels.archangel, angels.archangelEntity)}</Row>
+        ) : (
+          <>
+            <Row label="Archangel">{angelLink(angels.archangel, angels.archangelEntity)}</Row>
+            <Row label="Angel">{angelLink(angels.angel, angels.angelEntity)}</Row>
+          </>
+        )}
         <Row label="Value">{p.value}</Row>
         <Row label="Color">
           <span className="inline-block w-3 h-3 rounded-full align-middle mr-1.5" style={{ background: p.fill }} />
