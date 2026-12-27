@@ -1,0 +1,1191 @@
+[
+  {
+    "entityId": "malchidiel",
+    "colors": [
+      "scarlet"
+    ],
+    "stones": [
+      "Ruby"
+    ],
+    "herbs": [
+      "Tiger lily",
+      "Geranium"
+    ],
+    "metals": [
+      "Iron"
+    ],
+    "scents": [
+      "Dragon’s blood"
+    ],
+    "timing": "While the Sun is in Aries (21 March – 19 April), above all on Tuesdays",
+    "element": "Fire",
+    "sphere": "Aries",
+    "planet": "Mars",
+    "zodiac": "Aries",
+    "day": "Tuesday",
+    "tarotCards": [
+      "The Emperor"
+    ],
+    "animals": [
+      "Ram",
+      "Owl"
+    ],
+    "lore": [
+      "Archangel of Aries in Liber 777 and the Golden Dawn’s tables, on the 15th path (Heh, The Emperor).",
+      "Agrippa’s table of the number twelve (1533) already names him, as Malchidiel, the angel of Aries.",
+      "His lesser angel in the sign is Sharhiel."
+    ],
+    "traditionNote": "The archangels and angels of the signs are names in the Golden Dawn’s tables as Crowley prints them in Liber 777 (the lesser angels in column CXLIII) — Western ceremonial magic, not Jewish or Christian practice. They are known almost only from these lists, with no older cult or story. Stones, plants, perfumes and animals are 777’s for the path; the planet and day are the sign’s ruler’s."
+  },
+  {
+    "entityId": "sharhiel",
+    "colors": [
+      "scarlet"
+    ],
+    "stones": [
+      "Ruby"
+    ],
+    "herbs": [
+      "Tiger lily",
+      "Geranium"
+    ],
+    "metals": [
+      "Iron"
+    ],
+    "scents": [
+      "Dragon’s blood"
+    ],
+    "timing": "While the Sun is in Aries (21 March – 19 April), above all on Tuesdays",
+    "element": "Fire",
+    "sphere": "Aries",
+    "planet": "Mars",
+    "zodiac": "Aries",
+    "day": "Tuesday",
+    "tarotCards": [
+      "The Emperor"
+    ],
+    "animals": [
+      "Ram",
+      "Owl"
+    ],
+    "lore": [
+      "One of Liber 777’s twelve “lesser assistant angels” of the signs (column CXLIII), the one for Aries.",
+      "The same twelve names appear earlier as angels of the signs in the Ars Paulina, the Lesser Key of Solomon’s book of the angels of the hours and signs.",
+      "He serves Malchidiel, the archangel of Aries."
+    ],
+    "traditionNote": "The archangels and angels of the signs are names in the Golden Dawn’s tables as Crowley prints them in Liber 777 (the lesser angels in column CXLIII) — Western ceremonial magic, not Jewish or Christian practice. They are known almost only from these lists, with no older cult or story. Stones, plants, perfumes and animals are 777’s for the path; the planet and day are the sign’s ruler’s."
+  },
+  {
+    "entityId": "asmodel",
+    "colors": [
+      "red orange"
+    ],
+    "stones": [
+      "Topaz"
+    ],
+    "herbs": [
+      "Mallow"
+    ],
+    "metals": [
+      "Copper"
+    ],
+    "scents": [
+      "Storax"
+    ],
+    "timing": "While the Sun is in Taurus (20 April – 20 May), above all on Fridays",
+    "element": "Earth",
+    "sphere": "Taurus",
+    "planet": "Venus",
+    "zodiac": "Taurus",
+    "day": "Friday",
+    "tarotCards": [
+      "The Hierophant"
+    ],
+    "animals": [
+      "Bull"
+    ],
+    "lore": [
+      "Archangel of Taurus in Liber 777 and the Golden Dawn’s tables, on the 16th path (Vav, The Hierophant).",
+      "Agrippa’s table of the number twelve (1533) already names him the angel of Taurus.",
+      "His lesser angel in the sign is Araziel."
+    ],
+    "traditionNote": "The archangels and angels of the signs are names in the Golden Dawn’s tables as Crowley prints them in Liber 777 (the lesser angels in column CXLIII) — Western ceremonial magic, not Jewish or Christian practice. They are known almost only from these lists, with no older cult or story. Stones, plants, perfumes and animals are 777’s for the path; the planet and day are the sign’s ruler’s."
+  },
+  {
+    "entityId": "araziel",
+    "colors": [
+      "red orange"
+    ],
+    "stones": [
+      "Topaz"
+    ],
+    "herbs": [
+      "Mallow"
+    ],
+    "metals": [
+      "Copper"
+    ],
+    "scents": [
+      "Storax"
+    ],
+    "timing": "While the Sun is in Taurus (20 April – 20 May), above all on Fridays",
+    "element": "Earth",
+    "sphere": "Taurus",
+    "planet": "Venus",
+    "zodiac": "Taurus",
+    "day": "Friday",
+    "tarotCards": [
+      "The Hierophant"
+    ],
+    "animals": [
+      "Bull"
+    ],
+    "lore": [
+      "One of Liber 777’s twelve “lesser assistant angels” of the signs (column CXLIII), the one for Taurus.",
+      "The same twelve names appear earlier as angels of the signs in the Ars Paulina, the Lesser Key of Solomon’s book of the angels of the hours and signs.",
+      "He serves Asmodel, the archangel of Taurus."
+    ],
+    "traditionNote": "The archangels and angels of the signs are names in the Golden Dawn’s tables as Crowley prints them in Liber 777 (the lesser angels in column CXLIII) — Western ceremonial magic, not Jewish or Christian practice. They are known almost only from these lists, with no older cult or story. Stones, plants, perfumes and animals are 777’s for the path; the planet and day are the sign’s ruler’s."
+  },
+  {
+    "entityId": "ambriel",
+    "colors": [
+      "orange"
+    ],
+    "stones": [
+      "Alexandrite",
+      "Tourmaline",
+      "Iceland spar"
+    ],
+    "herbs": [
+      "Hybrids",
+      "Orchids"
+    ],
+    "metals": [
+      "Quicksilver (as an amalgam)"
+    ],
+    "scents": [
+      "Wormwood"
+    ],
+    "timing": "While the Sun is in Gemini (21 May – 20 June), above all on Wednesdays",
+    "element": "Air",
+    "sphere": "Gemini",
+    "planet": "Mercury",
+    "zodiac": "Gemini",
+    "day": "Wednesday",
+    "tarotCards": [
+      "The Lovers"
+    ],
+    "animals": [
+      "Magpie",
+      "Hybrids"
+    ],
+    "lore": [
+      "Archangel of Gemini in Liber 777 and the Golden Dawn’s tables, on the 17th path (Zayin, The Lovers).",
+      "Agrippa’s table of the number twelve (1533) already names him the angel of Gemini.",
+      "His lesser angel in the sign is Saraiel."
+    ],
+    "traditionNote": "The archangels and angels of the signs are names in the Golden Dawn’s tables as Crowley prints them in Liber 777 (the lesser angels in column CXLIII) — Western ceremonial magic, not Jewish or Christian practice. They are known almost only from these lists, with no older cult or story. Stones, plants, perfumes and animals are 777’s for the path; the planet and day are the sign’s ruler’s."
+  },
+  {
+    "entityId": "saraiel",
+    "colors": [
+      "orange"
+    ],
+    "stones": [
+      "Alexandrite",
+      "Tourmaline",
+      "Iceland spar"
+    ],
+    "herbs": [
+      "Hybrids",
+      "Orchids"
+    ],
+    "metals": [
+      "Quicksilver (as an amalgam)"
+    ],
+    "scents": [
+      "Wormwood"
+    ],
+    "timing": "While the Sun is in Gemini (21 May – 20 June), above all on Wednesdays",
+    "element": "Air",
+    "sphere": "Gemini",
+    "planet": "Mercury",
+    "zodiac": "Gemini",
+    "day": "Wednesday",
+    "tarotCards": [
+      "The Lovers"
+    ],
+    "animals": [
+      "Magpie",
+      "Hybrids"
+    ],
+    "lore": [
+      "One of Liber 777’s twelve “lesser assistant angels” of the signs (column CXLIII), the one for Gemini.",
+      "The same twelve names appear earlier as angels of the signs in the Ars Paulina, the Lesser Key of Solomon’s book of the angels of the hours and signs.",
+      "He serves Ambriel, the archangel of Gemini."
+    ],
+    "traditionNote": "The archangels and angels of the signs are names in the Golden Dawn’s tables as Crowley prints them in Liber 777 (the lesser angels in column CXLIII) — Western ceremonial magic, not Jewish or Christian practice. They are known almost only from these lists, with no older cult or story. Stones, plants, perfumes and animals are 777’s for the path; the planet and day are the sign’s ruler’s."
+  },
+  {
+    "entityId": "muriel",
+    "colors": [
+      "amber"
+    ],
+    "stones": [
+      "Amber"
+    ],
+    "herbs": [
+      "Lotus"
+    ],
+    "metals": [
+      "Silver"
+    ],
+    "scents": [
+      "Onycha"
+    ],
+    "timing": "While the Sun is in Cancer (21 June – 22 July), above all on Mondays",
+    "element": "Water",
+    "sphere": "Cancer",
+    "planet": "Moon",
+    "zodiac": "Cancer",
+    "day": "Monday",
+    "tarotCards": [
+      "The Chariot"
+    ],
+    "animals": [
+      "Crab",
+      "Turtle",
+      "Sphinx"
+    ],
+    "lore": [
+      "Archangel of Cancer in Liber 777 and the Golden Dawn’s tables, on the 18th path (Cheth, The Chariot).",
+      "Agrippa’s table of the number twelve (1533) already names him the angel of Cancer.",
+      "His lesser angel in the sign is Pakiel."
+    ],
+    "traditionNote": "The archangels and angels of the signs are names in the Golden Dawn’s tables as Crowley prints them in Liber 777 (the lesser angels in column CXLIII) — Western ceremonial magic, not Jewish or Christian practice. They are known almost only from these lists, with no older cult or story. Stones, plants, perfumes and animals are 777’s for the path; the planet and day are the sign’s ruler’s."
+  },
+  {
+    "entityId": "pakiel",
+    "colors": [
+      "amber"
+    ],
+    "stones": [
+      "Amber"
+    ],
+    "herbs": [
+      "Lotus"
+    ],
+    "metals": [
+      "Silver"
+    ],
+    "scents": [
+      "Onycha"
+    ],
+    "timing": "While the Sun is in Cancer (21 June – 22 July), above all on Mondays",
+    "element": "Water",
+    "sphere": "Cancer",
+    "planet": "Moon",
+    "zodiac": "Cancer",
+    "day": "Monday",
+    "tarotCards": [
+      "The Chariot"
+    ],
+    "animals": [
+      "Crab",
+      "Turtle",
+      "Sphinx"
+    ],
+    "lore": [
+      "One of Liber 777’s twelve “lesser assistant angels” of the signs (column CXLIII), the one for Cancer.",
+      "The same twelve names appear earlier as angels of the signs in the Ars Paulina, the Lesser Key of Solomon’s book of the angels of the hours and signs.",
+      "He serves Muriel, the archangel of Cancer."
+    ],
+    "traditionNote": "The archangels and angels of the signs are names in the Golden Dawn’s tables as Crowley prints them in Liber 777 (the lesser angels in column CXLIII) — Western ceremonial magic, not Jewish or Christian practice. They are known almost only from these lists, with no older cult or story. Stones, plants, perfumes and animals are 777’s for the path; the planet and day are the sign’s ruler’s."
+  },
+  {
+    "entityId": "verchiel",
+    "colors": [
+      "greenish yellow"
+    ],
+    "stones": [
+      "Cat’s eye"
+    ],
+    "herbs": [
+      "Sunflower"
+    ],
+    "metals": [
+      "Gold"
+    ],
+    "scents": [
+      "Olibanum"
+    ],
+    "timing": "While the Sun is in Leo (23 July – 22 August), above all on Sundays",
+    "element": "Fire",
+    "sphere": "Leo",
+    "planet": "Sun",
+    "zodiac": "Leo",
+    "day": "Sunday",
+    "tarotCards": [
+      "Strength"
+    ],
+    "animals": [
+      "Lion"
+    ],
+    "lore": [
+      "Archangel of Leo in Liber 777 and the Golden Dawn’s tables, on the 19th path (Teth, Strength).",
+      "Agrippa’s table of the number twelve (1533) already names him the angel of Leo.",
+      "His lesser angel in the sign is Sharatiel."
+    ],
+    "traditionNote": "The archangels and angels of the signs are names in the Golden Dawn’s tables as Crowley prints them in Liber 777 (the lesser angels in column CXLIII) — Western ceremonial magic, not Jewish or Christian practice. They are known almost only from these lists, with no older cult or story. Stones, plants, perfumes and animals are 777’s for the path; the planet and day are the sign’s ruler’s."
+  },
+  {
+    "entityId": "sharatiel",
+    "colors": [
+      "greenish yellow"
+    ],
+    "stones": [
+      "Cat’s eye"
+    ],
+    "herbs": [
+      "Sunflower"
+    ],
+    "metals": [
+      "Gold"
+    ],
+    "scents": [
+      "Olibanum"
+    ],
+    "timing": "While the Sun is in Leo (23 July – 22 August), above all on Sundays",
+    "element": "Fire",
+    "sphere": "Leo",
+    "planet": "Sun",
+    "zodiac": "Leo",
+    "day": "Sunday",
+    "tarotCards": [
+      "Strength"
+    ],
+    "animals": [
+      "Lion"
+    ],
+    "lore": [
+      "One of Liber 777’s twelve “lesser assistant angels” of the signs (column CXLIII), the one for Leo.",
+      "The same twelve names appear earlier as angels of the signs in the Ars Paulina, the Lesser Key of Solomon’s book of the angels of the hours and signs.",
+      "He serves Verchiel, the archangel of Leo."
+    ],
+    "traditionNote": "The archangels and angels of the signs are names in the Golden Dawn’s tables as Crowley prints them in Liber 777 (the lesser angels in column CXLIII) — Western ceremonial magic, not Jewish or Christian practice. They are known almost only from these lists, with no older cult or story. Stones, plants, perfumes and animals are 777’s for the path; the planet and day are the sign’s ruler’s."
+  },
+  {
+    "entityId": "hamaliel",
+    "colors": [
+      "yellowish green"
+    ],
+    "stones": [
+      "Peridot"
+    ],
+    "herbs": [
+      "Snowdrop",
+      "Lily",
+      "Narcissus"
+    ],
+    "metals": [
+      "Quicksilver (as an amalgam)"
+    ],
+    "scents": [
+      "Narcissus"
+    ],
+    "timing": "While the Sun is in Virgo (23 August – 22 September), above all on Wednesdays",
+    "element": "Earth",
+    "sphere": "Virgo",
+    "planet": "Mercury",
+    "zodiac": "Virgo",
+    "day": "Wednesday",
+    "tarotCards": [
+      "The Hermit"
+    ],
+    "animals": [
+      "Virgin",
+      "Anchorite"
+    ],
+    "lore": [
+      "Archangel of Virgo in Liber 777 and the Golden Dawn’s tables, on the 20th path (Yod, The Hermit).",
+      "Agrippa’s table of the number twelve (1533) already names him the angel of Virgo.",
+      "His lesser angel in the sign is Shelathiel."
+    ],
+    "traditionNote": "The archangels and angels of the signs are names in the Golden Dawn’s tables as Crowley prints them in Liber 777 (the lesser angels in column CXLIII) — Western ceremonial magic, not Jewish or Christian practice. They are known almost only from these lists, with no older cult or story. Stones, plants, perfumes and animals are 777’s for the path; the planet and day are the sign’s ruler’s."
+  },
+  {
+    "entityId": "shelathiel",
+    "colors": [
+      "yellowish green"
+    ],
+    "stones": [
+      "Peridot"
+    ],
+    "herbs": [
+      "Snowdrop",
+      "Lily",
+      "Narcissus"
+    ],
+    "metals": [
+      "Quicksilver (as an amalgam)"
+    ],
+    "scents": [
+      "Narcissus"
+    ],
+    "timing": "While the Sun is in Virgo (23 August – 22 September), above all on Wednesdays",
+    "element": "Earth",
+    "sphere": "Virgo",
+    "planet": "Mercury",
+    "zodiac": "Virgo",
+    "day": "Wednesday",
+    "tarotCards": [
+      "The Hermit"
+    ],
+    "animals": [
+      "Virgin",
+      "Anchorite"
+    ],
+    "lore": [
+      "One of Liber 777’s twelve “lesser assistant angels” of the signs (column CXLIII), the one for Virgo.",
+      "The same twelve names appear earlier as angels of the signs in the Ars Paulina, the Lesser Key of Solomon’s book of the angels of the hours and signs.",
+      "He serves Hamaliel, the archangel of Virgo."
+    ],
+    "traditionNote": "The archangels and angels of the signs are names in the Golden Dawn’s tables as Crowley prints them in Liber 777 (the lesser angels in column CXLIII) — Western ceremonial magic, not Jewish or Christian practice. They are known almost only from these lists, with no older cult or story. Stones, plants, perfumes and animals are 777’s for the path; the planet and day are the sign’s ruler’s."
+  },
+  {
+    "entityId": "zuriel",
+    "colors": [
+      "emerald green"
+    ],
+    "stones": [
+      "Emerald"
+    ],
+    "herbs": [
+      "Aloe"
+    ],
+    "metals": [
+      "Copper"
+    ],
+    "scents": [
+      "Galbanum"
+    ],
+    "timing": "While the Sun is in Libra (23 September – 22 October), above all on Fridays",
+    "element": "Air",
+    "sphere": "Libra",
+    "planet": "Venus",
+    "zodiac": "Libra",
+    "day": "Friday",
+    "tarotCards": [
+      "Justice"
+    ],
+    "animals": [
+      "Elephant"
+    ],
+    "lore": [
+      "Archangel of Libra in Liber 777 and the Golden Dawn’s tables, on the 22nd path (Lamed, Justice).",
+      "Agrippa’s table of the number twelve (1533) already names him the angel of Libra.",
+      "His lesser angel in the sign is Chedeqiel."
+    ],
+    "traditionNote": "The archangels and angels of the signs are names in the Golden Dawn’s tables as Crowley prints them in Liber 777 (the lesser angels in column CXLIII) — Western ceremonial magic, not Jewish or Christian practice. They are known almost only from these lists, with no older cult or story. Stones, plants, perfumes and animals are 777’s for the path; the planet and day are the sign’s ruler’s."
+  },
+  {
+    "entityId": "chedeqiel",
+    "colors": [
+      "emerald green"
+    ],
+    "stones": [
+      "Emerald"
+    ],
+    "herbs": [
+      "Aloe"
+    ],
+    "metals": [
+      "Copper"
+    ],
+    "scents": [
+      "Galbanum"
+    ],
+    "timing": "While the Sun is in Libra (23 September – 22 October), above all on Fridays",
+    "element": "Air",
+    "sphere": "Libra",
+    "planet": "Venus",
+    "zodiac": "Libra",
+    "day": "Friday",
+    "tarotCards": [
+      "Justice"
+    ],
+    "animals": [
+      "Elephant"
+    ],
+    "lore": [
+      "One of Liber 777’s twelve “lesser assistant angels” of the signs (column CXLIII), the one for Libra.",
+      "The same twelve names appear earlier as angels of the signs in the Ars Paulina, the Lesser Key of Solomon’s book of the angels of the hours and signs.",
+      "He serves Zuriel, the archangel of Libra."
+    ],
+    "traditionNote": "The archangels and angels of the signs are names in the Golden Dawn’s tables as Crowley prints them in Liber 777 (the lesser angels in column CXLIII) — Western ceremonial magic, not Jewish or Christian practice. They are known almost only from these lists, with no older cult or story. Stones, plants, perfumes and animals are 777’s for the path; the planet and day are the sign’s ruler’s."
+  },
+  {
+    "entityId": "barchiel",
+    "colors": [
+      "green blue"
+    ],
+    "stones": [
+      "Snakestone"
+    ],
+    "herbs": [
+      "Cactus"
+    ],
+    "metals": [
+      "Iron"
+    ],
+    "scents": [
+      "Siamese benzoin",
+      "Opoponax"
+    ],
+    "timing": "While the Sun is in Scorpio (23 October – 21 November), above all on Tuesdays",
+    "element": "Water",
+    "sphere": "Scorpio",
+    "planet": "Mars",
+    "zodiac": "Scorpio",
+    "day": "Tuesday",
+    "tarotCards": [
+      "Death"
+    ],
+    "animals": [
+      "Scorpion",
+      "Beetle",
+      "Wolf"
+    ],
+    "lore": [
+      "Archangel of Scorpio in Liber 777 and the Golden Dawn’s tables, on the 24th path (Nun, Death).",
+      "Agrippa’s table of the number twelve (1533) gives a Barchiel to Pisces; the Golden Dawn set him over Scorpio. He is often identified with Baraqiel (“lightning of God”), whom 1 Enoch names among the Watchers who taught astrology, and with Barachiel, one of the seven archangels of Orthodox tradition.",
+      "His lesser angel in the sign is Saitziel."
+    ],
+    "traditionNote": "The archangels and angels of the signs are names in the Golden Dawn’s tables as Crowley prints them in Liber 777 (the lesser angels in column CXLIII) — Western ceremonial magic, not Jewish or Christian practice. They are known almost only from these lists, with no older cult or story. Stones, plants, perfumes and animals are 777’s for the path; the planet and day are the sign’s ruler’s."
+  },
+  {
+    "entityId": "saitziel",
+    "colors": [
+      "green blue"
+    ],
+    "stones": [
+      "Snakestone"
+    ],
+    "herbs": [
+      "Cactus"
+    ],
+    "metals": [
+      "Iron"
+    ],
+    "scents": [
+      "Siamese benzoin",
+      "Opoponax"
+    ],
+    "timing": "While the Sun is in Scorpio (23 October – 21 November), above all on Tuesdays",
+    "element": "Water",
+    "sphere": "Scorpio",
+    "planet": "Mars",
+    "zodiac": "Scorpio",
+    "day": "Tuesday",
+    "tarotCards": [
+      "Death"
+    ],
+    "animals": [
+      "Scorpion",
+      "Beetle",
+      "Wolf"
+    ],
+    "lore": [
+      "One of Liber 777’s twelve “lesser assistant angels” of the signs (column CXLIII), the one for Scorpio.",
+      "The same twelve names appear earlier as angels of the signs in the Ars Paulina, the Lesser Key of Solomon’s book of the angels of the hours and signs.",
+      "He serves Barchiel, the archangel of Scorpio."
+    ],
+    "traditionNote": "The archangels and angels of the signs are names in the Golden Dawn’s tables as Crowley prints them in Liber 777 (the lesser angels in column CXLIII) — Western ceremonial magic, not Jewish or Christian practice. They are known almost only from these lists, with no older cult or story. Stones, plants, perfumes and animals are 777’s for the path; the planet and day are the sign’s ruler’s."
+  },
+  {
+    "entityId": "advachiel",
+    "colors": [
+      "blue"
+    ],
+    "stones": [
+      "Jacinth"
+    ],
+    "herbs": [
+      "Rush"
+    ],
+    "metals": [
+      "Tin"
+    ],
+    "scents": [
+      "Lign-aloes"
+    ],
+    "timing": "While the Sun is in Sagittarius (22 November – 21 December), above all on Thursdays",
+    "element": "Fire",
+    "sphere": "Sagittarius",
+    "planet": "Jupiter",
+    "zodiac": "Sagittarius",
+    "day": "Thursday",
+    "tarotCards": [
+      "Temperance"
+    ],
+    "animals": [
+      "Centaur",
+      "Horse",
+      "Hippogriff",
+      "Dog"
+    ],
+    "lore": [
+      "Archangel of Sagittarius in Liber 777 and the Golden Dawn’s tables, on the 25th path (Samekh, Temperance).",
+      "Agrippa’s table of the number twelve (1533) names the angel of Sagittarius Adnachiel, of which Advachiel is a variant.",
+      "His lesser angel in the sign is Saritiel."
+    ],
+    "traditionNote": "The archangels and angels of the signs are names in the Golden Dawn’s tables as Crowley prints them in Liber 777 (the lesser angels in column CXLIII) — Western ceremonial magic, not Jewish or Christian practice. They are known almost only from these lists, with no older cult or story. Stones, plants, perfumes and animals are 777’s for the path; the planet and day are the sign’s ruler’s."
+  },
+  {
+    "entityId": "saritiel",
+    "colors": [
+      "blue"
+    ],
+    "stones": [
+      "Jacinth"
+    ],
+    "herbs": [
+      "Rush"
+    ],
+    "metals": [
+      "Tin"
+    ],
+    "scents": [
+      "Lign-aloes"
+    ],
+    "timing": "While the Sun is in Sagittarius (22 November – 21 December), above all on Thursdays",
+    "element": "Fire",
+    "sphere": "Sagittarius",
+    "planet": "Jupiter",
+    "zodiac": "Sagittarius",
+    "day": "Thursday",
+    "tarotCards": [
+      "Temperance"
+    ],
+    "animals": [
+      "Centaur",
+      "Horse",
+      "Hippogriff",
+      "Dog"
+    ],
+    "lore": [
+      "One of Liber 777’s twelve “lesser assistant angels” of the signs (column CXLIII), the one for Sagittarius.",
+      "The same twelve names appear earlier as angels of the signs in the Ars Paulina, the Lesser Key of Solomon’s book of the angels of the hours and signs.",
+      "He serves Advachiel, the archangel of Sagittarius."
+    ],
+    "traditionNote": "The archangels and angels of the signs are names in the Golden Dawn’s tables as Crowley prints them in Liber 777 (the lesser angels in column CXLIII) — Western ceremonial magic, not Jewish or Christian practice. They are known almost only from these lists, with no older cult or story. Stones, plants, perfumes and animals are 777’s for the path; the planet and day are the sign’s ruler’s."
+  },
+  {
+    "entityId": "hanael",
+    "colors": [
+      "indigo"
+    ],
+    "stones": [
+      "Black diamond"
+    ],
+    "herbs": [
+      "Indian hemp",
+      "Orchis root",
+      "Thistle"
+    ],
+    "metals": [
+      "Lead"
+    ],
+    "scents": [
+      "Musk",
+      "Civet"
+    ],
+    "timing": "While the Sun is in Capricorn (22 December – 19 January), above all on Saturdays",
+    "element": "Earth",
+    "sphere": "Capricorn",
+    "planet": "Saturn",
+    "zodiac": "Capricorn",
+    "day": "Saturday",
+    "tarotCards": [
+      "The Devil"
+    ],
+    "animals": [
+      "Goat",
+      "Ass"
+    ],
+    "lore": [
+      "Archangel of Capricorn in Liber 777 and the Golden Dawn’s tables, on the 26th path (Ayin, The Devil).",
+      "Agrippa’s table of the number twelve (1533) already names him the angel of Capricorn. His name is spelled with Cheth (חנאל), unlike Haniel of Netzach (הניאל), though the two are often run together.",
+      "His lesser angel in the sign is Semaqiel."
+    ],
+    "traditionNote": "The archangels and angels of the signs are names in the Golden Dawn’s tables as Crowley prints them in Liber 777 (the lesser angels in column CXLIII) — Western ceremonial magic, not Jewish or Christian practice. They are known almost only from these lists, with no older cult or story. Stones, plants, perfumes and animals are 777’s for the path; the planet and day are the sign’s ruler’s."
+  },
+  {
+    "entityId": "semaqiel",
+    "colors": [
+      "indigo"
+    ],
+    "stones": [
+      "Black diamond"
+    ],
+    "herbs": [
+      "Indian hemp",
+      "Orchis root",
+      "Thistle"
+    ],
+    "metals": [
+      "Lead"
+    ],
+    "scents": [
+      "Musk",
+      "Civet"
+    ],
+    "timing": "While the Sun is in Capricorn (22 December – 19 January), above all on Saturdays",
+    "element": "Earth",
+    "sphere": "Capricorn",
+    "planet": "Saturn",
+    "zodiac": "Capricorn",
+    "day": "Saturday",
+    "tarotCards": [
+      "The Devil"
+    ],
+    "animals": [
+      "Goat",
+      "Ass"
+    ],
+    "lore": [
+      "One of Liber 777’s twelve “lesser assistant angels” of the signs (column CXLIII), the one for Capricorn.",
+      "The same twelve names appear earlier as angels of the signs in the Ars Paulina, the Lesser Key of Solomon’s book of the angels of the hours and signs.",
+      "He serves Hanael, the archangel of Capricorn."
+    ],
+    "traditionNote": "The archangels and angels of the signs are names in the Golden Dawn’s tables as Crowley prints them in Liber 777 (the lesser angels in column CXLIII) — Western ceremonial magic, not Jewish or Christian practice. They are known almost only from these lists, with no older cult or story. Stones, plants, perfumes and animals are 777’s for the path; the planet and day are the sign’s ruler’s."
+  },
+  {
+    "entityId": "cambriel",
+    "colors": [
+      "violet"
+    ],
+    "stones": [
+      "Artificial glass"
+    ],
+    "herbs": [
+      "Olive",
+      "Coconut"
+    ],
+    "metals": [
+      "Lead"
+    ],
+    "scents": [
+      "Galbanum"
+    ],
+    "timing": "While the Sun is in Aquarius (20 January – 18 February), above all on Saturdays",
+    "element": "Air",
+    "sphere": "Aquarius",
+    "planet": "Saturn",
+    "zodiac": "Aquarius",
+    "day": "Saturday",
+    "tarotCards": [
+      "The Star"
+    ],
+    "animals": [
+      "Man",
+      "Eagle",
+      "Peacock"
+    ],
+    "lore": [
+      "Archangel of Aquarius in Liber 777 and the Golden Dawn’s tables, on the 28th path (Tzaddi, The Star).",
+      "Agrippa’s table of the number twelve (1533) gives Aquarius to Gabriel; the Golden Dawn’s Cambriel takes his place.",
+      "His lesser angel in the sign is Tzakmaqiel."
+    ],
+    "traditionNote": "The archangels and angels of the signs are names in the Golden Dawn’s tables as Crowley prints them in Liber 777 (the lesser angels in column CXLIII) — Western ceremonial magic, not Jewish or Christian practice. They are known almost only from these lists, with no older cult or story. Stones, plants, perfumes and animals are 777’s for the path; the planet and day are the sign’s ruler’s."
+  },
+  {
+    "entityId": "tzakmaqiel",
+    "colors": [
+      "violet"
+    ],
+    "stones": [
+      "Artificial glass"
+    ],
+    "herbs": [
+      "Olive",
+      "Coconut"
+    ],
+    "metals": [
+      "Lead"
+    ],
+    "scents": [
+      "Galbanum"
+    ],
+    "timing": "While the Sun is in Aquarius (20 January – 18 February), above all on Saturdays",
+    "element": "Air",
+    "sphere": "Aquarius",
+    "planet": "Saturn",
+    "zodiac": "Aquarius",
+    "day": "Saturday",
+    "tarotCards": [
+      "The Star"
+    ],
+    "animals": [
+      "Man",
+      "Eagle",
+      "Peacock"
+    ],
+    "lore": [
+      "One of Liber 777’s twelve “lesser assistant angels” of the signs (column CXLIII), the one for Aquarius.",
+      "The same twelve names appear earlier as angels of the signs in the Ars Paulina, the Lesser Key of Solomon’s book of the angels of the hours and signs.",
+      "He serves Cambriel, the archangel of Aquarius."
+    ],
+    "traditionNote": "The archangels and angels of the signs are names in the Golden Dawn’s tables as Crowley prints them in Liber 777 (the lesser angels in column CXLIII) — Western ceremonial magic, not Jewish or Christian practice. They are known almost only from these lists, with no older cult or story. Stones, plants, perfumes and animals are 777’s for the path; the planet and day are the sign’s ruler’s."
+  },
+  {
+    "entityId": "amnitziel",
+    "colors": [
+      "crimson (ultra violet)"
+    ],
+    "stones": [
+      "Pearl"
+    ],
+    "herbs": [
+      "Unicellular organisms",
+      "Opium poppy"
+    ],
+    "metals": [
+      "Tin"
+    ],
+    "scents": [
+      "Ambergris"
+    ],
+    "timing": "While the Sun is in Pisces (19 February – 20 March), above all on Thursdays",
+    "element": "Water",
+    "sphere": "Pisces",
+    "planet": "Jupiter",
+    "zodiac": "Pisces",
+    "day": "Thursday",
+    "tarotCards": [
+      "The Moon"
+    ],
+    "animals": [
+      "Fish",
+      "Dolphin"
+    ],
+    "lore": [
+      "Archangel of Pisces in Liber 777 and the Golden Dawn’s tables, on the 29th path (Qoph, The Moon).",
+      "Agrippa’s table of the number twelve (1533) gives Pisces to a Barchiel; Amnitziel is the Golden Dawn’s name.",
+      "His lesser angel in the sign is Vakabiel."
+    ],
+    "traditionNote": "The archangels and angels of the signs are names in the Golden Dawn’s tables as Crowley prints them in Liber 777 (the lesser angels in column CXLIII) — Western ceremonial magic, not Jewish or Christian practice. They are known almost only from these lists, with no older cult or story. Stones, plants, perfumes and animals are 777’s for the path; the planet and day are the sign’s ruler’s."
+  },
+  {
+    "entityId": "vakabiel",
+    "colors": [
+      "crimson (ultra violet)"
+    ],
+    "stones": [
+      "Pearl"
+    ],
+    "herbs": [
+      "Unicellular organisms",
+      "Opium poppy"
+    ],
+    "metals": [
+      "Tin"
+    ],
+    "scents": [
+      "Ambergris"
+    ],
+    "timing": "While the Sun is in Pisces (19 February – 20 March), above all on Thursdays",
+    "element": "Water",
+    "sphere": "Pisces",
+    "planet": "Jupiter",
+    "zodiac": "Pisces",
+    "day": "Thursday",
+    "tarotCards": [
+      "The Moon"
+    ],
+    "animals": [
+      "Fish",
+      "Dolphin"
+    ],
+    "lore": [
+      "One of Liber 777’s twelve “lesser assistant angels” of the signs (column CXLIII), the one for Pisces.",
+      "The same twelve names appear earlier as angels of the signs in the Ars Paulina, the Lesser Key of Solomon’s book of the angels of the hours and signs.",
+      "He serves Amnitziel, the archangel of Pisces."
+    ],
+    "traditionNote": "The archangels and angels of the signs are names in the Golden Dawn’s tables as Crowley prints them in Liber 777 (the lesser angels in column CXLIII) — Western ceremonial magic, not Jewish or Christian practice. They are known almost only from these lists, with no older cult or story. Stones, plants, perfumes and animals are 777’s for the path; the planet and day are the sign’s ruler’s."
+  },
+  {
+    "entityId": "cassiel",
+    "colors": [
+      "indigo",
+      "black"
+    ],
+    "stones": [
+      "Star sapphire",
+      "Pearl"
+    ],
+    "herbs": [
+      "Ash",
+      "Cypress",
+      "Yew"
+    ],
+    "metals": [
+      "Lead"
+    ],
+    "scents": [
+      "Assafoetida",
+      "Scammony",
+      "Sulphur"
+    ],
+    "timing": "Saturday, the day of Cassiel and Saturn",
+    "element": "Earth",
+    "sphere": "Saturn",
+    "planet": "Saturn",
+    "day": "Saturday",
+    "tarotCards": [
+      "The World"
+    ],
+    "lore": [
+      "The Heptameron makes him the angel of Saturday and of Saturn.",
+      "Francis Barrett’s The Magus (1801) pictures him, as “Cassiel Macoton”, bearded and riding a dragon.",
+      "Later angel lore calls him the angel of solitude and tears.",
+      "On the Tree, the angel of Saturn’s path, the 32nd (Tav), beside the archangel Tzaphkiel."
+    ],
+    "traditionNote": "The angel of the day is from the Heptameron, a grimoire printed in 1559 under Peter of Abano’s name; the Golden Dawn set these angels beside the planets’ archangels. Colors, stones, plants and perfumes are 777’s for the planet’s path. Western ceremonial magic, not Jewish or Christian practice."
+  },
+  {
+    "entityId": "sachiel",
+    "colors": [
+      "violet",
+      "blue"
+    ],
+    "stones": [
+      "Amethyst",
+      "Lapis lazuli"
+    ],
+    "herbs": [
+      "Hyssop",
+      "Oak",
+      "Poplar",
+      "Fig"
+    ],
+    "metals": [
+      "Tin"
+    ],
+    "scents": [
+      "Saffron"
+    ],
+    "timing": "Thursday, the day of Sachiel and Jupiter",
+    "element": "Water",
+    "sphere": "Jupiter",
+    "planet": "Jupiter",
+    "day": "Thursday",
+    "tarotCards": [
+      "The Wheel of Fortune"
+    ],
+    "lore": [
+      "The Heptameron makes him the angel of Thursday and of Jupiter.",
+      "His name is first found in the Heptameron itself.",
+      "On the Tree, the angel of Jupiter’s path, the 21st (Kaph), beside the archangel Tzadkiel."
+    ],
+    "traditionNote": "The angel of the day is from the Heptameron, a grimoire printed in 1559 under Peter of Abano’s name; the Golden Dawn set these angels beside the planets’ archangels. Colors, stones, plants and perfumes are 777’s for the planet’s path. Western ceremonial magic, not Jewish or Christian practice."
+  },
+  {
+    "entityId": "samael",
+    "colors": [
+      "scarlet",
+      "red"
+    ],
+    "stones": [
+      "Ruby",
+      "Any red stone"
+    ],
+    "herbs": [
+      "Absinthe",
+      "Rue"
+    ],
+    "metals": [
+      "Iron"
+    ],
+    "scents": [
+      "Pepper",
+      "Dragon’s blood",
+      "All hot, pungent odours"
+    ],
+    "timing": "Tuesday, the day of Samael and Mars",
+    "element": "Fire",
+    "sphere": "Mars",
+    "planet": "Mars",
+    "day": "Tuesday",
+    "tarotCards": [
+      "The Tower"
+    ],
+    "lore": [
+      "The Heptameron makes him the angel of Tuesday and of Mars; Trithemius (1508) makes him the angel of Mars among the seven who rule the ages of the world in turn.",
+      "In the Talmud and midrash he is the accuser and the angel of death; Pirkei de-Rabbi Eliezer has him ride the serpent in Eden.",
+      "In later Kabbalah he is the consort of Lilith.",
+      "On the Tree, the angel of Mars’s path, the 27th (Peh), beside the archangel Kamael."
+    ],
+    "traditionNote": "The angel of the day is from the Heptameron, a grimoire printed in 1559 under Peter of Abano’s name; the Golden Dawn set these angels beside the planets’ archangels. Colors, stones, plants and perfumes are 777’s for the planet’s path. Western ceremonial magic, not Jewish or Christian practice."
+  },
+  {
+    "entityId": "anael",
+    "colors": [
+      "emerald green",
+      "sky blue"
+    ],
+    "stones": [
+      "Emerald",
+      "Turquoise"
+    ],
+    "herbs": [
+      "Myrtle",
+      "Rose",
+      "Clover"
+    ],
+    "metals": [
+      "Copper"
+    ],
+    "scents": [
+      "Sandalwood",
+      "Myrtle",
+      "All soft voluptuous odours"
+    ],
+    "timing": "Friday, the day of Anael and Venus",
+    "element": "Water",
+    "sphere": "Venus",
+    "planet": "Venus",
+    "day": "Friday",
+    "tarotCards": [
+      "The Empress"
+    ],
+    "lore": [
+      "The Heptameron makes Anael the angel of Friday and of Venus.",
+      "Trithemius (1508) makes Anael the angel of Venus among the seven who rule the ages of the world in turn.",
+      "Often identified with Haniel; some lists count Anael among the seven angels who stand before God.",
+      "On the Tree, the angel of Venus’s path, the 14th (Daleth), beside the archangel Haniel."
+    ],
+    "traditionNote": "The angel of the day is from the Heptameron, a grimoire printed in 1559 under Peter of Abano’s name; the Golden Dawn set these angels beside the planets’ archangels. Colors, stones, plants and perfumes are 777’s for the planet’s path. Western ceremonial magic, not Jewish or Christian practice."
+  },
+  {
+    "entityId": "chassan",
+    "colors": [
+      "yellow",
+      "sky blue"
+    ],
+    "stones": [
+      "Topaz",
+      "Chalcedony"
+    ],
+    "herbs": [
+      "Aspen"
+    ],
+    "metals": [],
+    "scents": [
+      "Galbanum"
+    ],
+    "timing": "Any day; face the east",
+    "element": "Air",
+    "sphere": "Air",
+    "direction": "East",
+    "magicalWeapon": [
+      "Dagger"
+    ],
+    "tarotCards": [
+      "The Fool",
+      "The suit of Swords"
+    ],
+    "animals": [
+      "Eagle",
+      "Man (the Kerub of Air)"
+    ],
+    "lore": [
+      "In the Golden Dawn’s order of the element: the archangel Raphael, the angel Chassan, the ruler Ariel, the king Paralda, the sylphs.",
+      "His quarter is the east; the weapon of Air is the dagger, its tarot suit Swords, its Kerubic sign Aquarius."
+    ],
+    "traditionNote": "From the Golden Dawn’s tables of the elements — Western ceremonial magic. The angel of the element stands under its archangel and over its ruler, king and elementals. The names have no older story. Stones, plants and perfumes are 777’s for the element’s path."
+  },
+  {
+    "entityId": "taliahad",
+    "colors": [
+      "blue",
+      "sea green"
+    ],
+    "stones": [
+      "Beryl",
+      "Aquamarine"
+    ],
+    "herbs": [
+      "Lotus",
+      "All water plants"
+    ],
+    "metals": [],
+    "scents": [
+      "Onycha",
+      "Myrrh"
+    ],
+    "timing": "Any day; face the west",
+    "element": "Water",
+    "sphere": "Water",
+    "direction": "West",
+    "magicalWeapon": [
+      "Cup"
+    ],
+    "tarotCards": [
+      "The Hanged Man",
+      "The suit of Cups"
+    ],
+    "animals": [
+      "Eagle",
+      "Snake",
+      "Scorpion"
+    ],
+    "lore": [
+      "In the Golden Dawn’s order of the element: the archangel Gabriel, the angel Taliahad, the ruler Tharsis, the king Nichsa, the undines.",
+      "His quarter is the west; the weapon of Water is the cup, its tarot suit Cups, its Kerubic sign Scorpio."
+    ],
+    "traditionNote": "From the Golden Dawn’s tables of the elements — Western ceremonial magic. The angel of the element stands under its archangel and over its ruler, king and elementals. The names have no older story. Stones, plants and perfumes are 777’s for the element’s path."
+  },
+  {
+    "entityId": "aral",
+    "colors": [
+      "red",
+      "orange"
+    ],
+    "stones": [
+      "Fire opal"
+    ],
+    "herbs": [
+      "Red poppy",
+      "Hibiscus",
+      "Nettle"
+    ],
+    "metals": [],
+    "scents": [
+      "Olibanum",
+      "All fiery odours"
+    ],
+    "timing": "Any day; face the south",
+    "element": "Fire",
+    "sphere": "Fire",
+    "direction": "South",
+    "magicalWeapon": [
+      "Wand"
+    ],
+    "tarotCards": [
+      "Judgement",
+      "The suit of Wands"
+    ],
+    "animals": [
+      "Lion",
+      "Phoenix"
+    ],
+    "lore": [
+      "In the Golden Dawn’s order of the element: the archangel Michael, the angel Aral, the ruler Seraph, the king Djin, the salamanders.",
+      "His quarter is the south; the weapon of Fire is the wand, its tarot suit Wands, its Kerubic sign Leo.",
+      "Aral (Erel) is the singular of the Erelim. Agrippa’s lists swap Aral and Ariel between Fire and Air, a confusion the Golden Dawn papers carried on."
+    ],
+    "traditionNote": "From the Golden Dawn’s tables of the elements — Western ceremonial magic. The angel of the element stands under its archangel and over its ruler, king and elementals. The names have no older story. Stones, plants and perfumes are 777’s for the element’s path."
+  }
+]

@@ -6,12 +6,14 @@ import {
   entityNamed,
   intentsOfElement,
   intentsOfPlanet,
+  angelsOfPath,
   namedParts,
   pathsOf,
   sephirahOfSphere,
   treePlacesOf,
 } from '@/lib/tree';
 import treeCorrespondences from '@/data/correspondences_tree.json';
+import pathCorrespondences from '@/data/correspondences_paths.json';
 
 describe('the Tree', () => {
   it('has ten counted sephiroth, the hidden Daath, and twenty-two paths of the Hebrew letters', () => {
@@ -113,11 +115,11 @@ describe('the gods on the Tree, in the Library', () => {
   });
 
   it('says where on the Tree each god stands, for the Library', () => {
-    const where = (id: string) => treePlacesOf(id).map((p) => `${p.sephirah.name} ${p.role}`);
-    expect(where('hera')).toEqual(['Binah Greek gods']);
-    expect(where('jupiter')).toEqual(['Kether Roman gods', 'Chesed Roman gods']);
-    expect(where('nephthys')).toEqual(['Binah Egyptian gods', 'Geburah Egyptian gods', 'Malkuth Egyptian gods']);
-    expect(where('vishnu')).toEqual(['Chokmah Hindu gods', 'Geburah Hindu gods', 'Tiphareth Hindu gods', 'Yesod Hindu gods']);
+    const where = (id: string) => treePlacesOf(id).map((p) => `${p.place} ${p.role}`);
+    expect(where('hera')).toEqual(['Binah Greek gods in 777']);
+    expect(where('jupiter')).toEqual(['Kether Roman gods in 777', 'Chesed Roman gods in 777']);
+    expect(where('nephthys')).toEqual(['Binah Egyptian gods in 777', 'Geburah Egyptian gods in 777', 'Malkuth Egyptian gods in 777']);
+    expect(where('vishnu')).toEqual(['Chokmah Hindu gods in 777', 'Geburah Hindu gods in 777', 'Tiphareth Hindu gods in 777', 'Yesod Hindu gods in 777']);
     expect(where('metatron').length + where('archangel-metatron').length).toBeGreaterThan(0);
     expect(where('ogun')).toEqual([]);
   });
@@ -125,5 +127,39 @@ describe('the gods on the Tree, in the Library', () => {
   it('gives every new god a correspondence record', () => {
     const ids = new Set((treeCorrespondences as Array<{ entityId: string }>).map((c) => c.entityId));
     for (const id of ['hera', 'juno', 'ptah', 'krishna', 'hanuman', 'parabrahman']) expect(ids.has(id)).toBe(true);
+  });
+});
+
+describe('the angels on the paths, in the Library', () => {
+  it('gives every path an archangel and an angel with Library entries and records', () => {
+    const records = new Set((pathCorrespondences as Array<{ entityId: string }>).map((c) => c.entityId));
+    for (const p of PATHS) {
+      const a = angelsOfPath(p);
+      expect([p.number, a.archangelEntity?.name]).toEqual([p.number, `Archangel ${a.archangel}`]);
+      expect([p.number, a.angelEntity?.name.replace(/^Archangel /, '')]).toEqual([p.number, a.angel]);
+    }
+    for (const p of PATHS.filter((x) => x.kind === 'simple')) {
+      const a = angelsOfPath(p);
+      expect(records.has(a.archangelEntity!.id) && records.has(a.angelEntity!.id)).toBe(true);
+    }
+  });
+
+  it('keeps the sign’s angels apart from the sephiroth’s namesakes', () => {
+    const capricorn = angelsOfPath(PATHS.find((p) => p.attribution === 'Capricorn')!);
+    expect(capricorn.archangelEntity?.id).toBe('hanael');
+    expect(entityNamed('Archangel Haniel')?.id).toBe('haniel');
+    // The Sun's path: the archangel of Tiphareth, and the Heptameron's angel of Sunday.
+    const sun = angelsOfPath(PATHS.find((p) => p.attribution === 'Sun')!);
+    expect([sun.archangelEntity?.id, sun.angelEntity?.id]).toEqual(['raphael', 'michael']);
+  });
+
+  it('lists the paths an angel walks, for the Library', () => {
+    const where = (id: string) => treePlacesOf(id).map((p) => `${p.place} · ${p.role}`);
+    expect(where('malchidiel')).toEqual(['The 15th path, Heh · Archangel of Aries']);
+    expect(where('cassiel')).toEqual(['The 32nd path, Tav · Angel of Saturn']);
+    expect(where('michael')).toEqual([
+      'Hod · Archangel in 777', 'The 12th path, Beth · Archangel of Mercury', 'The 30th path, Resh · Angel of the Sun', 'The 31st path, Shin · Archangel of Fire',
+    ]);
+    expect(where('gabriel')).toContain('The 13th path, Gimel · Archangel and angel of the Moon');
   });
 });
