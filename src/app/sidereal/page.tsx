@@ -6,13 +6,14 @@ export default function SiderealPage() {
   return (
     <div className="space-y-8">
       <header className="pt-4">
-        <p className="eyebrow text-gold/60">Rashis · Nakshatras · Navagraha</p>
+        <p className="eyebrow text-gold/60">Rashis · Nakshatras · Navagraha · Birth chart</p>
         <h1 className="display-title text-4xl sm:text-5xl mt-3">
           <span className="gilt">The Sidereal Zodiac</span>
         </h1>
         <p className="text-foreground/55 mt-3 text-lg max-w-2xl">
           The signs as the stars hold them, the twenty-seven mansions of the Moon, and where the nine grahas of Jyotish
-          stand today — with what each governs and the workings it suits.
+          stand today — with what each governs and the workings it suits — and your own birth chart, to time each
+          working to you.
         </p>
       </header>
       <SiderealView />
@@ -30,6 +31,13 @@ export default function SiderealPage() {
           backwards; eclipses happen only when the Sun and Moon are near them. Rulers, exaltations and the parts of
           Kalapurusha follow the Brihat Parashara Hora Shastra; the natures of the nakshatras follow the muhurta
           texts.
+        </p>
+        <p>
+          The birth chart counts whole-sign houses from the rising sign, as Parashara does; the Navamsa divides each
+          sign into nine parts of 3°20′. The Vimshottari dasha runs 120 years from the lord of the Moon’s birth
+          nakshatra, counted in years of 365.25 days; other reckonings of the year move its dates by days to weeks.
+          Tara Bala counts the day’s nakshatra from the birth nakshatra in nines; Chandra Bala finds the Moon strong in
+          the 1st, 3rd, 6th, 7th, 10th and 11th signs from the birth Moon.
         </p>
       </footer>
     </div>

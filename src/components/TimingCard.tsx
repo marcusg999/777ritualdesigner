@@ -17,7 +17,18 @@ import { getLocationSnapshot, getServerLocation, subscribeLocation } from '@/lib
 import { alignmentFor, alignmentNow, mostAlignedDate, type Alignment } from '@/lib/cycles';
 import { formatTime, HoursFor, LocationControls, MoonGlyph, timeOn, voidOnDay } from './Sky';
 import Moon3D from './three/Moon3D';
-import { NATURES, nextMoonInAny, panchangOn, suitedNakshatras, type Panchang } from '@/lib/jyotish';
+import {
+  GRAHA_OF_DEITY,
+  NATURES,
+  grahaInfo,
+  nakshatraAt,
+  nextMoonInAny,
+  panchangOn,
+  suitedNakshatras,
+  type Panchang,
+} from '@/lib/jyotish';
+import { bhavaOfIntent, birthChart, lordOfHouse, rashiOfHouse, taraOf, type BirthChart } from '@/lib/birthchart';
+import { getBirthSnapshot, getServerBirth, subscribeBirth } from '@/lib/birth';
 
 interface TimingCardProps {
   correspondences: Correspondence;
@@ -90,6 +101,60 @@ function VedicDay({ p, day, own }: { p: Panchang; day: Date; own: string[] }) {
       </span>{' '}
       · Abhijit muhurta {formatTime(p.abhijit.start)}–{formatTime(p.abhijit.end)}
     </p>
+  );
+}
+
+const ordinalHouse = (n: number) => `${n}${n === 1 ? 'st' : n === 2 ? 'nd' : n === 3 ? 'rd' : 'th'}`;
+
+/** What the practitioner's own birth chart says of this working: its house, that house's lord, and today's tara. */
+function NatalNote({ chart, intentId, deity, now }: { chart: BirthChart | null; intentId?: string; deity?: string; now: Date }) {
+  if (!chart) {
+    return (
+      <p className="text-xs text-foreground/55">
+        <Link href="/sidereal/#birth-chart" className="text-gold hover:underline">
+          Add your birth chart
+        </Link>{' '}
+        on the Sidereal tab, and these dates will also be judged by your own Tara Bala, the Moon’s mansion counted from
+        the one you were born under.
+      </p>
+    );
+  }
+  const bhava = intentId ? bhavaOfIntent(intentId) : undefined;
+  const graha = deity ? GRAHA_OF_DEITY[deity] : undefined;
+  const lord = bhava ? lordOfHouse(chart, bhava.n) : graha;
+  const natal = lord ? chart.grahas.find((g) => g.graha === lord)! : undefined;
+  const tara = taraOf(chart.moon.nakshatra.index, nakshatraAt(now).index);
+  return (
+    <div className="space-y-1">
+      <p className="section-label">In your birth chart</p>
+      {(bhava || graha) && (
+      <p className="text-sm text-foreground/70 leading-relaxed">
+        {bhava && (
+          <>
+            This is a matter of your {ordinalHouse(bhava.n)} house ({bhava.sanskrit}: {bhava.governs}) — {rashiOfHouse(chart.first, bhava.n).name}, ruled by{' '}
+          </>
+        )}
+        {!bhava && graha && <>Your </>}
+        {natal && lord && (
+          <>
+            <Link href={`/library/?entity=${grahaInfo(lord).entityId}`} className="text-gold hover:underline">
+              {grahaInfo(lord).sanskrit}
+            </Link>
+            {bhava ? ', who stands' : ' stands'} in {natal.rashi.name}, your {ordinalHouse(natal.house)} house
+            {natal.dignity ? `, ${natal.dignity}` : ''}.{' '}
+            {natal.dignity === 'debilitated'
+              ? `Strengthen ${grahaInfo(lord).sanskrit} before or within the work — on its day, with its mantra and offerings.`
+              : natal.dignity === 'exalted' || natal.dignity === 'own sign'
+                ? `A strong ally: call on ${grahaInfo(lord).sanskrit} in the work.`
+                : `Honouring ${grahaInfo(lord).sanskrit} on its day supports the work.`}
+          </>
+        )}
+      </p>
+      )}
+      <p className="text-xs text-foreground/55">
+        Today the Moon is in your {tara.name} tara ({tara.meaning}). Dates below are judged by your Tara Bala too.
+      </p>
+    </div>
   );
 }
 
@@ -178,6 +243,10 @@ function Suggestion({
 export default function TimingCard({ correspondences: c }: TimingCardProps) {
   const [now] = useState(() => new Date());
   const location = useSyncExternalStore(subscribeLocation, getLocationSnapshot, getServerLocation);
+  const birth = useSyncExternalStore(subscribeBirth, getBirthSnapshot, getServerBirth);
+  const chart = useMemo(() => (birth ? birthChart(birth) : null), [birth]);
+  // The practitioner's birth nakshatra, from which the taras are counted.
+  const janma = chart?.moon.nakshatra.index ?? null;
 
   const plan = useMemo(() => parseTiming(c), [c]);
   // A location sets the sunrise from which Hindu festival days, Rahu Kalam and the Panchang are reckoned.
@@ -187,12 +256,9 @@ export default function TimingCard({ correspondences: c }: TimingCardProps) {
 
   // The cycles — hour, day, the Moon's sign and phase, the Sun's sign and the
   // planet's own condition — judged at each day's working time.
-  const cyclesFor = (s: DateSuggestion) => alignmentFor(plan, s.date, place, s.festival);
-  const best = useMemo(() => mostAlignedDate(plan, now, { place }), [plan, now, place]);
-  const skyNow = useMemo(
-    () => alignmentNow(plan, now, plan.hinduDeity ? place : location),
-    [plan, now, place, location]
-  );
+  const cyclesFor = (s: DateSuggestion) => alignmentFor(plan, s.date, place, s.festival, janma);
+  const best = useMemo(() => mostAlignedDate(plan, now, { place, birth: janma }), [plan, now, place, janma]);
+  const skyNow = useMemo(() => alignmentNow(plan, now, place, janma), [plan, now, place, janma]);
   // The most aligned date leads the list, unless it is already one of the next dates.
   const listed = useMemo(
     () => (best && !suggestions.some((s) => s.date.getTime() === best.date.getTime()) ? [best, ...suggestions] : suggestions),
@@ -273,6 +339,8 @@ export default function TimingCard({ correspondences: c }: TimingCardProps) {
           )}
         </div>
       )}
+
+      <NatalNote chart={chart} intentId={c.intentId} deity={plan.hinduDeity} now={now} />
 
       {listed.length > 0 ? (
         <ol className="list-none">
