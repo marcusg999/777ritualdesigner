@@ -9,6 +9,7 @@ import dynamic from 'next/dynamic';
 
 // Timing is recalculated from today whenever a saved ritual is opened.
 const TimingCard = dynamic(() => import('@/components/TimingCard'), { ssr: false });
+const NatalCard = dynamic(() => import('@/components/NatalCard'), { ssr: false });
 
 export default function SavedPage() {
   const saved = useSyncExternalStore(subscribeSaved, getSavedSnapshot, getServerSnapshot);
@@ -85,8 +86,14 @@ export default function SavedPage() {
             {expanded === result.query && (
               <div className="mt-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
                 <CorrespondenceCard correspondences={result.correspondences} basis={result.basis} enrichment={result.enrichment} />
-                <RitualOutline steps={result.ritualOutline} disclaimer={result.disclaimer} enrichment={result.enrichment} />
-                <div className="lg:col-span-2">
+                <RitualOutline
+                  steps={result.ritualOutline}
+                  disclaimer={result.disclaimer}
+                  enrichment={result.enrichment}
+                  correspondences={result.correspondences}
+                />
+                <div className="lg:col-span-2 space-y-6">
+                  <NatalCard correspondences={result.correspondences} />
                   <TimingCard correspondences={result.correspondences} />
                 </div>
               </div>

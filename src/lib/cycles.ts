@@ -32,7 +32,7 @@ import {
   within,
   type NakshatraNature,
 } from './jyotish';
-import { taraOf } from './birthchart';
+import { chandraBala, taraOf } from './birthchart';
 import {
   DAY_RULER,
   SIGNS,
@@ -140,7 +140,7 @@ export function isRetrograde(planet: Planet, at: Date): boolean {
 
 export type Cycle =
   | 'hour' | 'day' | 'moon' | 'phase' | 'sun' | 'planet' | 'motion'
-  | 'tithi' | 'festival' | 'month' | 'year' | 'nakshatra' | 'rahu' | 'graha' | 'tara';
+  | 'tithi' | 'festival' | 'month' | 'year' | 'nakshatra' | 'rahu' | 'graha' | 'tara' | 'chandra';
 
 export interface CycleLayer {
   cycle: Cycle;
@@ -227,11 +227,17 @@ export interface VedicTerms {
   place?: Place | null;
   /** A Hindu god or graha the working is for, whose own the mansions are. */
   deity?: string;
-  /** The index (0–26) of the practitioner's birth nakshatra, when they have saved a birth chart. */
-  birth?: number | null;
+  /** The practitioner's birth Moon, when they have saved a birth chart. */
+  birth?: Natal | null;
 }
 
-export const vedicTerms = (plan: TimingPlan, place?: Place | null, birth?: number | null): VedicTerms => ({
+/** The practitioner's birth Moon: its nakshatra (0–26), from which the taras count, and its sign (0–11), for Chandra Bala. */
+export interface Natal {
+  nakshatra: number;
+  rashi?: number;
+}
+
+export const vedicTerms = (plan: TimingPlan, place?: Place | null, birth?: Natal | null): VedicTerms => ({
   natures: plan.natures,
   own: plan.ownNakshatras,
   place,
@@ -247,6 +253,28 @@ export const vedicTerms = (plan: TimingPlan, place?: Place | null, birth?: numbe
 export function taraLayer(at: Date, birth: number): CycleLayer {
   const t = taraOf(birth, nakshatraAt(at).index);
   return { cycle: 'tara', label: `${t.name} tara for you · ${t.meaning.split(' — ')[0]}`, aligned: t.good };
+}
+
+const ORD = ['', '1st', '2nd', '3rd', '4th', '5th', '6th', '7th', '8th', '9th', '10th', '11th', '12th'];
+
+/**
+ * Chandra Bala: the Moon's sign counted from the birth Moon's. Strong in the
+ * 1st, 3rd, 6th, 7th, 10th and 11th; the 8th (Chandrashtama) is shunned for
+ * any beginning; the rest are weak, but not counted against a working.
+ */
+export function chandraLayer(at: Date, birthRashi: number): CycleLayer {
+  const { house, good } = chandraBala(birthRashi, rashiOf(siderealLongitude('Moon', at)).index);
+  if (good) return { cycle: 'chandra', label: `Moon ${ORD[house]} from yours · Chandra Bala strong`, aligned: true };
+  if (house === 8) return { cycle: 'chandra', label: 'Moon 8th from yours · Chandrashtama, avoid', aligned: false };
+  return { cycle: 'chandra', label: `Moon ${ORD[house]} from yours · Chandra Bala weak`, aligned: null };
+}
+
+/** The layers the practitioner's own birth Moon adds: Tara Bala, and Chandra Bala when its sign is known. */
+function natalLayers(at: Date, birth?: Natal | null): CycleLayer[] {
+  if (!birth) return [];
+  const layers = [taraLayer(at, birth.nakshatra)];
+  if (birth.rashi != null) layers.push(chandraLayer(at, birth.rashi));
+  return layers;
 }
 
 const HARSH: NakshatraNature[] = ['fierce', 'sharp'];
@@ -284,7 +312,7 @@ function rahuLayer(at: Date, place?: Place | null): CycleLayer | undefined {
 function vedicLayers(at: Date, v?: VedicTerms): CycleLayer[] {
   if (!v) return [];
   const layers = [nakshatraLayer(at, v)];
-  if (v.birth != null) layers.push(taraLayer(at, v.birth));
+  layers.push(...natalLayers(at, v.birth));
   const rahu = rahuLayer(at, v.place);
   return rahu ? [...layers, rahu] : layers;
 }
@@ -352,7 +380,7 @@ export function hinduAlignment(
   if (festival) layers.push({ cycle: 'festival', label: festival.name, aligned: true });
   // The Moon's mansion at sunrise, which names the day in the Panchang.
   if (vedic) layers.push(nakshatraLayer(sunriseOn(day, place), vedic));
-  if (vedic?.birth != null) layers.push(taraLayer(sunriseOn(day, place), vedic.birth));
+  layers.push(...natalLayers(sunriseOn(day, place), vedic?.birth));
   // A graha's own strength: its sign in the sidereal zodiac.
   const graha = GRAHA_OF_DEITY[deity];
   if (graha && graha !== 'Rahu' && graha !== 'Ketu') {
@@ -448,7 +476,7 @@ export function alignmentFor(
   date: Date,
   place?: Place | null,
   festival?: HinduFestival,
-  birth?: number | null
+  birth?: Natal | null
 ): Alignment | undefined {
   const v = vedicTerms(plan, place, birth);
   if (plan.hinduDeity) return hinduAlignment(plan.hinduDeity, plan.weekdays, date, place, festival, v);
@@ -458,7 +486,7 @@ export function alignmentFor(
 }
 
 /** How a working's cycles stand right now. */
-export function alignmentNow(plan: TimingPlan, now: Date, place?: Place | null, birth?: number | null): Alignment | undefined {
+export function alignmentNow(plan: TimingPlan, now: Date, place?: Place | null, birth?: Natal | null): Alignment | undefined {
   const v = vedicTerms(plan, place, birth);
   if (plan.hinduDeity) {
     const today = localDay(now);
@@ -506,7 +534,7 @@ const key = (d: Date) => `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
 export function mostAlignedDate(
   plan: TimingPlan,
   from: Date,
-  { days = 180, place, birth }: { days?: number; place?: Place | null; birth?: number | null } = {}
+  { days = 180, place, birth }: { days?: number; place?: Place | null; birth?: Natal | null } = {}
 ): AlignedSuggestion | undefined {
   if (plan.fixedEvents.length > 0) return undefined;
   if (plan.hinduDeity) return mostAlignedHindu(plan, from, days, place, birth);
@@ -538,7 +566,7 @@ function mostAlignedHindu(
   from: Date,
   days: number,
   place?: Place | null,
-  birth?: number | null
+  birth?: Natal | null
 ): AlignedSuggestion | undefined {
   const start = localDay(from);
   const festivals = new Map(
