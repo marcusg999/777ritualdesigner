@@ -32,6 +32,8 @@ import {
   PLACES,
   findPlace,
   geocode,
+  coordinateProblem,
+  dateProblem,
   parseAngle,
   parseCoordinates,
   placeLabel,
@@ -73,6 +75,8 @@ function BirthForm({ initial, onDone }: { initial: BirthData | null; onDone: () 
   const [place, setPlace] = useState(initial?.place ?? '');
   // The place last chosen from a list; while the box still shows it, no suggestions are offered.
   const [chosen, setChosen] = useState<string | null>(initial?.place ?? null);
+  // The place itself, while the box still names it: its coordinates stand behind the boxes below.
+  const [picked, setPicked] = useState<Place | null>(() => (initial?.place ? (findPlace(initial.place) ?? null) : null));
   const [lat, setLat] = useState(initial ? String(initial.lat) : '');
   const [lon, setLon] = useState(initial ? String(initial.lon) : '');
   const [tz, setTz] = useState(initial?.tz ?? deviceZone());
@@ -87,6 +91,7 @@ function BirthForm({ initial, onDone }: { initial: BirthData | null; onDone: () 
     const label = placeLabel(p);
     setPlace(label);
     setChosen(label);
+    setPicked(p);
     setLat(String(p.lat));
     setLon(String(p.lon));
     setTz(p.tz);
@@ -96,6 +101,7 @@ function BirthForm({ initial, onDone }: { initial: BirthData | null; onDone: () 
 
   const onPlace = (v: string) => {
     setPlace(v);
+    setPicked(null);
     setLookup({ state: 'idle' });
     const exact = findPlace(v);
     if (exact) choose(exact);
@@ -123,6 +129,7 @@ function BirthForm({ initial, onDone }: { initial: BirthData | null; onDone: () 
         setTz(deviceZone());
         setPlace('Where I am now');
         setChosen('Where I am now');
+        setPicked(null);
         setLocating('');
       },
       () => setLocating('The location was not shared. Search for the place instead, or enter its coordinates.'),
@@ -139,21 +146,55 @@ function BirthForm({ initial, onDone }: { initial: BirthData | null; onDone: () 
     } else set(v);
   };
 
-  const submit = (e: FormEvent) => {
-    e.preventDefault();
+  const usePicked = () => {
+    if (!picked) return;
+    setLat(String(picked.lat));
+    setLon(String(picked.lon));
+    setError('');
+  };
+
+  const dateWrong = dateProblem(date);
+  const latProblem = coordinateProblem('lat', lat);
+  const lonProblem = coordinateProblem('lon', lon);
+  // Typed coordinates more than half a degree (~50 km) from the chosen place: worth a word, in case of a slip.
+  const drift = (() => {
+    if (!picked || latProblem || lonProblem) return false;
     const la = parseAngle(lat);
     const lo = parseAngle(lon);
+    return la !== undefined && lo !== undefined && (Math.abs(la - picked.lat) > 0.5 || Math.abs(lo - picked.lon) > 0.5);
+  })();
+
+  const submit = (e: FormEvent) => {
+    e.preventDefault();
+    let la = parseAngle(lat);
+    let lo = parseAngle(lon);
     if (!date || (!unknown && !time)) {
       setError('Give the date and the time of birth, or tick “time not known”.');
       return;
     }
-    if (la === undefined || lo === undefined) {
-      setError('Choose the birthplace from the list, search for it, or enter its latitude and longitude.');
+    if (dateWrong) {
+      setError(dateWrong);
+      return;
+    }
+    // A chosen place answers for coordinates that are missing or impossible.
+    if (picked && (la === undefined || lo === undefined || latProblem || lonProblem) && Math.abs(picked.lat) <= 66) {
+      la = picked.lat;
+      lo = picked.lon;
+      setLat(String(la));
+      setLon(String(lo));
+    } else if (la === undefined || lo === undefined) {
+      setError(
+        latProblem ?? lonProblem ?? 'Choose the birthplace from the list, search for it, or enter its latitude and longitude.'
+      );
       return;
     }
     const b: BirthData = { date, time: unknown ? null : time, lat: la, lon: lo, tz, ...(place.trim() ? { place: place.trim() } : {}) };
     if (!isValidBirth(b)) {
-      setError('The latitude must lie between −66° and 66° (the rising sign is ill-defined nearer the poles), the longitude between −180° and 180°.');
+      setError(
+        coordinateProblem('lat', String(la)) ??
+          coordinateProblem('lon', String(lo)) ??
+          'Check the date and time of birth: one of them isn’t a real day or hour.'
+      );
       return;
     }
     if (!setBirth(b)) setError('This browser won’t store it, so it will be forgotten when you leave.');
@@ -183,7 +224,21 @@ function BirthForm({ initial, onDone }: { initial: BirthData | null; onDone: () 
       <div className="grid sm:grid-cols-2 gap-4">
         <label className="space-y-1 block">
           <span className="eyebrow text-foreground/50">Date of birth</span>
-          <input type="date" value={date} onChange={(e) => setDate(e.target.value)} className={field} style={border} required />
+          <input
+            type="date"
+            value={date}
+            min="1800-01-01"
+            max="2100-12-31"
+            onChange={(e) => {
+              setDate(e.target.value);
+              setError('');
+            }}
+            className={field}
+            style={dateWrong ? { borderColor: 'var(--caution-border)' } : border}
+            aria-invalid={!!dateWrong}
+            required
+          />
+          {dateWrong && <span className="block text-xs pt-1" style={{ color: 'var(--caution-title)' }}>{dateWrong}</span>}
         </label>
         <label className="space-y-1 block">
           <span className="eyebrow text-foreground/50">Time of birth (clock time where you were born)</span>
@@ -256,6 +311,7 @@ function BirthForm({ initial, onDone }: { initial: BirthData | null; onDone: () 
                 setTz(deviceZone());
                 setPlace('My saved location');
                 setChosen('My saved location');
+                setPicked(null);
               }}
             >
               Use my saved location
@@ -268,11 +324,29 @@ function BirthForm({ initial, onDone }: { initial: BirthData | null; onDone: () 
       <div className="grid sm:grid-cols-3 gap-4">
         <label className="space-y-1 block">
           <span className="eyebrow text-foreground/50">Latitude (north +, south −)</span>
-          <input inputMode="decimal" value={lat} onChange={(e) => onCoordinate(setLat, e.target.value)} placeholder="39.10" className={field} style={border} />
+          <input
+            inputMode="decimal"
+            value={lat}
+            onChange={(e) => onCoordinate(setLat, e.target.value)}
+            placeholder="39.10"
+            className={field}
+            style={latProblem ? { borderColor: 'var(--caution-border)' } : border}
+            aria-invalid={!!latProblem}
+          />
+          {latProblem && <span className="block text-xs pt-1" style={{ color: 'var(--caution-title)' }}>{latProblem}</span>}
         </label>
         <label className="space-y-1 block">
           <span className="eyebrow text-foreground/50">Longitude (east +, west −)</span>
-          <input inputMode="decimal" value={lon} onChange={(e) => onCoordinate(setLon, e.target.value)} placeholder="-94.58" className={field} style={border} />
+          <input
+            inputMode="decimal"
+            value={lon}
+            onChange={(e) => onCoordinate(setLon, e.target.value)}
+            placeholder="-94.58"
+            className={field}
+            style={lonProblem ? { borderColor: 'var(--caution-border)' } : border}
+            aria-invalid={!!lonProblem}
+          />
+          {lonProblem && <span className="block text-xs pt-1" style={{ color: 'var(--caution-title)' }}>{lonProblem}</span>}
         </label>
         <label className="space-y-1 block">
           <span className="eyebrow text-foreground/50">Time zone of the birthplace</span>
@@ -294,6 +368,16 @@ function BirthForm({ initial, onDone }: { initial: BirthData | null; onDone: () 
           </select>
         </label>
       </div>
+      {picked && (latProblem || lonProblem || drift) && (
+        <p className="text-xs text-foreground/70">
+          {latProblem || lonProblem
+            ? `${picked.name}’s own coordinates will be used: ${picked.lat}, ${picked.lon}. `
+            : `These coordinates are some way from ${picked.name} (${picked.lat}, ${picked.lon}) — fine if you were born nearby, not in the city itself. `}
+          <button type="button" className="text-gold hover:underline" onClick={usePicked}>
+            Use {picked.name}’s coordinates
+          </button>
+        </p>
+      )}
       <p className="text-xs text-foreground/50 leading-relaxed">
         Choosing a place fills in its coordinates and time zone. Don’t know them? Search for the place above, or find it
         on Wikipedia — its coordinates are at the top right of the article — and paste them into either box, in any

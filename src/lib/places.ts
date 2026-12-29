@@ -319,6 +319,38 @@ export function parseAngle(text: string): number | undefined {
   return /[SW]/i.test(m[0][4]) ? -v : v;
 }
 
+/** What is wrong with a typed latitude or longitude, in plain words; nothing when it is fine or empty. */
+export function coordinateProblem(kind: 'lat' | 'lon', text: string): string | undefined {
+  if (!text.trim()) return undefined;
+  const v = parseAngle(text);
+  if (v === undefined) {
+    return kind === 'lat' ? 'Not a latitude — write it like 32.72 or 32°43′N.' : 'Not a longitude — write it like -117.16 or 117°10′W.';
+  }
+  if (kind === 'lat') {
+    if (Math.abs(v) > 90) return `No place has latitude ${text.trim()}: latitudes run from 90 (the North Pole) to −90 (the South Pole).`;
+    if (Math.abs(v) > 66) return 'Births beyond 66°, inside the Arctic or Antarctic circle, can’t be cast: the rising sign is ill-defined there.';
+    return undefined;
+  }
+  if (Math.abs(v) > 180) {
+    return `No place has longitude ${text.trim()}: longitudes run from −180 (west) to 180 (east). The Americas lie between about −35 and −170.`;
+  }
+  return undefined;
+}
+
+
+/** What is wrong with a date of birth (YYYY-MM-DD, as a date box gives it), in plain words; nothing when it is fine. */
+export function dateProblem(text: string): string | undefined {
+  if (!text) return undefined;
+  const m = text.match(/^(\d+)-(\d{2})-(\d{2})$/);
+  if (!m) return 'That isn’t a date — pick the day from the calendar in the box.';
+  const [year, month, day] = [Number(m[1]), Number(m[2]), Number(m[3])];
+  if (m[1].length !== 4) return `The year reads ${m[1]} — a year has four digits. Click the year in the box and type it again.`;
+  if (year < 1800 || year > 2100) return `The year reads ${year}: charts are cast here for births between 1800 and 2100.`;
+  const d = new Date(Date.UTC(year, month - 1, day));
+  if (d.getUTCMonth() !== month - 1 || d.getUTCDate() !== day) return 'That day doesn’t exist in the calendar — check the month and day.';
+  return undefined;
+}
+
 // ─── Searching the world ────────────────────────────────────────────────────
 
 /**
