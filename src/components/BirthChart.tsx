@@ -22,6 +22,7 @@ import {
   type ChartGraha,
 } from '@/lib/birthchart';
 import { getBirthSnapshot, getServerBirth, setBirth, subscribeBirth } from '@/lib/birth';
+import { natureOf } from '@/lib/nature';
 import { chartLink, chartQuery, readSharedChart, type SharedChart } from '@/lib/share';
 import { getLocationSnapshot, getServerLocation, subscribeLocation } from '@/lib/location';
 import { NAKSHATRAS, NATURES, RASHIS, grahaInfo, nakshatraAt, rashiOf, siderealLongitude, type Graha, type Rashi } from '@/lib/jyotish';
@@ -627,6 +628,49 @@ function HousePanel({ chart, n }: { chart: Chart; n: number }) {
   );
 }
 
+/** The personality the chart shows: rising sign, Moon sign, birth star, the balance of elements, the first house. */
+function NatureText({ chart, print = false }: { chart: Chart; print?: boolean }) {
+  const n = useMemo(() => natureOf(chart), [chart]);
+  const label = (t: string) => (print ? <strong>{t}. </strong> : <span className="text-gold">{t}. </span>);
+  const name = (g: Graha) => grahaInfo(g).sanskrit;
+  const list = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);
+  return (
+    <>
+      {n.lagna && (
+        <p>
+          {label(`Rising sign · ${n.lagna.rashi.name} (${n.lagna.rashi.western})`)}
+          The body, the manner and how you meet the world: {n.lagna.gifts}. Its shadow: {n.lagna.shadow}.
+        </p>
+      )}
+      <p>
+        {label(`Moon sign · ${n.moon.rashi.name} (${n.moon.rashi.western})`)}
+        The heart and mind, the inner life that Jyotish weighs above all: {n.moon.gifts}. Its shadow: {n.moon.shadow}.
+      </p>
+      <p>
+        {label(`Birth star · ${n.star.name}`)}
+        {n.star.nature[0].toUpperCase() + n.star.nature.slice(1)}. Its temperament is {n.star.gana.name}: {n.star.gana.meaning}.
+      </p>
+      <p>
+        {label('The balance')}
+        Most of your grahas{chart.lagna ? ' and your rising sign' : ''} stand in {list(n.element)}, and in {list(n.modality)}.
+      </p>
+      {n.firstHouse.length > 0 && (
+        <p>
+          {label('In your first house')}
+          {n.firstHouse.map((f) => `${name(f.graha)} adds ${f.adds}`).join('; ')}.
+        </p>
+      )}
+      {n.ruler && (
+        <p>
+          {label(`Your chart’s ruler · ${name(n.ruler.graha)}`)}
+          The lord of your rising sign stands in your {ordinal(n.ruler.house)} house, so your life’s energy turns toward{' '}
+          {n.ruler.toward}.
+        </p>
+      )}
+    </>
+  );
+}
+
 function Reading({
   chart,
   birth,
@@ -705,7 +749,7 @@ function Reading({
                   <Link href={`/sidereal/?rashi=${chart.lagna.rashi.id}`} className="text-gold hover:underline">
                     {chart.lagna.rashi.name}
                   </Link>{' '}
-                  {dm(chart.lagna.degree)} · {chart.lagna.nakshatra.name} pada {chart.lagna.pada} · lord{' '}
+                  ({chart.lagna.rashi.western}) {dm(chart.lagna.degree)} · {chart.lagna.nakshatra.name} pada {chart.lagna.pada} · lord{' '}
                   <GrahaName g={chart.lagna.rashi.lord} />
                 </>
               ) : (
@@ -716,13 +760,14 @@ function Reading({
               <Link href={`/sidereal/?rashi=${moon.rashi.id}`} className="text-gold hover:underline">
                 {moon.rashi.name}
               </Link>{' '}
-              {dm(moon.degree)} · lord <GrahaName g={moon.rashi.lord} />
+              ({moon.rashi.western}) {dm(moon.degree)} · lord <GrahaName g={moon.rashi.lord} />
             </Fact>
             <Fact label="Janma nakshatra · your birth star">
               <Link href={`/sidereal/?nakshatra=${moon.nakshatra.id}`} className="text-gold hover:underline">
                 {moon.nakshatra.name}
               </Link>{' '}
-              pada {moon.pada} · {moon.nakshatra.deity.split(',')[0]} · {NATURES[moon.nakshatra.nature].name.toLowerCase()}
+              pada {moon.pada} — “{moon.nakshatra.meaning}” · deity {moon.nakshatra.deity} · lord{' '}
+              <GrahaName g={moon.nakshatra.lord} /> · {NATURES[moon.nakshatra.nature].name.toLowerCase()}
               {chart.moonUncertain && (
                 <span className="block text-xs" style={{ color: 'var(--caution-title)' }}>
                   The Moon changed nakshatra on this day: without the birth time this may be the one before or after.
@@ -733,7 +778,7 @@ function Reading({
               <Link href={`/sidereal/?rashi=${sun.rashi.id}`} className="text-gold hover:underline">
                 {sun.rashi.name}
               </Link>{' '}
-              among the stars; {sunSign(chart.moment)} in Western (tropical) astrology
+              ({sun.rashi.western}) among the stars; {sunSign(chart.moment)} in Western (tropical) astrology
             </Fact>
           </div>
           <div className="overflow-x-auto">
@@ -752,7 +797,7 @@ function Reading({
                   <tr key={g.graha} style={{ borderTop: '1px solid var(--hairline)' }}>
                     <td className="py-1 pr-3 whitespace-nowrap">
                       <span className="text-gold mr-1.5">{grahaInfo(g.graha).glyph}</span>
-                      <GrahaName g={g.graha} />
+                      <GrahaName g={g.graha} /> <span className="text-foreground/45">({g.graha})</span>
                     </td>
                     <td className="py-1 pr-3 whitespace-nowrap text-foreground/80">
                       {g.rashi.name} {dm(g.degree)}
@@ -771,6 +816,17 @@ function Reading({
           </div>
         </div>
       </div>
+
+      <section className="space-y-2">
+        <h3 className="section-label">Your nature · the personality in the chart</h3>
+        <div className="space-y-2 text-sm text-foreground/80 leading-relaxed max-w-4xl">
+          <NatureText chart={chart} />
+        </div>
+        <p className="text-xs text-foreground/45">
+          The traditional portraits, after Varahamihira and later texts, in plain words: tendencies with their gifts and
+          shadows, which the whole chart and a life can temper — not verdicts.
+        </p>
+      </section>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <section className="space-y-3 min-w-0">
@@ -821,7 +877,7 @@ function Reading({
                 <li key={p.lord} className={`flex gap-3 ${on ? 'text-gold' : 'text-foreground/70'}`}>
                   <span className="w-24">{grahaInfo(p.lord).sanskrit}</span>
                   <span>
-                    {p.start.getFullYear()} – {p.end.getFullYear()}
+                    {fmtDate(p.start)} – {fmtDate(p.end)}
                   </span>
                   {on && <span className="eyebrow">now</span>}
                 </li>
@@ -829,7 +885,7 @@ function Reading({
             })}
           </ol>
           {dasha && (
-            <details className="text-sm text-foreground/70">
+            <details open className="text-sm text-foreground/70">
               <summary className="cursor-pointer text-foreground/60">Sub-periods of {grahaInfo(dasha.maha.lord).sanskrit}</summary>
               <ol className="mt-1 space-y-0.5">
                 {antardashas(dasha.maha).map((p) => (
@@ -842,6 +898,53 @@ function Reading({
           )}
         </section>
       </div>
+
+      <section className="space-y-2">
+        <h3 className="section-label">The twelve houses</h3>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm">
+            <thead>
+              <tr className="text-left eyebrow text-foreground/45">
+                <th className="py-1 pr-3 font-normal">House</th>
+                <th className="py-1 pr-3 font-normal">Sign</th>
+                <th className="py-1 pr-3 font-normal">Lord · where it stands</th>
+                <th className="py-1 pr-3 font-normal">At birth</th>
+                <th className="py-1 font-normal">Governs</th>
+              </tr>
+            </thead>
+            <tbody>
+              {BHAVAS.map((b) => {
+                const lord = lordOfHouse(chart, b.n);
+                const at = chart.grahas.find((g) => g.graha === lord)!;
+                const within = chart.grahas.filter((g) => g.house === b.n);
+                return (
+                  <tr key={b.n} style={{ borderTop: '1px solid var(--hairline)' }} className="align-top">
+                    <td className="py-1 pr-3 whitespace-nowrap">
+                      <button type="button" className="hover:text-gold" onClick={() => setHouse(b.n)}>
+                        {b.n} · {b.sanskrit}
+                      </button>
+                    </td>
+                    <td className="py-1 pr-3 text-foreground/80">{rashiOfHouse(chart.first, b.n).name}</td>
+                    <td className="py-1 pr-3 whitespace-nowrap text-foreground/80">
+                      <GrahaName g={lord} /> · {ordinal(at.house)}
+                      {at.dignity ? `, ${at.dignity}` : ''}
+                    </td>
+                    <td className="py-1 pr-3 text-foreground/80">
+                      {within.map((g, i) => (
+                        <span key={g.graha}>
+                          {i > 0 && ', '}
+                          <GrahaName g={g.graha} />
+                        </span>
+                      ))}
+                    </td>
+                    <td className="py-1 text-foreground/60 min-w-[14rem]">{b.governs}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </section>
 
       <section className="space-y-3">
         <h3 className="section-label">Your days · Tara Bala and Chandra Bala</h3>
@@ -879,6 +982,52 @@ function Reading({
           Read at sunrise {here ? 'at your saved location' : '(6 am until you share a location)'}. Gold: a favourable tara
           and a strong Moon together.
         </p>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm">
+            <thead>
+              <tr className="text-left eyebrow text-foreground/45">
+                <th className="py-1 pr-3 font-normal">Your taras</th>
+                <th className="py-1 pr-3 font-normal">Meaning</th>
+                <th className="py-1 font-normal">The Moon in</th>
+              </tr>
+            </thead>
+            <tbody>
+              {TARAS.map((t) => (
+                <tr key={t.n} style={{ borderTop: '1px solid var(--hairline)' }} className="align-top">
+                  <td
+                    className="py-1 pr-3 whitespace-nowrap"
+                    style={{ color: t.good ? 'var(--gold)' : t.good === false ? 'var(--caution-title)' : undefined }}
+                  >
+                    {t.n}. {t.name} {t.good ? '✓' : t.good === false ? '✗' : '·'}
+                  </td>
+                  <td className="py-1 pr-3 text-foreground/60">{t.meaning}</td>
+                  <td className="py-1 text-foreground/80">
+                    {NAKSHATRAS.filter((n) => taraOf(moon.nakshatra.index, n.index).n === t.n).map((n, i) => (
+                      <span key={n.id}>
+                        {i > 0 && ', '}
+                        <Link href={`/sidereal/?nakshatra=${n.id}`} className="hover:text-gold">
+                          {n.name}
+                        </Link>
+                      </span>
+                    ))}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="text-sm text-foreground/75 leading-relaxed">
+          Begin a working when the Moon is in a ✓ nakshatra, and in a sign where she is strong for you:{' '}
+          {RASHIS.filter((r) => chandraBala(moon.rashi.index, r.index).good).map((r, i, all) => (
+            <span key={r.id}>
+              {i > 0 && (i === all.length - 1 ? ' and ' : ', ')}
+              <Link href={`/sidereal/?rashi=${r.id}`} className="text-gold hover:underline">
+                {r.name}
+              </Link>
+            </span>
+          ))}{' '}
+          (Chandra Bala, counted from your birth Moon). Avoid Vipat, Pratyari and Naidhana.
+        </p>
       </section>
 
       {weak.length > 0 && (
@@ -898,9 +1047,10 @@ function Reading({
       )}
 
       <p className="text-xs text-foreground/45">
-        {birth.place ? `${birth.place} · ` : ''}
-        {birth.lat.toFixed(2)}°, {birth.lon.toFixed(2)}° · {birth.date}
-        {birth.time ? ` ${birth.time}` : ', time unknown'} ({zoneLabel(birth.tz).split(' — ')[0]})
+        {new Date(`${birth.date}T00:00:00`).toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}
+        {birth.time ? `, ${birth.time}` : ' (time unknown)'} · {birth.place ? `${birth.place} ` : ''}({birth.lat.toFixed(2)}°,{' '}
+        {birth.lon.toFixed(2)}°) · {zoneLabel(birth.tz).split(' — ')[0]} · Lahiri ayanamsa {dm(ayanamsa(chart.moment))} ·
+        whole-sign houses{chart.lagna ? '' : ' counted from the Moon (birth time unknown)'} · Vimshottari dasha
       </p>
     </div>
   );
@@ -988,6 +1138,14 @@ function PrintChart({ chart, birth, style }: { chart: Chart; birth: BirthData; s
           </tr>
         </tbody>
       </table>
+
+      <section className="pc-avoid">
+        <h2>Your nature</h2>
+        <NatureText chart={chart} print />
+        <p className="pc-muted pc-small">
+          The traditional portraits, after Varahamihira and later texts: tendencies with their gifts and shadows, not verdicts.
+        </p>
+      </section>
 
       <h2>The grahas</h2>
       <table className="pc-avoid">
