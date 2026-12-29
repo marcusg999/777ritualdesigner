@@ -29,5 +29,7 @@ describe('the personality in the chart', () => {
     const n = natureOf(birthChart({ date: '1985-03-21', time: null, lat: 39.1, lon: -94.58, tz: 'America/Chicago' }));
     expect(n.lagna).toBeUndefined();
     expect(n.ruler).toBeUndefined();
+    // Houses counted from the Moon: no reading of the first house as the self.
+    expect(n.firstHouse).toEqual([]);
   });
 });

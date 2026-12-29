@@ -173,7 +173,10 @@ export function natureOf(chart: BirthChart): Nature {
     star: { name: star.name, nature: NAKSHATRA_NATURE[star.id], gana: GANA[GANA_OF[star.id]] },
     element: mostHeld(signs.map((r) => r.element)).map((e) => ELEMENT[e]),
     modality: mostHeld(signs.map((r) => r.modality)).map((m) => MODALITY[m]),
-    firstHouse: chart.grahas.filter((g) => g.house === 1).map((g) => ({ graha: g.graha, adds: FIRST_HOUSE[g.graha] })),
+    // Without a birth time the houses are counted from the Moon, and the Moon's own sign is not the self's house.
+    firstHouse: chart.lagna
+      ? chart.grahas.filter((g) => g.house === 1).map((g) => ({ graha: g.graha, adds: FIRST_HOUSE[g.graha] }))
+      : [],
     ruler: ruler && {
       graha: ruler.graha,
       house: ruler.house,
