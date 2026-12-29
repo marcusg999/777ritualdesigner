@@ -1,4 +1,5 @@
 import { COMMON_ZONES, PLACES, findPlace, parseAngle, parseCoordinates, placeLabel, searchPlaces } from '@/lib/places';
+import { coordinateProblem, dateProblem } from '@/lib/places';
 
 describe('birthplaces', () => {
   it('finds Kansas City, Missouri however it is typed', () => {
@@ -59,5 +60,28 @@ describe('coordinates written any way', () => {
     expect(parseAngle('94°34′42″W')).toBeCloseTo(-94.5783, 3);
     expect(parseAngle('39°06′N')).toBeCloseTo(39.1, 3);
     expect(parseAngle('north')).toBeUndefined();
+  });
+});
+
+describe('explaining a typed coordinate', () => {
+  it('says what is wrong, in plain words', () => {
+    expect(coordinateProblem('lon', '-181')).toMatch(/^No place has longitude -181: longitudes run from −180/);
+    expect(coordinateProblem('lat', '95')).toMatch(/^No place has latitude 95/);
+    expect(coordinateProblem('lat', '70')).toMatch(/Arctic or Antarctic circle/);
+    expect(coordinateProblem('lat', 'north')).toMatch(/^Not a latitude/);
+    for (const ok of ['32.72', '-117.16', '117°10′W', '']) {
+      expect(coordinateProblem('lon', ok)).toBeUndefined();
+    }
+    expect(coordinateProblem('lat', '32')).toBeUndefined();
+  });
+});
+
+describe('explaining a date of birth', () => {
+  it('catches a five-digit year and impossible days', () => {
+    expect(dateProblem('19989-12-10')).toMatch(/^The year reads 19989 — a year has four digits\./);
+    expect(dateProblem('1650-01-01')).toMatch(/between 1800 and 2100/);
+    expect(dateProblem('1989-04-31')).toMatch(/doesn’t exist/);
+    expect(dateProblem('1989-12-10')).toBeUndefined();
+    expect(dateProblem('')).toBeUndefined();
   });
 });
