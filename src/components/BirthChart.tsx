@@ -1296,8 +1296,40 @@ function PrintChart({ chart, birth, style }: { chart: Chart; birth: BirthData; s
 
 const INK = { '--gold': '#d4ae5a', '--foreground': '#f1e8d4', '--background': '#0b0918', '--hairline': '#3a3350' };
 
-/** A picture of the chart for sharing: the Rasi chart with the essentials beneath, 1080 × 1350. */
-async function chartImage(svg: SVGSVGElement, title: string, sub: string, facts: string[]): Promise<Blob> {
+/** A run of text with a gold label at its head, for the picture. */
+type Para = { label: string; text: string };
+
+/** Lay paragraphs out in lines no wider than `width`, the label in gold display type. */
+function layoutParas(ctx: CanvasRenderingContext2D, paras: Para[], width: number, size: number, labelFont: string, bodyFont: string) {
+  const lines: Array<Array<{ word: string; label: boolean; x: number }>> = [];
+  const breaks: number[] = [];
+  for (const p of paras) {
+    const words = [
+      ...p.label.split(' ').map((w) => ({ word: w, label: true })),
+      ...p.text.split(' ').map((w) => ({ word: w, label: false })),
+    ];
+    let line: Array<{ word: string; label: boolean; x: number }> = [];
+    let x = 0;
+    for (const w of words) {
+      ctx.font = `${w.label ? '600 ' : ''}${size}px ${w.label ? labelFont : bodyFont}`;
+      const wide = ctx.measureText(w.word).width;
+      const space = ctx.measureText(' ').width;
+      if (line.length && x + wide > width) {
+        lines.push(line);
+        line = [];
+        x = 0;
+      }
+      line.push({ ...w, x });
+      x += wide + space;
+    }
+    lines.push(line);
+    breaks.push(lines.length);
+  }
+  return { lines, breaks };
+}
+
+/** A picture of the chart for sharing, 1080 × 1920 (a phone story): the Rasi chart, the essentials, and the personality reading. */
+async function chartImage(svg: SVGSVGElement, title: string, sub: string, facts: string[], nature: Para[]): Promise<Blob> {
   let markup = svg.outerHTML;
   for (const [v, colour] of Object.entries(INK)) markup = markup.replaceAll(`var(${v})`, colour);
   markup = markup.replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" font-family="Georgia, serif"');
@@ -1306,7 +1338,7 @@ async function chartImage(svg: SVGSVGElement, title: string, sub: string, facts:
   await img.decode();
 
   const W = 1080;
-  const H = 1350;
+  const H = 1920;
   const canvas = document.createElement('canvas');
   canvas.width = W;
   canvas.height = H;
@@ -1328,15 +1360,43 @@ async function chartImage(svg: SVGSVGElement, title: string, sub: string, facts:
   ctx.textAlign = 'center';
   ctx.fillStyle = '#d4ae5a';
   ctx.font = `600 58px ${display}`;
-  ctx.fillText(title, W / 2, 125);
+  ctx.fillText(title, W / 2, 120);
   ctx.fillStyle = 'rgba(241, 232, 212, 0.75)';
   ctx.font = `30px ${serif}`;
-  ctx.fillText(sub, W / 2, 175, W - 120);
-  ctx.drawImage(img, 160, 210, 760, 760);
+  ctx.fillText(sub, W / 2, 168, W - 120);
+  ctx.drawImage(img, 200, 200, 680, 680);
 
-  ctx.font = `32px ${serif}`;
+  ctx.font = `30px ${serif}`;
   ctx.fillStyle = '#f1e8d4';
-  facts.forEach((line, i) => ctx.fillText(line, W / 2, 1030 + i * 50, W - 120));
+  facts.forEach((line, i) => ctx.fillText(line, W / 2, 935 + i * 44, W - 120));
+
+  // The personality reading, in the space left: the type shrinks until it fits.
+  const top = 935 + facts.length * 44 + 40;
+  const bottom = H - 110;
+  ctx.fillStyle = 'rgba(212, 174, 90, 0.9)';
+  ctx.font = `600 26px ${display}`;
+  ctx.fillText('YOUR NATURE', W / 2, top);
+  const left = 80;
+  const width = W - 2 * left;
+  let size = 30;
+  let laid = layoutParas(ctx, nature, width, size, display, serif);
+  const height = (sz: number, l: typeof laid) => l.lines.length * sz * 1.32 + (l.breaks.length - 1) * sz * 0.6;
+  while (size > 18 && top + 30 + height(size, laid) > bottom) {
+    size -= 1;
+    laid = layoutParas(ctx, nature, width, size, display, serif);
+  }
+  ctx.textAlign = 'left';
+  let y = top + 30 + size;
+  laid.lines.forEach((line, i) => {
+    for (const w of line) {
+      ctx.font = `${w.label ? '600 ' : ''}${size}px ${w.label ? display : serif}`;
+      ctx.fillStyle = w.label ? '#d4ae5a' : 'rgba(241, 232, 212, 0.88)';
+      ctx.fillText(w.word, left + w.x, y);
+    }
+    y += size * 1.32 + (laid.breaks.includes(i + 1) ? size * 0.6 : 0);
+  });
+
+  ctx.textAlign = 'center';
   ctx.fillStyle = 'rgba(212, 174, 90, 0.8)';
   ctx.font = `22px ${display}`;
   ctx.fillText('777 RITUAL DESIGNER · SIDEREAL ZODIAC · LAHIRI', W / 2, H - 60);
@@ -1388,7 +1448,25 @@ function SharePanel({ chart, birth, initialName, style }: { chart: Chart; birth:
         `Sun ${sun.rashi.name} among the stars · ${sunSign(chart.moment)} in Western astrology`,
         ...(dasha ? [`Dasha of ${grahaInfo(dasha.maha.lord).sanskrit}–${grahaInfo(dasha.antar.lord).sanskrit} until ${fmtDate(dasha.antar.end)}`] : []),
       ];
-      const blob = await chartImage(svg, title, `${when} · ${birth.place ?? `${birth.lat.toFixed(2)}°, ${birth.lon.toFixed(2)}°`}`, facts);
+      const n = natureOf(chart);
+      const plain = (x: string) => x.split(' (')[0];
+      const cap = (x: string) => x[0].toUpperCase() + x.slice(1);
+      const sk = (g: Graha) => grahaInfo(g).sanskrit;
+      const nature: Para[] = [
+        ...(n.lagna
+          ? [{ label: `Rising · ${n.lagna.rashi.name}:`, text: `${cap(n.lagna.gifts)}. Shadow: ${n.lagna.shadow}.` }]
+          : []),
+        { label: `Moon · ${n.moon.rashi.name}:`, text: `${cap(n.moon.gifts)}. Shadow: ${n.moon.shadow}.` },
+        { label: `Birth star · ${n.star.name}:`, text: `${cap(n.star.nature)}. ${n.star.gana.name.split(' — ')[0]}: the ${n.star.gana.name.split(' — ')[1]} temperament.` },
+        { label: 'Balance:', text: `Mostly ${n.element.map(plain).join(' and ')}, in ${n.modality.map(plain).join(' and ')}.` },
+        ...(n.firstHouse.length
+          ? [{ label: 'First house:', text: `${n.firstHouse.map((f) => `${sk(f.graha)} adds ${f.adds.split(';')[0]}`).join('; ')}.` }]
+          : []),
+        ...(n.ruler
+          ? [{ label: `Ruler · ${sk(n.ruler.graha)} in the ${ordinal(n.ruler.house)}:`, text: `Life turns toward ${n.ruler.toward}.` }]
+          : []),
+      ];
+      const blob = await chartImage(svg, title, `${when} · ${birth.place ?? `${birth.lat.toFixed(2)}°, ${birth.lon.toFixed(2)}°`}`, facts, nature);
       const file = new File([blob], `${(name.trim() || 'birth').replace(/[^\w-]+/g, '-').toLowerCase()}-chart.png`, { type: 'image/png' });
       if (navigator.canShare?.({ files: [file] })) {
         try {
